@@ -2777,6 +2777,71 @@ summary{min-height:44px;display:flex;align-items:center;justify-content:center}
 .again-bar .btn{flex:none;font-size:14px;padding:10px 18px}
 @media(max-width:560px){.again-book{padding:16px}.again-bar .btn{width:100%}}
 
+/* 特色功能 + 选照片要点（2026-12-25 精简：删口号/三行小字/介绍卡） */
+.feature-points{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin-top:20px;padding:0}
+.feature-points li{border:1.5px solid var(--line);background:var(--card);border-radius:999px;
+  padding:8px 15px;font-size:14.5px;font-weight:600;letter-spacing:.03em;color:var(--ink)}
+.feature-points li b{color:var(--accent);font-weight:700}
+.photo-tips{list-style:none;margin:0 2px 16px;padding:0;display:grid;
+  grid-template-columns:1fr 1fr;gap:10px 22px}
+.photo-tips li{position:relative;padding-left:22px;color:var(--sub);font-size:14.5px;line-height:1.75}
+.photo-tips li::before{content:"";position:absolute;left:2px;top:11px;width:7px;height:7px;
+  border-radius:50%;background:var(--accent)}
+.photo-tips b{color:var(--ink)}
+@media(max-width:760px){
+  .feature-points{gap:7px;margin-top:16px}
+  .feature-points li{font-size:13.5px;padding:7px 12px}
+  .photo-tips{grid-template-columns:1fr;gap:8px}
+  .photo-tips li{font-size:14px}
+}
+
+/* 三步条重设计 + 界面字体统一（2026-12-25）：
+   界面文字统一黑体；品牌字与相册内页艺术字是设计本身，保留。 */
+:root{--sans:"PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{font-family:var(--sans)}
+button,input,select,textarea{font-family:inherit;letter-spacing:inherit}
+.panel-q,.rail .rail-item b,.rail .rail-item .rail-name,.aud-chip .aud-name,
+.theme-chip b,.sec-head h2,.analyze h3,.person h3,.strip-head h3,.dup-group h3,
+.dup-removed h3,.style-picker .sp-head b,.style-chip b,.guide h3,.done-text,
+.bless-step h3,.pc-head h3,.again-book h3,.drop .big,.step b,.art,.foot-brand,
+.intro-kicker .seal,.hero-kicker .seal{font-family:var(--sans)}
+.panel-q,.sec-head h2,.analyze h3{font-weight:700;letter-spacing:.02em}
+
+.rail{position:relative;display:grid;grid-template-columns:1fr 1fr 1fr;
+  align-items:start;margin:2px 0 30px;padding:0 0 22px;border-bottom:1px solid var(--line)}
+.rail::before,.rail::after{content:"";position:absolute;top:17px;left:16.666%;
+  height:2px;border-radius:2px}
+.rail::before{right:16.666%;background:var(--line)}
+.rail::after{width:0;background:var(--accent);transition:width .45s var(--ease)}
+.rail:has(>.rail-item[data-rail="2"].on)::after{width:33.333%}
+.rail:has(>.rail-item[data-rail="3"].on)::after,
+.rail:has(>.rail-item[data-rail="3"].done)::after{width:66.666%}
+.rail-arrow{display:none}
+.rail .rail-item{position:relative;z-index:1;display:block;text-align:center;
+  padding:0 6px;min-width:0}
+.rail .rail-item b{display:grid;place-items:center;width:34px;height:34px;
+  margin:0 auto 11px;border-radius:50%;border:1.5px solid var(--line);
+  background:var(--card);color:var(--sub);font-size:15px;font-weight:600;
+  line-height:1;transition:.3s}
+.rail .rail-item.on b{background:var(--accent);border-color:var(--accent);
+  color:#fff;box-shadow:0 6px 16px rgba(200,64,42,.32)}
+.rail .rail-item.done b{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.rail .rail-item .rail-name{display:block;font-size:16px;font-weight:700;
+  letter-spacing:.04em;line-height:1.35;color:var(--sub);white-space:nowrap}
+.rail .rail-item.on .rail-name,.rail .rail-item.done .rail-name{color:var(--ink)}
+.rail .rail-item small{display:block;margin-top:4px;color:var(--sub);
+  font-size:12.5px;font-weight:400;line-height:1.4;letter-spacing:.02em;white-space:nowrap}
+@media(max-width:760px){
+  .rail{margin-bottom:24px;padding-bottom:18px}
+  .rail::before,.rail::after{top:14px}
+  .rail .rail-item{padding:0 2px}
+  .rail .rail-item b{width:28px;height:28px;margin-bottom:9px;font-size:13.5px}
+  .rail .rail-item .rail-name{font-size:14.5px;letter-spacing:.02em}
+  .rail .rail-item small{font-size:11px;letter-spacing:0}
+}
+@media (prefers-reduced-motion:reduce){.rail::after{transition:none}}
+
 </style>
 </head>
 <body>
@@ -2794,18 +2859,22 @@ summary{min-height:44px;display:flex;align-items:center;justify-content:center}
     <div class="intro">
       <p class="intro-kicker"><span class="seal" aria-hidden="true">声</span>一本会说话的相册</p>
       <h1 class="brand-hero">有声有色<em>AI相册</em></h1>
-      <p class="intro-slogan">照片不舍得删，就给它<em>找个家</em>。</p>
-      <p class="intro-points">自动分组<span aria-hidden="true">·</span>排版写文案<span aria-hidden="true">·</span>大人美颜调色<span aria-hidden="true">·</span>宝宝小游戏</p>
-      <p class="intro-honest">照片只在本机处理，不上传、不收集，打开就能用。录音是本机试录，能回放，刷新就没了，下载存好才留得住；二维码里装的是你写的那句话。</p>
+      <ul class="feature-points" aria-label="特色功能">
+        <li><b>自动认人</b>分组</li>
+        <li><b>自动排版</b>写文案</li>
+        <li>大人<b>美颜调色</b></li>
+        <li>宝宝<b>互动小游戏</b></li>
+        <li>照片<b>自动排重</b></li>
+      </ul>
     </div>
 
     <div class="wizard" id="wizard">
       <ol class="rail" id="rail" aria-label="制作步骤">
-        <li class="rail-item on" data-rail="1"><b>1</b><span class="rail-name">创作方向</span><small>点一下，直接下一步</small></li>
+        <li class="rail-item on" data-rail="1"><b>1</b><span class="rail-name">创作方向</span><small>点一下下一步</small></li>
         <li class="rail-arrow" aria-hidden="true"><svg width="22" height="10" viewBox="0 0 22 10" fill="none"><path d="M1 5h18M15.5 1.5 19 5l-3.5 3.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></li>
-        <li class="rail-item" data-rail="2"><b>2</b><span class="rail-name">选一种主题</span><small>照着封面挑一套</small></li>
+        <li class="rail-item" data-rail="2"><b>2</b><span class="rail-name">选一种主题</span><small>点封面选照片</small></li>
         <li class="rail-arrow" aria-hidden="true"><svg width="22" height="10" viewBox="0 0 22 10" fill="none"><path d="M1 5h18M15.5 1.5 19 5l-3.5 3.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></li>
-        <li class="rail-item" data-rail="3"><b>3</b><span class="rail-name">选择照片</span><small>自动分组、排版成册</small></li>
+        <li class="rail-item" data-rail="3"><b>3</b><span class="rail-name">选择照片</span><small>自动认人排重</small></li>
       </ol>
 
       <div class="done-bar" id="doneBar" hidden>
@@ -2820,7 +2889,7 @@ summary{min-height:44px;display:flex;align-items:center;justify-content:center}
       </div>
 
       <div class="again-bar" id="againBar" hidden>
-        <p><b>再做一本</b> · 照片和分组都留着，不用重新选择照片、不用重新分组。选好方向和主题，点「用这个主题，再做一本」，就用同一批照片成册。</p>
+        <p><b>再做一本</b> · 照片和分组都留着，不用重新选照片。点一个主题，就用同一批照片成册。</p>
         <button class="btn btn-ghost" id="againCancelBtn" type="button">取消，回到当前这本</button>
       </div>
 
@@ -2834,19 +2903,21 @@ summary{min-height:44px;display:flex;align-items:center;justify-content:center}
 
       <div class="panel" id="panel2" hidden>
         <h2 class="panel-q" tabindex="-1">选一种主题</h2>
-        <p class="panel-sub" id="panel2Sub">为宝宝选一种主题：每张卡就是这套主题的封面样张，专属背景、配色、贴纸、艺术字、文案语气都在上面，生成后整本跟它统一，也能换。</p>
-        <div class="theme-grid" id="themeGridUpload" role="group" aria-label="选择相册主题"></div>
-        <p class="theme-desc" id="themeDesc" role="status"></p>
+        <div class="theme-grid" id="themeGridUpload" role="group" aria-label="选择相册主题，点选后直接进入选照片"></div>
         <div class="panel-foot">
           <button class="back-link" type="button" data-back="1">← 上一步</button>
-          <button class="btn btn-main panel-next" id="next2" type="button">用这个主题&nbsp;→</button>
+          <span class="foot-hint">点一张封面，直接选照片</span>
         </div>
       </div>
 
       <div class="panel" id="panel3" hidden>
-        <h2 class="panel-q" tabindex="-1">选本机里的照片。</h2>
-        <p class="panel-sub">我先在本机把同类照片归到一起，文案叫法只是示例、可以不改，最后再挑重复照片。照片不离开这台设备。</p>
-        <p class="seq-tip"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"/><path d="M8 12h7M12.5 8.5 16 12l-3.5 3.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>建议按拍摄先后顺序选照片，故事线更顺。一本最多 48 张，建议 30–40 张正好配固定 40 页</p>
+        <h2 class="panel-q" tabindex="-1">选择照片</h2>
+        <ul class="photo-tips">
+          <li><b>按拍摄先后顺序选</b>，故事线更顺；有拍摄日期的会自动按日期排好。</li>
+          <li><b>一次选 30–40 张</b>正好配 40 页（最多 48 张），正脸清楚的认人更准。</li>
+          <li>选完<b>自动认人分组</b>，还会<b>排查重复、太像的照片</b>——不会直接删，最后由你挑去留。</li>
+          <li>分组后只需<b>确认谁是谁</b>（点一下叫法），就能生成相册。</li>
+        </ul>
         <div class="drop" id="drop" role="button" tabindex="0" aria-label="选择本机照片">
           <span class="plus" aria-hidden="true"><svg viewBox="0 0 24 24" width="34" height="34" fill="none"><path d="M12 4v16M4 12h16" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span>
           <div class="big" id="dropBig">选择照片</div>
@@ -2858,50 +2929,15 @@ summary{min-height:44px;display:flex;align-items:center;justify-content:center}
         </div>
         <div class="panel-foot">
           <button class="back-link" type="button" data-back="2">← 上一步</button>
-          <span class="foot-hint">选好照片，就自动开始分组</span>
+          <span class="foot-hint">选好照片，自动认人分组</span>
         </div>
       </div>
       <input type="file" id="fileIn" accept="image/*,.heic,.heif" multiple hidden>
     </div>
 
-    <section class="showcase" id="showcase" aria-label="相册玩法演示">
-      <div class="show-head">
-        <p class="show-kicker">做出来是这样</p>
-        <h2>一本相册，<em>四个感官</em>一起玩。</h2>
-        <p class="show-sub">眼睛看故事，耳朵听我们写的话，宝宝能玩游戏，嘴能说心里话。</p>
-      </div>
-      <div class="show-grid">
-        <div class="book-demo" id="bookDemo" data-mode="eye">
-          <div class="demo-book" id="demoBook" aria-hidden="true">
-            <div class="demo-page">
-              <div class="demo-photo"><span class="demo-sun"></span><span class="demo-hill h1"></span><span class="demo-hill h2"></span><span class="demo-seal">有声有色</span></div>
-              <div class="demo-cap" id="demoCap"><b id="demoTitle">眼 · 看照片</b><span id="demoText">自动把同类照片归到一起，大人自动美颜、每张自动调色、按氛围配滤镜，再按日子把故事排顺。</span></div>
-              <div class="demo-extra">
-                <span class="demo-qr"></span>
-                <span class="demo-wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
-                <span class="demo-dots"><i>找</i><i>数</i><i>猜</i></span>
-                <span class="demo-mic"><i></i>点一下，开口说</span>
-                <small id="demoHint">示意页 · 你的照片会放在这里</small>
-              </div>
-            </div>
-          </div>
-          
-        </div>
-        <div class="sense-tabs" id="senseTabs" role="tablist" aria-label="四种玩法">
-          <button class="sense-tab" role="tab" data-sense="eye" aria-selected="true"><b>眼</b><span>看照片<small>分组、排版、写文案，自动成册</small></span><i class="tab-prog"></i></button>
-          <button class="sense-tab" role="tab" data-sense="ear" aria-selected="false"><b>耳</b><span>听我们写的话<small>本机写一句，放在相册里</small></span><i class="tab-prog"></i></button>
-          <button class="sense-tab" role="tab" data-sense="hand" aria-selected="false"><b>手</b><span>宝宝玩游戏<small>躲猫猫、指一指、学声音、数一数，只在宝宝相册里</small></span><i class="tab-prog"></i></button>
-          <button class="sense-tab" role="tab" data-sense="mouth" aria-selected="false"><b>嘴</b><span>说心里话<small>说心里话、跟读、本机试录</small></span><i class="tab-prog"></i></button>
-        </div>
-      </div>
-    </section>
-    <details class="honest-wrap"><summary>这个相册怎么做的，实话实说</summary>
-    <p class="honest">这个页面是本机演示工具：在浏览器里做相册，不收集任何信息。你从本机选照片，页面在本机把同类照片归到一起方便排版；文案叫法（比如家人、朋友）只是示例，可以不改、直接用通用叫法，不会上传或保存到任何服务器。照片、叫法示例和你写的话都只留在这台设备和你下载的相册文件里。排版、文案、美颜、调色都在本机完成；文案按照片里能看清的内容写，看不清就写得宽泛、不编造。宝宝相册带躲猫猫、指一指、学声音、数一数小游戏，其他方向不硬凑。章节页可以放一个二维码，里面装的是你刚在本机写的那句示例文字，不写就不放；声音是本机试录，刷新就没了，想留住请下载存好。一本最多 48 张照片，建议 30–40 张。做完记得下载相册文件存好。</p>
-    </details>
-    <p class="font-credit">字体出处：站酷快乐体、站酷庆科黄油体、站酷小薇、马善政、志莽行书、龙藏体、柳建毛草、霞鹜文楷、思源宋体、思源黑体，均为 SIL OFL 1.1 开源字体，经 jsDelivr 切片按需加载（只引用 webfont，不修改、不单独分发字体文件）；加载失败时自动使用系统字体。</p>
   </section>
   <section id="secPeople" style="display:none">
-    <div class="sec-head"><h2>照片分组</h2><span>同类照片已在本机归到一起；文案叫法是示例，可不改、不收集</span></div>
+    <div class="sec-head"><h2>确认谁是谁</h2><span>点一下每组的叫法，猜对不用点</span></div>
     <div id="analyzeBox"></div>
     <div id="dupRemovedBox"></div>
     <div id="peopleBox"></div>
@@ -2949,7 +2985,7 @@ summary{min-height:44px;display:flex;align-items:center;justify-content:center}
     <div class="print-check" id="printCheck" hidden></div>
     <div class="again-book" id="againBook" hidden></div>
     <div id="afterDl"></div>
-    <p class="hint">下载的是一个 HTML 文件，寄语页和说话页都在里面（宝宝相册的游戏页答案折叠着，星星页可以打印出来涂），离线也能打开，自己保存好就能翻着看，不用装任何软件。<br>你手动改过的文案和选过的示例叫法，重新生成时不会被覆盖。做完记得下载存好。</p>
+    <p class="hint">下载后离线也能打开翻看，自己保存好。手动改过的文案，重新生成不会被覆盖。</p>
   </section>
 
 </main>
@@ -2957,7 +2993,7 @@ summary{min-height:44px;display:flex;align-items:center;justify-content:center}
   <div class="info" id="barInfo">还没有照片，先选择几张吧</div>
   <button class="btn btn-main" id="makeBtn" disabled>生成相册</button>
 </div></div>
-<footer class="site-foot"><span class="foot-brand">有声有色AI相册</span><span>眼看照片 · 耳听我们写的话 · 宝宝玩游戏 · 嘴说心里话</span></footer>
+<footer class="site-foot"><span class="foot-brand">有声有色AI相册</span></footer>
 <div id="printArea"></div>
 <script>
 
@@ -5244,7 +5280,7 @@ baby:{id:"baby",name:"宝宝",roles:["宝宝","爸爸","妈妈","爷爷","奶奶
  groupQ:"找一找，哪张是全家福，大家都在？",heroAloneQ:"找一找，哪张照片里只有{name}一个人？",
  closeupQ:"找一找，哪张照片离{name}最近、脸最大？",findNameRole:"宝宝",
  reportAsk:"出镜最多的一组文案里先按「宝宝」写，不合适点一下换示例叫法；其他人不靠年龄瞎猜辈分，点一下选示例叫法即可，不选就用通用叫法。",
- noFaceNote:"没检出脸（背影/没露脸？按宝宝页处理）"},
+ noFaceNote:"没认出人（背影/没露脸？按宝宝页处理）"},
 birthday:{id:"birthday",name:"生日",roles:["寿星","家人","朋友","同事","同学","路人"],
  hero:"寿星",heroGuessLabel:"出镜最多，文案里先按「寿星」写",defaultName:"寿星",
  titlePh:"比如：生日派对",
@@ -5263,7 +5299,7 @@ birthday:{id:"birthday",name:"生日",roles:["寿星","家人","朋友","同事"
   "说说今年生日最开心的一个瞬间，是什么时候？",
   "许个愿：{name}，新的一岁最想实现什么？说出来更容易实现。"],
  reportAsk:"出镜最多的一组文案里先按「寿星」写，不合适点一下换示例叫法；其他人是家人还是朋友，点一下选示例叫法即可，不选就用通用叫法，我不瞎猜。",
- noFaceNote:"没检出脸（蛋糕/礼物特写？照常进相册）"},
+ noFaceNote:"没认出人（蛋糕/礼物特写？照常进相册）"},
 couple:{id:"couple",name:"爱情·情侣",roles:["他","她","朋友","家人","路人"],
  hero:"他",heroGuessLabel:"出镜最多，文案里先按「他」写，不合适点一下换",defaultName:"我们",
  titlePh:"比如：我们的一百天",
@@ -5282,7 +5318,7 @@ couple:{id:"couple",name:"爱情·情侣",roles:["他","她","朋友","家人","
   "说说你们最近一次一起笑，是因为什么？",
   "说说从认识到现在，哪一刻最让你觉得选对了人？"],
  reportAsk:"出镜最多的一组文案里先按「他」写，另一组可选「她」等示例叫法；不选就用通用叫法，我不靠长相瞎猜。",
- noFaceNote:"没检出脸（风景/美食？照常进相册）"},
+ noFaceNote:"没认出人（风景/美食？照常进相册）"},
 travel:{id:"travel",name:"旅游",roles:["主角","同行伙伴","家人","朋友","路人"],
  hero:"主角",heroGuessLabel:"出镜最多，文案里先按「这趟旅行的主角」写",defaultName:"我们",
  titlePh:"比如：去看海的那几天",
@@ -5301,7 +5337,7 @@ travel:{id:"travel",name:"旅游",roles:["主角","同行伙伴","家人","朋�
   "讲讲照片里这个地方：当时站在哪儿，心情怎么样？",
   "下一站想去哪？说出一个最想去的地方。"],
  reportAsk:"出镜最多的一组文案里先按「主角」写，不合适点一下换示例叫法；同行伙伴、家人、朋友点一下选示例叫法即可，不选就用通用叫法，选「路人」的组不会进文案。",
- noFaceNote:"没检出脸（纯风景？照常进相册，风景也是主角）"},
+ noFaceNote:"没认出人（纯风景？照常进相册，风景也是主角）"},
 graduation:{id:"graduation",name:"毕业",roles:["毕业生","同学","老师","家人","朋友","路人"],
  hero:"毕业生",heroGuessLabel:"出镜最多，文案里先按「毕业生」写",defaultName:"毕业生",
  titlePh:"比如：毕业季",
@@ -5320,7 +5356,7 @@ graduation:{id:"graduation",name:"毕业",roles:["毕业生","同学","老师","
   "说说校园里最舍不得的一个地方，为什么？",
   "本机试录一句祝福示例：愿你前程似锦，顶峰相见。"],
  reportAsk:"出镜最多的一组文案里先按「毕业生」写，不合适点一下换示例叫法；同学、老师、家人点一下选示例叫法即可，不选就用通用叫法，我不靠年龄瞎猜。",
- noFaceNote:"没检出脸（校园风景？照常进相册）"},
+ noFaceNote:"没认出人（校园风景？照常进相册）"},
 longevity:{id:"longevity",name:"贺寿",roles:["寿星","儿孙","家人","朋友","路人"],
  hero:"寿星",heroGuessLabel:"出镜最多，文案里先按「寿星」写",defaultName:"寿星",
  titlePh:"比如：八十大寿",
@@ -5339,7 +5375,7 @@ longevity:{id:"longevity",name:"贺寿",roles:["寿星","儿孙","家人","朋�
   "陪{name}慢慢聊：挑册子里的一条提问，听他慢慢讲。",
   "本机试录一句祝福示例：愿您身体健康，年年有今日，岁岁有今朝。"],
  reportAsk:"出镜最多的一组文案里先按「寿星」写，不合适点一下换示例叫法；儿孙、家人、朋友点一下选示例叫法即可，不选就用通用叫法，我不靠年龄瞎猜辈分。",
- noFaceNote:"没检出脸（寿桃/蛋糕特写？照常进相册）"},
+ noFaceNote:"没认出人（寿桃/蛋糕特写？照常进相册）"},
 weddingday:{id:"weddingday",name:"婚礼",roles:["新郎","新娘","伴郎","伴娘","家人","朋友","路人"],
  hero:"新郎",heroGuessLabel:"出镜最多，文案里先按「新郎」写，不合适点一下换",defaultName:"我们",
  titlePh:"比如：我们的婚礼",
@@ -5359,7 +5395,7 @@ weddingday:{id:"weddingday",name:"婚礼",roles:["新郎","新娘","伴郎","伴
   "本机试录一句祝福示例：愿你们百年好合，白头偕老。",
   "对很多年以后的我们说一句话：还记得今天吗？"],
  reportAsk:"出镜最多的一组文案里先按「新郎」写，其他组可选示例叫法，预设里没有的可以自己写一个示例；不选就用通用叫法，我不靠长相瞎猜。",
- noFaceNote:"没检出脸（戒指/捧花特写？照常进相册）"},
+ noFaceNote:"没认出人（戒指/捧花特写？照常进相册）"},
 wedding:{id:"wedding",name:"纪念日",roles:["主角","另一位主角","家人","朋友","同事","路人"],
  hero:"主角",heroGuessLabel:"出镜最多，文案里先按「主角」写",defaultName:"我们",
  titlePh:"比如：我们的纪念日",
@@ -5378,7 +5414,7 @@ wedding:{id:"wedding",name:"纪念日",roles:["主角","另一位主角","家人
   "说说这个纪念日的起点：那天发生了什么？",
   "本机试录一句祝福示例：愿你们年年有今日，岁岁有今朝。"],
  reportAsk:"出镜最多的一组文案里先按「主角」写，不合适点一下换示例叫法；另一位主角、家人、朋友、同事点一下选示例叫法即可，不选就用通用叫法，预设里没有的可以自己写一个示例，我不靠长相瞎猜。",
- noFaceNote:"没检出脸（礼物/蛋糕/老照片特写？照常进相册）"},
+ noFaceNote:"没认出人（礼物/蛋糕/老照片特写？照常进相册）"},
 pet:{id:"pet",name:"宠物",roles:["主人","家人","朋友","路人"],
  hero:"主人",heroGuessLabel:"出镜最多，文案里先按「主人」写",defaultName:"毛孩子",
  titlePh:"比如：毛孩子的日常",
@@ -5396,8 +5432,8 @@ pet:{id:"pet",name:"宠物",roles:["主人","家人","朋友","路人"],
  speakPrompts:["跟读我们写的话：{bless}","对{name}说一句话：{name}，你是最可爱的毛孩子！",
   "对{name}说说今天的安排：散步、吃饭还是玩玩具？",
   "学一声{name}的叫声，看看它理不理你。"],
- reportAsk:"出镜最多的一组文案里先按「主人」写，其他组可选示例叫法，不选就用通用叫法；毛孩子靠认物模型找小猫小狗，认不到绝不编。",
- noFaceNote:"没检出面部（毛孩子特写？正好，照常进相册）"},
+ reportAsk:"出镜最多的一组文案里先按「主人」写，其他组可选示例叫法，不选就用通用叫法；毛孩子会自动找小猫小狗，认不到绝不编。",
+ noFaceNote:"没认出人（毛孩子特写？正好，照常进相册）"},
 family:{id:"family",name:"回忆录",roles:["主角","家人","朋友","同事","同学","其他家人","路人"],
  hero:"主角",heroGuessLabel:"出镜最多，文案里先按「回忆录的主角」写",defaultName:"我的人生",
  titlePh:"比如：我的人生故事",
@@ -5416,7 +5452,7 @@ family:{id:"family",name:"回忆录",roles:["主角","家人","朋友","同事",
   "小时候最喜欢玩什么？是怎么玩的，慢慢讲出来听听。",
   "有什么话想留给家人慢慢听？为什么是这句？"],
  reportAsk:"出镜最多的一组文案里先按「回忆录的主角」写，不合适点一下换示例叫法；家人、朋友、同事、同学点一下选示例叫法即可，不选就用通用叫法，我不靠年龄瞎猜辈分。",
- noFaceNote:"没检出脸（老房子/旧物/老照片？照常进相册，正是回忆）"}
+ noFaceNote:"没认出人（老房子/旧物/老照片？照常进相册，正是回忆）"}
 };
 function currentLine(){return LINE_PACKS[currentAudience]||LINE_PACKS.baby}
 function heroRole(){return currentLine().hero}
@@ -8001,6 +8037,7 @@ var FACE116_JS_LEN=32882,FACE116_WASM_LEN=2967752,FACE116_GZIP_TOTAL=3000634;
 var FACE116_SHA256="bbe78df9bf0f1868de78fd80f7e47f72be8b45572f31ba46f27ad408f492eb9d";
 var FACEJS2_COUNT=9;
 var transport="db",scriptDone=0,scriptCurrent=0,scriptAttempt=0;
+var embeddedDone=0,embeddedFaceBad=false;
 var modelFromDb=false,modelDownloadOk=false,modelSavedToDb=null;
 var yunetSession=null,sfaceSession=null,faceUidSeq=0;
 var ortGraphOpt="all";  
@@ -8022,6 +8059,7 @@ function partsDoneCount(){
   return neededParts.filter(function(p){return partTrack[p.path].status==="done"}).length;
 }
 function modelLoadedBytes(){
+  if(transport==="embedded")return Math.min(FACE_GZIP_TOTAL,embeddedDone);
   if(transport==="script")
     return Math.min(FACE_GZIP_TOTAL,Math.round(scriptDone*FACEJS_PIECE*0.75));
   if(transport==="db")return modelDownloadOk?FACE_GZIP_TOTAL:0;
@@ -8042,60 +8080,21 @@ function modelCurrentPart(){
 function partsLoadingCount(){
   return neededParts.filter(function(p){return partTrack[p.path].status==="loading"}).length;
 }
-function readyTimeText(){
-  return modelReadyMs<1000?"用时不到 1 秒":"用时 "+(modelReadyMs/1000).toFixed(1)+" 秒";
-}
-function modelWaitText(){
-  if(!modelStartedAt||modelState!=="loading")return "";
-  return " · 已等待 "+Math.round((performance.now()-modelStartedAt)/1000)+" 秒";
-}
-function modelProgressText(){
-  var loaded=modelLoadedBytes(),total=neededTotalBytes();
-  var pct=total?Math.round(loaded/total*100):100;
-  if(transport==="db")
-    return "正在查模型缓存";
-  if(transport==="script")
-    return "已下 "+fmtMB(loaded)+" / "+fmtMB(total)+"（"+pct+"%，"+scriptDone+"/"+FACEJS_COUNT+" 片，多路并行）"+
-      (scriptDone>=FACEJS_COUNT?" · 分片下齐，初始化中":"");
-  var cur=modelCurrentPart();
-  var curTr=cur?partTrack[cur.path]:null;
-  return "已下 "+fmtMB(loaded)+" / "+fmtMB(total)+"（"+pct+"%，第 "+partsDoneCount()+"/"+neededParts.length+" 片）"+
-    (cur?" · 正在下 "+cur.name+(partsLoadingCount()>1?" 等 "+partsLoadingCount()+" 片":"")+
-      (curTr&&curTr.attempts>1?"（第 "+curTr.attempts+" 次尝试，换了下载方式）":"")
-      :(loaded>=total?" · 分片下齐，初始化中":" · 准备中"));
-}
-function savedToDbText(){
-  if(modelSavedToDb===true)return "已存进缓存，下次秒开";
-  if(modelSavedToDb===false)return "本次已就绪，但没能存进缓存，下次打开可能要重新下载";
-  return "正在存进缓存";
-}
 function modelStatusText(){
-  if(modelState==="ready")
-    return modelFromDb
-      ?"分组模型已缓存，启动"+readyTimeText()+""
-      :"分组模型首次下载完成（约 10MB，"+readyTimeText()+"，"+savedToDbText()+"）";
-  if(modelState==="failed")
-    return "分组模型没跑起来："+modelFailDetail;
-  if(transport==="db")
-    return "正在查模型缓存…";
-  if(modelFromDb)
-    return "分组模型已缓存，正在启动…"+modelWaitText()+"";
-  return "首次下载分组模型："+modelProgressText()+modelWaitText()+
-    " · 下完存进缓存，下次秒开";
+  if(modelState==="ready")return "自动认人准备好了";
+  if(modelState==="failed")return "自动认人这次没准备好";
+  return "正在准备自动认人…";
 }
 var modelCacheState="unknown";  
 function renderModelBox(){
   var line=$("cacheLine");if(!line)return;
   if(modelState==="ready")
-    line.innerHTML=modelFromDb
-      ?"<b>分组模型已缓存</b> · 启动"+esc(readyTimeText())+"，选照片就能分组"
-      :"<b>分组模型已就绪</b> · 首次下载"+esc(readyTimeText())+"，"+esc(savedToDbText());
+    line.innerHTML="<b>自动认人已准备好</b>，选照片就能分组";
   else if(modelState==="failed")
-    line.textContent="分组模型这次没跑起来，选照片后我会再试，详情在分组那一步显示";
-  else if(modelCacheState==="cached")
-    line.innerHTML="<b>分组模型已缓存</b> · 选照片就能分组，照片只在本机处理";
-  else if(modelCacheState==="miss")
-    line.textContent="首次分组需下载模型（约 10MB），点选择开始下，之后秒开";
+    line.textContent="自动认人这次没准备好，选照片后会自动再试一次";
+  else if(modelState==="loading"){
+    line.textContent="正在准备自动认人…";
+  }
   else line.textContent="";
 }
 function emitModelStatus(){
@@ -8337,14 +8336,17 @@ function attemptBlob120(parts,graphOpt){
   });
 }
 function downloadCompatEngine(gen){
+  return downloadCompatEngineExternal(gen);
+}
+function downloadCompatEngineExternal(gen){
   return idbGetBytes("face116-gzip-v1",FACE116_GZIP_TOTAL).then(function(cached){
     if(cached)return cached;
     window.__faceB64b=[];
     var opts={dir:"assets/facejs2/",prefix:"f",globalName:"__faceB64b",count:FACEJS2_COUNT};
-    initAttemptLabel="主引擎初始化没成，正在下载兼容模式引擎（约 3MB，多路并行）…";
+    initAttemptLabel="正在准备自动认人…";
     emitModelStatus();
     return loadScriptChunks(FACEJS2_COUNT,opts,function(done){
-      initAttemptLabel="主引擎初始化没成，正在下载兼容模式引擎（"+done+"/"+FACEJS2_COUNT+" 片，约 3MB）…";emitModelStatus();
+      emitModelStatus();
     },gen).then(function(){
       var pieces=window.__faceB64b;
       var out=new Uint8Array(FACE116_GZIP_TOTAL),off=0;
@@ -8412,7 +8414,7 @@ function initOrt(gzipByKind,gen){
           "。"+envDiagText());
       }
       var a=attempts[i];
-      initAttemptLabel="分片下齐，正在初始化（"+a.label+"，第 "+(i+1)+"/"+attempts.length+" 种方式）…";
+      initAttemptLabel="正在准备自动认人…";
       emitModelStatus();
       releaseSessions();
       return Promise.resolve().then(a.run).then(function(){
@@ -8556,6 +8558,41 @@ function saveModelToDb(bytes){
   });
 }
  
+/* 拆分部署：index.html 是小文件，模型不在页面里内联。
+   分组模型从同目录 assets/facejs/（脚本分片）加载，取不到再走
+   assets/face/（fetch 分片）；认物 assets/objjs/、兼容引擎 assets/facejs2/。
+   全部相对路径、同源，上传清单见 assets/UPLOAD-MANIFEST.txt。
+   embeddedBytes 仅作可选内联块的兼容读取，找不到返回 null 走分片。 */
+function embeddedBytes(id,total,onProgress){
+  return new Promise(function(resolve){
+    function find(){
+      var el=document.getElementById(id);
+      if(el)return Promise.resolve(el);
+      if(document.readyState==="loading")
+        return new Promise(function(r){
+          document.addEventListener("DOMContentLoaded",function(){r(document.getElementById(id))});
+        });
+      return Promise.resolve(null);
+    }
+    find().then(function(el){
+      if(!el){resolve(null);return}
+      var txt=el.textContent.replace(/\s+/g,"");
+      if(!txt){resolve(null);return}
+      var out=new Uint8Array(total),pos=0,off=0,CH=1048576;
+      (function step(){
+        var end=Math.min(txt.length,pos+CH),bin;
+        try{bin=atob(txt.slice(pos,end))}catch(e){resolve(null);return}
+        if(off+bin.length>total){resolve(null);return}
+        for(var j=0;j<bin.length;j++)out[off+j]=bin.charCodeAt(j);
+        off+=bin.length;pos=end;
+        if(onProgress)try{onProgress(off,total)}catch(e){}
+        if(pos<txt.length)setTimeout(step,0);
+        else resolve(off===total?out:null);
+      })();
+    }).catch(function(){resolve(null)});
+  });
+}
+
 function loadScriptChunks(count,opts,onDone,gen){
   var next=0,done=0;
   function worker(){
@@ -8696,13 +8733,14 @@ function loadModel(onStatus){
         return initFromBytes(all,false);
       }).catch(function(fetchErr){
         if(modelDownloadOk)throw fetchErr;
-        throw new Error("脚本分片路失败："+String((scriptErr&&scriptErr.message)||scriptErr)+
-          "；fetch 分片路也失败："+String((fetchErr&&fetchErr.message)||fetchErr));
+        throw new Error("自动认人模型文件没加载全：请确认 index.html 同目录下的 assets 文件夹已完整上传（清单见 assets/UPLOAD-MANIFEST.txt），再点重试。"+
+          "（详情：脚本分片路失败："+String((scriptErr&&scriptErr.message)||scriptErr)+
+          "；fetch 分片路也失败："+String((fetchErr&&fetchErr.message)||fetchErr)+"）");
       });
     });
   }
-  modelPromise=Promise.resolve()
-    .then(function(){emitModelStatus();return idbGetModel();})
+  function cacheOrDownload(){
+    return idbGetModel()
     .then(function(cached){
       if(gen!==loadGen)return false;
       if(cached){
@@ -8713,7 +8751,7 @@ function loadModel(onStatus){
              
             modelFromDb=false;modelDownloadOk=false;initAttemptLabel="";
             return idbDeleteModel().then(function(){
-              initAttemptLabel="缓存里的模型字节坏了，已清掉，正在重新下载…";
+              initAttemptLabel="正在准备自动认人…";
               emitModelStatus();
               return downloadAndInit();
             });
@@ -8724,7 +8762,10 @@ function loadModel(onStatus){
       }
       modelCacheState="miss";emitModelStatus();
       return downloadAndInit();
-    })
+    });
+  }
+  modelPromise=Promise.resolve()
+    .then(function(){emitModelStatus();return cacheOrDownload();})
     .then(function(){
       if(gen!==loadGen)return false;
       clearInterval(modelTimer);
@@ -8776,21 +8817,16 @@ function startModelOnIntent(){
   loadModel(null);
 }
 function initModelLazy(){
-  function probe(){
+  /* 分组模型在同目录 assets/ 分片里，打开页面就后台加载准备好，
+     用户选方向、选主题的工夫它已经就绪，选照片不用等。 */
+  function start(){
     if(modelState!=="idle")return;
-    idbHasModel().then(function(has){
-      if(modelState!=="idle")return;
-      modelCacheState=has?"cached":"miss";
-      renderModelBox();
-      if(has)loadModel(null);  
-    }).catch(function(){
-      modelCacheState="miss";renderModelBox();
-    });
+    loadModel(null);
   }
-  if(window.requestIdleCallback)requestIdleCallback(probe,{timeout:3000});
-  else setTimeout(probe,900);
+  if(window.requestIdleCallback)requestIdleCallback(start,{timeout:1500});
+  else setTimeout(start,300);
 }
- 
+
 window.__modelInfo=function(){
   return{
     state:modelState,source:modelSourceLabel,transport:transport,
@@ -8960,7 +8996,7 @@ function detectObjectsInBackground(){
 }
 function objectSummaryText(){
   if(objState==="failed")
-    return gamesEnabled()?"认物模型这次没下下来，宝宝游戏只用人物和观察题出题，认不到的东西绝不编。":"认物模型这次没下下来，文案就不写认物结果，认不到的东西绝不编。";
+    return gamesEnabled()?"照片里的小东西这次没认出来，宝宝游戏先用人物和观察题出题。":"照片里的小东西这次没认出来，文案就不写这些。";
   var counts={};
   photos.forEach(function(p){
     (p.objects||[]).forEach(function(o){
@@ -8969,11 +9005,10 @@ function objectSummaryText(){
   });
   var names=Object.keys(counts).sort(function(a,b){return counts[b]-counts[a]});
   if(names.length)
-    return "还认出了照片里的东西："+names.slice(0,8).map(function(n){return n+"×"+counts[n]}).join("、")+
-      +(gamesEnabled()?"。宝宝游戏会按这些真实结果出题（学小猫叫、指一指苹果、数一数这种），认不到的绝不编。":"。文案会按这些真实结果写，认不到的绝不编。");
+    return "还认出了照片里的东西："+names.slice(0,8).map(function(n){return n+"×"+counts[n]}).join("、")+"。";
   if(objState==="ready"&&photos.length&&photos.every(function(p){return p.objectsDone}))
-    return gamesEnabled()?"认物模型看完了，这批照片里没认出把握大的小猫、苹果、皮球这类东西，宝宝游戏就用人物和观察题出题，不编造。":"认物模型看完了，这批照片里没认出把握大的小猫、苹果、皮球这类东西，文案就不写这些，不编造。";
-  return gamesEnabled()?"认物模型后台准备中（认小猫小狗苹果皮球，给宝宝游戏出题），你先确分组物就行；好了会自动用上。":"认物模型后台准备中（认小猫小狗苹果皮球，给文案找证据），你先确分组物就行；好了会自动用上。";
+    return gamesEnabled()?"没认出把握大的小猫、苹果、皮球这类东西，宝宝游戏先用人物和观察题出题。":"没认出把握大的小东西，文案就不写这些。";
+  return "正在看看照片里有什么小东西，你先确认分组就行。";
 }
 function updateObjLine(){
   var el=$("objLine");
@@ -9593,35 +9628,30 @@ function continueWithoutRecognition(){
   buildPersons();renderPeople();detectObjectsInBackground();enhanceAll();
   setBar("你选择了不用分组直接做：文案会写得通用，叫法也不会乱编。想分组随时点重试分组");
 }
-function recognitionError(title,msg,detail){
+function recognitionError(title,msg){
   recognitionBlocked=true;
-  var total=totalFaceCount();
   persons=[];syncPeople();
   $("analyzeBox").innerHTML="";
-  $("peopleBox").innerHTML='<div class="report"><b>'+esc(title)+'</b><br>'+esc(msg)+
-    '<div class="logline">分析日志（'+esc(modelSourceLabel)+'）：每张检出脸数（序号:脸数）'+esc(perPhotoLog())+
-    '；共检出 <b>'+total+' 张脸</b>'+(total?'，归类没完成':'，归成 <b>0 簇</b>')+'。'+
-    (detail?'<br>出错详情：'+esc(detail):'')+'</div>'+
-    '<br>我不会拿通用文案假装分析成功。点重试分组，我会重建分析引擎、换小尺寸和旋转方向降级再跑一遍；也可以加几张正脸清楚的照片再试。也可以明确选择不用分组、直接选文案叫法示例做相册。</div>'+
-    '<div class="row-btns"><button class="btn btn-main" id="retryRecBtn">重试分组（重建引擎+降级再跑）</button>'+
+  $("peopleBox").innerHTML='<div class="report"><b>'+esc(title)+'</b><br>'+esc(msg)+'</div>'+
+    '<div class="row-btns"><button class="btn btn-main" id="retryRecBtn">重试分组</button>'+
     '<button class="btn btn-ghost" id="moreRecBtn">再加几张照片</button>'+
-    '<button class="btn btn-ghost" id="continueNoRecBtn">不用分组，直接做相册（文案通用）</button></div>';
+    '<button class="btn btn-ghost" id="continueNoRecBtn">不用分组，直接做相册</button></div>';
   $("retryRecBtn").addEventListener("click",retryRecognition);
   $("moreRecBtn").addEventListener("click",function(){
     fileIn.click();
   });
   $("continueNoRecBtn").addEventListener("click",continueWithoutRecognition);
-  setBar("分析没跑成：先点重试分组，我不会假装分组成功就生成");
+  setBar("分组没跑成：点重试分组，或不用分组直接做");
   try{$("secPeople").scrollIntoView({behavior:"smooth"})}catch(e){}
 }
 async function analyze(autoMake){
   if(dupReview)return;  
   analyzing=true;recognitionBlocked=false;
   $("secPeople").style.display="block";$("st2").classList.add("on");
-  $("peopleBox").innerHTML="";setBar("我正在干活，你歇着…");
+  $("peopleBox").innerHTML="";setBar("正在识别人物…");
   var box=$("analyzeBox");
   box.innerHTML='<div class="analyze"><div class="face"><svg width="38" height="38" viewBox="0 0 48 48" aria-hidden="true"><circle cx="16" cy="19" r="3.4" fill="#6b4a00"/><circle cx="32" cy="19" r="3.4" fill="#6b4a00"/><path d="M14 30c3 5 17 5 20 0" stroke="#6b4a00" stroke-width="3.6" fill="none" stroke-linecap="round"/></svg></div>'+
-    '<h3 class="art">我正在看照片</h3><p id="anStatus">准备中…</p><div class="pbar"><i id="anBar"></i></div></div>';
+    '<h3>正在识别人物</h3><p id="anStatus">准备中…</p><div class="pbar"><i id="anBar"></i></div></div>';
   function status(t,pct){var el=$("anStatus"),b=$("anBar");if(el)el.textContent=t;if(b)b.style.width=Math.min(100,pct)+"%"}
   if(!autoMake){try{$("secPeople").scrollIntoView({behavior:"smooth"})}catch(e){}}
   var stage="准备";
@@ -9634,22 +9664,27 @@ async function analyze(autoMake){
          
         ortGraphOpt="disabled";modelNeedsRebuild=false;
         modelState="idle";yunetSession=null;sfaceSession=null;modelPromise=null;
-        status("正在重建分析引擎（降级模式）…",10);
+        status("正在重新准备自动认人…",10);
       }
       try{ok=await loadModel(status)}
-      catch(err){ok=false;modelFailDetail=errText(err)}
+      catch(err){ok=false}
+      if(!ok){
+        /* 自动再试一次，不把失败直接甩给用户 */
+        status("自动认人没准备好，正在自动再试一次…",8);
+        modelState="idle";yunetSession=null;sfaceSession=null;modelPromise=null;
+        try{ok=await loadModel(status)}catch(err){ok=false}
+      }
       if(!ok){
         analyzing=false;
-        recognitionError("分组模型没下载成功，分组没跑成。",
-          modelFailDetail+" 已经换过几种下载方式，多半是当前网络不通畅。换个网络（关掉代理/切 Wi-Fi 或流量）或稍后再点重试，我会换下载方式重下；也可以不用分组、直接选叫法示例做。",
-          "阶段：加载分组模型；"+modelFailDetail);
+        recognitionError("自动认人这次没准备好。",
+          "点「重试分组」再试一次；也可以不用分组，直接做相册，文案会写得通用一些。");
         return;
       }
       var done=0,found=0,rebuilt=false,consecFail=0;
       for(var k=0;k<todo.length;k++){
         var item=todo[k];done++;
         stage="分组第 "+(item.i+1)+" 张";
-        status("正在分组…第 "+(item.i+1)+" 张（共 "+photos.length+" 张，已检出 "+found+" 张脸）",
+        status("正在认人分组…第 "+(item.i+1)+" / "+photos.length+" 张",
           15+70*done/Math.max(1,todo.length));
         await tick();
          
@@ -9666,7 +9701,7 @@ async function analyze(autoMake){
           item.p.faces=faces;item.p.detectFailed=false;item.p.detectError="";
           item.p.detectPass=faces._pass||"";
           found+=faces.length;consecFail=0;
-          status("第 "+(item.i+1)+" 张看完了：检出 "+faces.length+" 张脸（累计 "+found+" 张）",
+          status("正在认人分组…第 "+(item.i+1)+" / "+photos.length+" 张",
             15+70*done/Math.max(1,todo.length));
         }catch(err){
           console.error("face detect failed photo "+(item.i+1),err);
@@ -9676,7 +9711,7 @@ async function analyze(autoMake){
              
             rebuilt=true;ortGraphOpt="disabled";
             modelState="idle";yunetSession=null;sfaceSession=null;modelPromise=null;
-            status("分析引擎出错，正在重建后降级重试第 "+(item.i+1)+" 张…",
+            status("这一张没认出来，换个方式再试…",
               15+70*done/Math.max(1,todo.length));
             var ok2=false;
             try{ok2=await loadModel(status)}catch(e2){ok2=false}
@@ -9713,10 +9748,9 @@ async function analyze(autoMake){
     photos.forEach(function(p,i){try{guessScene(p,i)}catch(e){console.error("guessScene",e)}});
     if(total===0){
       analyzing=false;
-      recognitionError(failed?"分析没跑成，一张脸都没检出。":"一张脸都没检出，分组没跑成。",
-        (failed?"分析引擎在这台设备/浏览器上跑到一半出错了，我已经重建引擎、换小尺寸和旋转方向降级重试过，还是没检出脸。换个浏览器（比如系统自带浏览器或 Chrome）再试，成功率最高。":
-          "这批照片里一张清楚的脸都没检出（背影、侧脸、太小、太糊都可能），我已经换小尺寸、低阈值、旋转方向都试过了。加几张正脸清楚的照片，或者点重试分组再跑一遍。"),
-        (lastDetectError?"最近一次错误："+lastDetectError:"每张都跑完了但没检出脸（已试 960/640/旋转方向）"));
+      recognitionError(failed?"这批照片没认出人来。":"这批照片里没认出清楚的脸。",
+        (failed?"在这台设备上试了几种方式都没认出来。换个浏览器（系统自带浏览器或 Chrome）再试，或者不用分组直接做相册。":
+          "背影、侧脸、太小、太糊都可能认不出来。加几张正脸清楚的照片，或者不用分组直接做相册。"));
       return;
     }
     try{
@@ -9725,18 +9759,17 @@ async function analyze(autoMake){
     }catch(err){
       console.error("buildPersons/renderPeople failed",err);
       analyzing=false;
-      recognitionError("脸检出来了，但归类这一步出错。",
-        "一共检出了 "+total+" 张脸，是把同一个人归到一起时出的错，不是没分出组。点重试分组会重建引擎降级再跑。",
-        "阶段："+stage+"；"+errText(err));
+      recognitionError("分组这一步出错了。",
+        "人认出来了，但把同一个人归到一起时出了错。点重试分组再跑一遍，或者不用分组直接做相册。");
       return;
     }
     var pendingN=persons.filter(function(x){return x.pendingIdentity&&!x.confirmed}).length;
     var pendFaceN=pendingFaces().length;
     var dupLater=pendingDupGroups().length;
-    setBar(photos.length+" 张照片看完了：检出 "+total+" 张脸，归成 "+persons.length+" 个人"+
-      (pendingN?"，"+pendingN+" 位组还没选示例叫法":"")+
-      (pendFaceN?"，另有 "+pendFaceN+" 张脸没敢乱归、在待确认里":"")+
-      (dupLater?"。先选示例叫法（可不改），点生成相册时最后再挑重复照片":"。瞄一眼没问题就生成吧"));
+    setBar(photos.length+" 张照片看完了，分出 "+persons.length+" 个人"+
+      (pendingN?"，"+pendingN+" 组等你确认谁是谁":"")+
+      (pendFaceN?"，还有 "+pendFaceN+" 张脸在待确认里":"")+
+      (dupLater?"。确认完点生成相册，重复照片生成前再挑":"。确认没问题就生成相册"));
     var silentFaces=silentSuspectFaceCount();
     if(silentFaces)try{console.info("[album] 太小/太糊的脸静默忽略 "+silentFaces+
       " 张，界面不提示；静默排除的照片累计 "+silentExcludedPhotos+" 张")}catch(e){}
@@ -9745,9 +9778,8 @@ async function analyze(autoMake){
   }catch(err){
     console.error("analyze failed at "+stage,err);
     analyzing=false;
-    recognitionError("分析中途出错，分组没跑成。",
-      "出错在「"+stage+"」这一步，原因写在下面日志里，不用去翻控制台。点重试分组，我会重建分析引擎、换小尺寸和旋转方向降级再跑一遍，不会拿通用文案糊弄你。",
-      "阶段："+stage+"；"+errText(err));
+    recognitionError("分组中途出错了。",
+      "点重试分组再跑一遍，或者不用分组直接做相册。");
   }
 }
 
@@ -10018,52 +10050,25 @@ function syncPeople(){
 function reportHTML(){
   var dated=photos.filter(function(p){return p.date});
   var undated=photos.length-dated.length;
-  var dates=dated.map(function(p){return p.date}).sort();
-  var span=dates.length>1?daysBetween(dates[0],dates[dates.length-1]):0;
-  var sceneCount={};
-  photos.forEach(function(p){sceneCount[p.scene]=(sceneCount[p.scene]||0)+1});
-  var sceneStr=Object.keys(sceneCount).map(function(k){return k+" "+sceneCount[k]+" 张"}).join("、");
-  var totalFaces=totalFaceCount();
   var pendingN=persons.filter(function(x){return x.pendingIdentity&&!x.confirmed}).length;
-  var top=persons.slice().sort(function(a,b){return b.count-a.count})[0];
-  var noFaceIdx=photos.map(function(p,i){return(!p.faces||!p.faces.length)&&!p.detectFailed?i+1:null}).filter(Boolean);
-  var failedIdx=photos.map(function(p,i){return p.detectFailed?i+1:null}).filter(Boolean);
   var pend=pendingFaces().length;
-  var backN=pendingFaces().filter(function(e){return e.face.backCandidate}).length;
-  var backAssignedN=0;
-  photos.forEach(function(p){(p.faces||[]).forEach(function(f){if(f.backAssigned&&!f.ignored)backAssignedN++})});
-  var html="我看完了 <b>"+photos.length+" 张</b>照片，检出 <b>"+totalFaces+" 张脸</b>，归成 <b>"+persons.length+" 个人</b>"+
-    (pendingN?"（其中 <b>"+pendingN+" 组还没选示例叫法</b>）":"")+
-    (pend?"，另有 <b>"+pend+" 张脸</b>没敢乱归、在下面待确认"+(backN&&currentAudience==="baby"?"（含 "+backN+" 张疑似宝宝背影）":""):"")+
-    (backAssignedN?"，<b>"+backAssignedN+" 张没露脸的背影</b>我靠体态先归到宝宝名下了（不对的话在宝宝那行点那张小图拆出来）":"")+
-    (top?"，出镜最多的是<b>"+esc(personLabel(top))+"</b>（"+top.count+" 张照片）":"")+"。场景我推断是："+esc(sceneStr)+"。";
+  var failedIdx=photos.map(function(p,i){return p.detectFailed?i+1:null}).filter(Boolean);
+  var html="看完了 <b>"+photos.length+" 张</b>照片，分出 <b>"+persons.length+" 个人</b>"+
+    (pendingN?"，其中 <b>"+pendingN+" 组</b>等你确认谁是谁":"")+
+    (pend?"，还有 <b>"+pend+" 张脸</b>没敢乱归，在下面待确认":"")+"。";
   if(dated.length&&!undated)
-    html+="时间从 "+fmtDate(dates[0])+" 到 "+fmtDate(dates[dates.length-1])+(span>0?"，跨了 <b>"+span+" 天</b>":"")+"，已经按拍摄日期排好顺序。";
+    html+="已经按拍摄日期排好顺序。";
   else if(dated.length&&undated)
-    html+="其中 <b>"+dated.length+" 张</b>读到了拍摄日期（"+fmtDate(dates[0])+" 到 "+fmtDate(dates[dates.length-1])+"），按日期排在前面；另外 <b>"+undated+" 张</b>没读到拍摄日期，我不会拿文件时间冒充，按你选择的顺序接在后面，页脚会写「第几张」。";
+    html+="有拍摄日期的已按日期排在前面，其余按你选择的顺序接在后面。";
   else
-    html+="这批照片里没读到拍摄日期，我不会拿文件时间冒充，已经按你选择的顺序排好，页脚会写「第几张」。按拍摄先后重新选一次，故事线会更顺。";
-  if(modelState==="failed")
-    html+="<b>分组模型这次没下载成功，分组没跑成</b>（"+esc(modelFailDetail)+"），下面没有编造的人物。点「重试分组」会换下载方式重下；也可以明确选择不用分组、直接选文案叫法示例，文案会写得通用。";
-  else if(totalFaces===0)
-    html+="<b>一张脸都没检出，分组没跑成</b>，下面没有编造的人物。点「重试分组」再跑一遍，或加几张正脸清楚的照片。";
+    html+="这批照片没读到拍摄日期，按你选择的顺序排。";
+  if(modelState==="failed"||totalFaceCount()===0)
+    html+="<b>这次没分出组</b>，点「重试分组」再跑一遍，或加几张正脸清楚的照片。";
   else if(failedIdx.length)
-    html+="<b>第 "+failedIdx.join("、")+" 张分组失败</b>，其余照片已分好组。点「重试分组」可以把失败的也补上。";
-   
-  var clusterStr=persons.map(function(per,i){
-    return "簇"+(i+1)+" "+personLabel(per)+" "+per.count+"张照片/"+per.members.length+"张脸"+(per.solo?"（只出现一次）":"");
-  }).join("；");
-  html+='<div class="logline">分析日志（'+esc(modelSourceLabel)+'）：'+
-    '每张检出脸数（序号:脸数）<b>'+esc(perPhotoLog())+'</b>；共检出 <b>'+totalFaces+' 张脸</b>，归成 <b>'+persons.length+' 簇</b>'+
-    (clusterStr?"："+esc(clusterStr):"")+
-    "；"+noFaceIdx.length+" 张照片没检出脸"+(noFaceIdx.length?"（第 "+noFaceIdx.join("、")+" 张）":"")+
-    (failedIdx.length?"；"+failedIdx.length+" 张分组失败（第 "+failedIdx.join("、")+" 张）":"")+
-    (pend?"；"+pend+" 张脸没敢自动归类，在下面「待确认」里等你点一下":"")+"。</div>";
-  html+='<div class="logline" id="objLine">'+esc(objectSummaryText())+'</div>';
+    html+="有 <b>"+failedIdx.length+" 张</b>没认出来，其余已分好；点「重试分组」可以补上。";
   if(removedDups.length)
-    html+="<br>另外有 <b>"+removedDups.length+" 张</b>重复/高度类似照片按你的选择没进相册（只是不进相册，你手机里的原文件没动），上面「已剔除的重复照片」里随时能恢复；上面的张数和大小都只算进相册的照片。";
-  html+="<br>"+sizeLineHTML();
-  html+="<br>下面只选一件事：<b>每组在文案里用什么叫法</b>（示例，可不改，不收集）。"+esc(currentLine().reportAsk)+"只出现一次或没露脸的，我没敢硬归给某个人，放在「还没分组的照片」里，点一下并到哪组，也可以全部忽略直接生成。同一组被拆成两个，点「合并」；哪张分错了组，点那张小图就能拆出来。场景没把握的照片文案会写得宽泛，不瞎编情节。做完记得下载存好。";
+    html+="另外有 <b>"+removedDups.length+" 张</b>重复照片按你的选择没进相册，上面随时能恢复。";
+  html+="<br><b>接下来确认谁是谁</b>：点一下每组的叫法，猜对不用点。确认完点生成相册，重复照片生成前再挑。";
   return '<div class="report">'+html+'</div>';
 }
 function pendingReason(e){
@@ -10099,8 +10104,8 @@ function movePhoto(from,to){
  
 function blessStepHTML(){
   var bless=userBlessText();
-  return '<div class="bless-step"><h3>最后一步：写一句放在相册里的话（本机演示）</h3>'+
-    '<p class="bs-sub">这是<b>本机演示</b>：你在这里写的一句示例文字，会放进相册章节页和寄语页的二维码里，扫码看到的就是这句，点喇叭还能听朗读；它只存在你下载的文件里，不收集、不上传。我不会替你编祝福——<b>不写也行，那就不放二维码</b>。想留声音的话，下面先试录一段听听：这是<b>本机试录</b>，录完能回放、能下载存好，刷新页面就没了，不会发给任何人。</p>'+
+  return '<div class="bless-step"><h3>最后一步：写一句放在相册里的话（选填）</h3>'+
+    '<p class="bs-sub">写一句话放进相册的二维码里，扫码就能看到、点喇叭能听朗读。<b>不写也行</b>，那就不放二维码。也可以试录一段声音，下载存好。</p>'+
     '<textarea id="blessInput" maxlength="120" aria-label="写一句放在相册里的话，本机演示" placeholder="比如一句祝福、一句心里话（只写进你下载的文件）">'+esc(userBlessing)+'</textarea>'+
     '<div class="bs-status" id="blessStatus">'+(bless
       ?"<b>写好了。</b>生成后二维码里装的就是这句示例文字，只在你下载的文件里。"
@@ -10108,7 +10113,7 @@ function blessStepHTML(){
     '<div class="rec-row"><button class="rec-btn" id="blessRecBtn" type="button">试录一段声音</button>'+
     '<button class="rec-dl" id="blessRecDl" type="button" style="display:none">下载这段试录存好</button></div>'+
     '<audio id="blessRecAudio" controls style="display:none"></audio>'+
-    '<p class="rec-note" id="blessRecNote">本机试录是留记忆用的：把想说的话试录下来，下载存好。刷新页面这段就没了，不会自动保存，也不会发给任何人。</p>';
+    '<p class="rec-note" id="blessRecNote">试录刷新页面就没了，想留住记得下载存好。</p>';
 }
 function renderPeople(anchor){
   renderDupRemoved();
@@ -10123,7 +10128,7 @@ function renderPeople(anchor){
   var html=reportHTML();
   var needRetry=modelState==="failed"||totalFaceCount()===0||photos.some(function(p){return p.detectFailed});
   if(needRetry)
-    html+='<div class="row-btns" style="margin:0 0 14px"><button class="btn btn-butter" id="retryModelBtn">重试分组（重建引擎+降级再跑）</button></div>';
+    html+='<div class="row-btns" style="margin:0 0 14px"><button class="btn btn-butter" id="retryModelBtn">重试分组</button></div>';
   persons.forEach(function(per){
     var chips=allRoles(per.role).map(function(r){
       return '<button class="chip'+(per.role===r&&!per.pendingIdentity?" on":"")+'" data-person="'+per.id+'" data-role="'+r+'">'+r+'</button>';
@@ -10148,7 +10153,7 @@ function renderPeople(anchor){
       :"";
     html+='<div class="person" data-anchor="per:'+(per.memberUids[0]||per.id)+'"><img class="faceimg" src="'+per.crop+'" alt="分析到的人物"><div>'+
       '<h3>'+head+'</h3>'+
-      '<div class="sub">在 '+per.count+' 张照片里出现（'+per.members.length+' 张脸）'+(per.guessLabel?" · "+esc(per.guessLabel):"")+'</div>'+
+      '<div class="sub">出现在 '+per.count+' 张照片里'+(per.guessLabel?" · "+esc(per.guessLabel):"")+'</div>'+
       '<div class="chips">'+chips+'</div>'+'<div class="custom-role"><input data-custom-input="'+per.id+'" maxlength="8" placeholder="文案叫法示例（选填），如：家人、朋友" aria-label="文案叫法示例，选填">'+'<button type="button" data-custom-btn="'+per.id+'">用这个示例</button></div>'+mergeHtml+splitHtml+'</div></div>';
   });
   if(!persons.length)html+='<p class="note">还没有分出组。点上面「重试分组」再跑一遍，或加几张正脸清楚的照片；我不会编造人物。</p>';
@@ -10171,14 +10176,13 @@ function renderPeople(anchor){
       '<button class="btn btn-ghost" id="ignoreAllPendBtn">待确认的全部忽略</button></div>';
   }
   html+='<div class="strip-head"><h3 class="art">照片顺序和场景</h3></div>';
-  html+='<p class="strip-help"><b>顺序</b>就是相册里翻页的顺序：第 1 张在前面。用每张下面的「← 前移 / 后移 →」调顺序，也可以按住照片拖到别的位置；调好后生成相册就按这个顺序排（封面还是我挑的最好看那张）。<br>'+
-    '<b>场景</b>是我看照片猜的（比如吃饭、合影），它只影响这张照片的标题文案往哪儿靠，<b>不用你填</b>；猜错了点照片下面那个标签改一下，文案会跟着改。不改也没关系，拿不准我写得宽泛，不瞎编。</p>';
+  html+='<p class="strip-help">用「← 前移 / 后移 →」或拖动照片调顺序，相册就按这个顺序翻页。<b>场景</b>是我猜的，只影响文案，猜错点标签改一下，不改也行。</p>';
   html+='<div class="strip">'+photos.map(function(p,i){
     var sceneList=currentScenes().slice();
     if(sceneList.indexOf(p.scene)<0)sceneList.push(p.scene);
     var opts=sceneList.map(function(s){return '<option value="'+s+'"'+(p.scene===s?" selected":"")+'>'+s+'</option>'}).join("");
-    var faceInfo=p.detectFailed?"分组失败":(p.faces&&p.faces.length
-      ?("检出"+p.faces.length+"张脸"+(p.faces.some(function(f){return f.backAssigned})?" · 背影已归宝宝":(p.faces.some(function(f){return f.backCandidate&&f.pending})&&currentAudience==="baby"?" · 疑似宝宝背影":"")))
+    var faceInfo=p.detectFailed?"这张没认出来":(p.faces&&p.faces.length
+      ?(p.faces.some(function(f){return f.backAssigned})?"背影已归宝宝":(p.faces.some(function(f){return f.backCandidate&&f.pending})&&currentAudience==="baby"?"疑似宝宝背影":""))
       :currentLine().noFaceNote);
     return '<div class="thumb" draggable="true" data-thumb="'+i+'" data-anchor="thumb:'+p.uid+'">'+
       '<span class="ord-badge">第 '+(i+1)+' 张</span>'+
@@ -10189,7 +10193,7 @@ function renderPeople(anchor){
       '<button type="button" data-move="'+i+':1" '+(i===photos.length-1?"disabled":"")+' aria-label="把第'+(i+1)+'张往后挪">后移 →</button></div>'+
       '<div class="scene-lab">我猜这张是（猜错点下面改）</div>'+
       '<select data-scene="'+i+'" aria-label="这张照片是什么场景，我猜的，猜错点这里改" title="场景是我猜的，只影响这张的文案，猜错再改">'+opts+'</select>'+
-      '<div class="who2">'+faceInfo+' · '+esc(Array.from(p.people).join(" · "))+'</div>'+
+      '<div class="who2">'+(faceInfo?faceInfo+' · ':'')+esc(Array.from(p.people).join(" · "))+'</div>'+
       '<div class="when">'+(p.date?fmtShort(p.date)+(p.dateSrc==="exif"?" · 拍摄日":""):"第 "+(i+1)+" 张 · 无拍摄日期")+'</div></div></div>';
   }).join("")+'</div>';
   html+=blessStepHTML();
@@ -11990,8 +11994,8 @@ function startAgainBook(){
   }
   if(window.__wizardGo)window.__wizardGo(2,true);
   setBar(wasBaby
-    ?"已切到回忆录大字主题：同一批照片，分组和称呼都留着，选好主题点「用这个主题，再做一本」"
-    :"同一批照片再做一本：分组和称呼都留着，换个主题，或点「上一步」换方向");
+    ?"已切到回忆录大字版：同一批照片，点一个主题就成册"
+    :"同一批照片再做一本：点一个主题就成册，或点「上一步」换方向");
 }
 function cancelAgainBook(){
   if(!againMode||!againSnapshot)return;
@@ -12039,14 +12043,6 @@ function confirmAgainBook(){
   makeBook(false);
 }
 $("againCancelBtn").addEventListener("click",cancelAgainBook);
-document.addEventListener("click",function(e){
-  if(!againMode)return;
-  var b=e.target.closest?e.target.closest("#next2"):null;
-  if(!b)return;
-  e.preventDefault();e.stopPropagation();
-  confirmAgainBook();
-},true);
-
 function showPage(){
   $("stage").innerHTML=pages[cur].html;
   ensureFontsForHTML(pages[cur].html);  
@@ -12553,9 +12549,7 @@ function themeChipHTML(id){
   return '<button class="theme-chip" data-theme="'+id+'" aria-pressed="'+String(id===currentThemeId)+
     '" aria-label="选择主题：'+esc(t.name)+(t.age?"（"+esc(t.age)+(t.readLarge?"，大字易读":"")+"）":"")+'，'+esc(t.desc)+'">'+themeCoverHTML(id)+
     '<span class="theme-label"><b>'+esc(t.name)+'</b><small>'+esc(t.desc)+'</small>'+
-    '<span class="theme-meta">'+agePill+'<span class="theme-dots">'+
-    dots.map(function(c){return '<i style="background:'+c+'"></i>'}).join("")+
-    '</span>'+esc(skelLabel)+'版式·'+esc(WEBFONTS[TC_CARD_FONT[id]||TC_BABY_FONT[id]||((t.fonts[0]==='longcang'||t.fonts[0]==='maocao')?'xiaowei':t.fonts[0])].label.replace('站酷','').replace('庆科',''))+'</span></span></button>';
+    (agePill?'<span class="theme-meta">'+agePill+'</span>':"")+'</span></button>';
 }
  
 var tcFontTimer=null;
@@ -12726,6 +12720,7 @@ initModelLazy();
   var order=["eye","ear","hand","mouth"],curSense=0,timer=null;
   var tabsBox=document.getElementById("senseTabs");
   function setSense(name){
+    if(!document.getElementById("demoTitle"))return;
     curSense=order.indexOf(name);if(curSense<0)curSense=0;
     var demo=document.getElementById("bookDemo");if(demo)demo.setAttribute("data-mode",name);
     document.querySelectorAll(".sense-tab").forEach(function(b){
@@ -12741,7 +12736,7 @@ initModelLazy();
     if(cap&&!reduced){cap.classList.remove("swap");void cap.offsetWidth;cap.classList.add("swap")}
   }
   function armTimer(){
-    clearInterval(timer);if(reduced)return;
+    clearInterval(timer);if(reduced||!tabsBox)return;
     timer=setInterval(function(){setSense(order[(curSense+1)%4])},4600);
   }
   if(tabsBox){
@@ -12841,12 +12836,6 @@ initModelLazy();
   var labels=["","第 1 步 · 创作方向","第 2 步 · 选一种主题","第 3 步 · 选择照片"];
   var step=1,finished=false;
   function themeName(){try{return currentTheme().name}catch(e){return ""}}
-  function syncNext2(){
-    var b=document.getElementById("next2");
-    if(b)b.innerHTML=(typeof againMode!=="undefined"&&againMode)
-      ?"用「"+themeName()+"」再做一本&nbsp;→"
-      :"用「"+themeName()+"」&nbsp;→";
-  }
   function go(n,focus){
     step=n;finished=false;
     doneBar.hidden=true;postSteps.hidden=true;
@@ -12858,7 +12847,6 @@ initModelLazy();
       if(k<n)li.setAttribute("title","点这里回去改");else li.removeAttribute("title");
     });
     if(topStep)topStep.textContent=labels[n];
-    syncNext2();
     if(focus){
       wizard.scrollIntoView({behavior:"smooth",block:"start"});
       var q=panels[n]&&panels[n].querySelector(".panel-q");
@@ -12870,7 +12858,7 @@ initModelLazy();
     panels.forEach(function(p){if(p)p.hidden=true});
     railItems.forEach(function(li){li.classList.remove("on");li.classList.add("done")});
     doneText.innerHTML=(function(){try{return currentLine().name}catch(e){return "宝宝"}})()+" · "+themeName()+
-      "<span>"+(again?("同一批 "+count+" 张照片，分组结果留着，不用重新分组。"):(count?("已收到 "+count+" 张照片，正在分组——确认分组，就能成册。"):"照片收到，正在分组——确认分组，就能成册。"))+"</span>";
+      "<span>"+(again?("同一批 "+count+" 张照片，分组留着。"):(count?("已收到 "+count+" 张照片，正在认人分组——确认谁是谁，就能成册。"):"照片收到，正在认人分组——确认谁是谁，就能成册。"))+"</span>";
     doneBar.hidden=false;postSteps.hidden=false;
     if(topStep)topStep.textContent=again?"成册下载":"选文案叫法";
   }
@@ -12882,7 +12870,20 @@ initModelLazy();
     var q=panels[2]&&panels[2].querySelector(".panel-q");
     if(q)q.focus({preventScroll:true});
   });
-  document.getElementById("next2").addEventListener("click",function(){go(3,true)});
+  /* 点主题直接进选照片，不再多一步确认；再做一本时点主题直接成册 */
+  var themeGrid=document.getElementById("themeGridUpload");
+  if(themeGrid)themeGrid.addEventListener("click",function(e){
+    var tb=e.target.closest?e.target.closest("[data-theme]"):null;
+    if(!tb||step!==2||finished)return;
+    if(typeof againMode!=="undefined"&&againMode){
+      if(typeof confirmAgainBook==="function")confirmAgainBook();
+      return;
+    }
+    go(3,false);
+    if(wizard.getBoundingClientRect().top<0)wizard.scrollIntoView({block:"start"});
+    var q=panels[3]&&panels[3].querySelector(".panel-q");
+    if(q)q.focus({preventScroll:true});
+  });
   wizard.querySelectorAll("[data-back]").forEach(function(b){
     b.addEventListener("click",function(){go(+b.getAttribute("data-back"),true)});
   });
@@ -12893,8 +12894,6 @@ initModelLazy();
     });
   });
   document.getElementById("doneEdit").addEventListener("click",function(){go(1,true)});
-  var tg=document.getElementById("themeGridUpload");
-  if(tg)tg.addEventListener("click",function(){setTimeout(syncNext2,0)});
    
   var fileIn=document.getElementById("fileIn"),drop=document.getElementById("drop");
   if(fileIn)fileIn.addEventListener("change",function(){
@@ -12908,5 +12907,15 @@ initModelLazy();
   go(1,false);
 })();
 </script>
+<!-- 拆分部署（GitHub 上传）：本文件只是小文件，模型不在页面里内联，
+     页面从同目录 assets/ 以相对路径加载分片。必须一起上传（保持目录结构）：
+       index.html（本文件）
+       assets/facejs/m00.js … m30.js        共 31 片 · 自动认人分组模型（主路）
+       assets/face/*.dat                     共 46 片 · 分组模型 fetch 兜底
+       assets/facejs2/f00.js … f08.js       共 9 片 · 兼容引擎兜底
+       assets/objjs/o00.js … o10.js         共 11 片 · 认物模型（+ LICENSE.txt）
+       assets/UPLOAD-MANIFEST.txt            逐文件清单（路径+大小）
+     只传 index.html 不传 assets，分组会报模型文件没加载全。
+     assets/theme/ 下图片未被页面引用（主题样张已内联），可传可不传。 -->
 </body>
 </html>
