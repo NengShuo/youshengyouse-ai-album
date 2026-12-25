@@ -3183,7 +3183,7 @@ button,input,select,textarea{font-family:inherit;letter-spacing:inherit}
       </div>
 
       <div class="panel" id="panel1">
-        <div class="step-backbar"><span class="sb-hint">第 1 步 · 方向主题</span><button class="step-next-btn" type="button" id="dirNextBtn">按推荐进入下一步 →</button></div>
+        <div class="step-backbar"><span class="sb-hint">第 1 步 · 方向主题</span></div>
         <h2 class="panel-q" tabindex="-1">创作方向</h2>
         <div class="line-picker" id="linePicker">
           <div class="aud-row" id="audienceRow" role="group" aria-label="选择创作方向，点选后直接进入选主题"></div>
@@ -3192,7 +3192,7 @@ button,input,select,textarea{font-family:inherit;letter-spacing:inherit}
       </div>
 
       <div class="panel" id="panel2" hidden>
-        <div class="step-backbar"><button class="step-back-btn" type="button" data-back="1">← 返回上一步：创作方向</button><span class="sb-hint">第 1 步 · 选主题</span><button class="step-next-btn" type="button" id="themeNextBtn">按推荐进入下一步 →</button></div>
+        <div class="step-backbar"><button class="step-back-btn" type="button" data-back="1">← 返回上一步：创作方向</button><span class="sb-hint">第 1 步 · 选主题</span></div>
         <h2 class="panel-q" tabindex="-1">选一种主题</h2>
         <div class="theme-grid" id="themeGridUpload" role="group" aria-label="选择相册主题，点选后直接进入选照片"></div>
         <div class="panel-foot">
@@ -3201,7 +3201,7 @@ button,input,select,textarea{font-family:inherit;letter-spacing:inherit}
       </div>
 
       <div class="panel" id="panel3" hidden>
-        <div class="step-backbar"><button class="step-back-btn" type="button" data-back="2">← 返回上一步：选主题</button><span class="sb-hint">第 2 步 · 选择照片与人物确认</span><button class="step-next-btn" type="button" id="selectNextBtn">按推荐进入下一步 →</button></div>
+        <div class="step-backbar"><button class="step-back-btn" type="button" data-back="2">← 返回上一步：选主题</button><span class="sb-hint">第 2 步 · 选择照片与人物确认</span></div>
         <h2 class="panel-q" tabindex="-1">选择照片</h2>
         <ul class="photo-tips">
           <li><b>建议按拍摄先后顺序选</b>：排版会顺着时间讲故事，前后不跳；带拍摄日期的会自动按日期排好。</li>
@@ -13291,21 +13291,8 @@ $("layoutBtn").addEventListener("click",function(){
 $("bookBackTopBtn").addEventListener("click",function(){capturePageEdit();showOrderStep(true)});
 $("toOutputBtn").addEventListener("click",function(){showOutputStep()});
 $("outputBackBtn").addEventListener("click",function(){showPreviewStep()});
-/* 每一步右上角「按推荐进入下一步」：不用细调，一路点下去就看到成品 */
-$("dirNextBtn").addEventListener("click",function(){
-  if(window.__wizardGo)window.__wizardGo(2,true);
-});
-$("themeNextBtn").addEventListener("click",function(){
-  if(typeof againMode!=="undefined"&&againMode){confirmAgainBook();return}
-  if(window.__wizardGo)window.__wizardGo(3,true);
-});
-$("selectNextBtn").addEventListener("click",function(){
-  if(analyzing||importing)return;
-  if(photos.length){
-    if(window.__wizardFinish)window.__wizardFinish(photos.length,false);
-    showPeopleStep(true);
-  }else drop.click();
-});
+/* 方向、主题、选照片必须自己选（点选即进入下一步），不设「按推荐」按钮；
+   确认人物之后的步骤右上角才有「按推荐进入下一步」，一路点下去就看到成品 */
 $("peopleNextTopBtn").addEventListener("click",goNextFromPeople);
 $("dupNextTopBtn").addEventListener("click",function(){
   if(!dupReview)return;
