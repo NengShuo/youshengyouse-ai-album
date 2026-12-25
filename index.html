@@ -1153,7 +1153,7 @@ section{margin-top:56px}
 .cache-line{text-align:left;color:var(--sub);font-size:13px;margin:14px 4px 0;min-height:20px}
 .cache-line b{color:var(--accent)}
 
-.steps{display:flex;justify-content:flex-start;gap:0;margin:44px 0 0;flex-wrap:wrap;
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:44px 0 0;
   border-top:1px solid var(--line);padding-top:22px}
 .step{display:flex;align-items:center;gap:9px;background:none;border:none;border-radius:0;
   padding:4px 26px 4px 0;font-size:14px;color:var(--sub);letter-spacing:.04em}
@@ -1928,6 +1928,11 @@ summary{min-height:44px;display:flex;align-items:center;justify-content:center}
  
 .strip-help{color:var(--sub);font-size:13.5px;line-height:1.85;margin:2px 0 14px;max-width:760px}
 .strip-help b{color:var(--ink)}
+.strip-help p{margin:0 0 8px}
+.chip.rec{border-color:var(--accent)}
+.chip em{font-style:normal;font-size:11px;font-weight:700;background:var(--accent);color:#fff;
+  border-radius:999px;padding:2px 7px;margin-left:7px;vertical-align:2px}
+.chip.on em{background:#fff;color:var(--accent)}
 .thumb .ord-badge{position:absolute;top:5px;left:5px;z-index:2;background:rgba(0,0,0,.55);
   color:#fff;font-size:11.5px;font-weight:700;border-radius:999px;padding:3px 9px;line-height:1.5}
 .thumb[draggable="true"]{cursor:grab}
@@ -2942,6 +2947,52 @@ button,input,select,textarea{font-family:inherit;letter-spacing:inherit}
   .dup-opt:hover{transform:none}
 }
 
+/* ===== 五步流程 / 每步返回 / 第5步输出 ===== */
+.rail{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.rail-arrow{display:none}
+.rail::before{left:10%;right:10%}
+.rail::after{left:10%}
+.rail:has(>.rail-item[data-rail="2"].on)::after{width:20%}
+.rail:has(>.rail-item[data-rail="3"].on)::after{width:40%}
+.rail:has(>.rail-item[data-rail="4"].on)::after{width:60%}
+.rail:has(>.rail-item[data-rail="5"].on)::after{width:80%}
+.rail .rail-item{text-align:center;padding:0 2px;min-width:0}
+.rail .rail-item .rail-name{display:block;white-space:normal;font-size:14px;line-height:1.45;letter-spacing:.02em}
+@media(max-width:760px){.rail .rail-item .rail-name{font-size:11.5px;letter-spacing:0}
+  .rail .rail-item span{display:block}.rail .rail-item.on span{display:block}}
+.step-backbar{display:flex;align-items:center;gap:12px;margin:0 0 14px}
+.step-back-btn{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:9px 18px;white-space:nowrap;flex:none;
+  border:1.5px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);
+  font-size:14.5px;font-weight:700;transition:border-color .15s,transform .18s var(--spring)}
+.step-back-btn:hover{border-color:var(--ink)}
+.step-back-btn:active{transform:scale(.96)}
+.step-backbar .sb-hint{color:var(--sub);font-size:13px;line-height:1.6}
+.output-panel{margin-top:26px;border:1px solid var(--line);border-radius:24px;background:var(--card);
+  padding:24px 24px 20px;text-align:left}
+.output-panel h3{font-family:var(--serif);font-size:21px;font-weight:700;letter-spacing:.04em}
+.output-panel .op-sub{color:var(--sub);font-size:13.5px;line-height:1.85;margin-top:6px}
+.output-panel .op-sub b{color:var(--ink)}
+.op-row{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:18px}
+.op-lab{flex:0 0 92px;font-size:15px;font-weight:700;color:var(--ink)}
+.op-note{flex:1 1 220px;color:var(--sub);font-size:13px;line-height:1.75}
+.seg{display:inline-flex;flex-wrap:wrap;gap:0;border:1.5px solid var(--line);border-radius:999px;
+  overflow:hidden;background:var(--bg)}
+.seg button{border:none;background:transparent;color:var(--ink);padding:11px 20px;min-height:48px;
+  font-size:15px;font-weight:700;transition:background .15s,color .15s}
+.seg button+button{border-left:1px solid var(--line)}
+.seg button[aria-pressed="true"]{background:var(--accent);color:#fff}
+.seg button:active{transform:scale(.96)}
+.seg button:disabled{opacity:.45}
+.op-summary{margin-top:18px;padding-top:16px;border-top:1px dashed var(--line);
+  font-size:15px;line-height:1.85;color:var(--ink)}
+.op-summary b{color:var(--accent)}
+.op-download{width:100%;margin-top:16px;font-size:17px;padding:17px 24px;min-height:58px;letter-spacing:.05em}
+@media(max-width:640px){.output-panel{padding:20px 16px 16px}.op-lab{flex-basis:100%}
+  .seg button{padding:11px 15px}}
+/* 封面/尾页/章节背景只用用户自己的照片（轻微虚化压暗），主题示例图不进相册 */
+.cv-bg img,.bk-bg img,.div-bg img{filter:blur(3px) saturate(1.05) brightness(.92);transform:scale(1.07)}
+.spread .spine .sp-bg{filter:blur(2px) brightness(.9);transform:scale(1.08)}
+
 </style>
 </head>
 <body>
@@ -2970,12 +3021,16 @@ button,input,select,textarea{font-family:inherit;letter-spacing:inherit}
     </div>
 
     <div class="wizard" id="wizard">
-      <ol class="rail" id="rail" aria-label="制作步骤">
-        <li class="rail-item on" data-rail="1"><b>1</b><span class="rail-name">创作方向</span><small>点一下下一步</small></li>
+      <ol class="rail" id="rail" aria-label="制作步骤，一共五步">
+        <li class="rail-item on" data-rail="1"><b>1</b><span class="rail-name">方向 · 主题</span></li>
         <li class="rail-arrow" aria-hidden="true"><svg width="22" height="10" viewBox="0 0 22 10" fill="none"><path d="M1 5h18M15.5 1.5 19 5l-3.5 3.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></li>
-        <li class="rail-item" data-rail="2"><b>2</b><span class="rail-name">选一种主题</span><small>点封面选照片</small></li>
+        <li class="rail-item" data-rail="2"><b>2</b><span class="rail-name">选择照片</span></li>
         <li class="rail-arrow" aria-hidden="true"><svg width="22" height="10" viewBox="0 0 22 10" fill="none"><path d="M1 5h18M15.5 1.5 19 5l-3.5 3.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></li>
-        <li class="rail-item" data-rail="3"><b>3</b><span class="rail-name">选择照片</span><small>自动认人排重</small></li>
+        <li class="rail-item" data-rail="3"><b>3</b><span class="rail-name">确认 · 挑重复</span></li>
+        <li class="rail-arrow" aria-hidden="true"><svg width="22" height="10" viewBox="0 0 22 10" fill="none"><path d="M1 5h18M15.5 1.5 19 5l-3.5 3.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></li>
+        <li class="rail-item" data-rail="4"><b>4</b><span class="rail-name">顺序 · 场景</span></li>
+        <li class="rail-arrow" aria-hidden="true"><svg width="22" height="10" viewBox="0 0 22 10" fill="none"><path d="M1 5h18M15.5 1.5 19 5l-3.5 3.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></li>
+        <li class="rail-item" data-rail="5"><b>5</b><span class="rail-name">输出</span></li>
       </ol>
 
       <div class="done-bar" id="doneBar" hidden>
@@ -2983,11 +3038,11 @@ button,input,select,textarea{font-family:inherit;letter-spacing:inherit}
         <button class="done-edit" id="doneEdit" type="button">修改</button>
       </div>
       <div class="steps post-steps" id="postSteps" hidden>
-        <div class="step on" id="st1"><b>1</b>选择照片</div>
-        <div class="step" id="st2"><b>2</b>确认谁是谁</div>
-        <div class="step" id="stDup"><b>3</b>挑重复照片</div>
-        <div class="step" id="stOrder"><b>4</b>照片顺序和场景</div>
-        <div class="step" id="st3"><b>5</b>成册下载</div>
+        <div class="step on" id="st1"><b>1</b>方向 · 主题</div>
+        <div class="step" id="st2"><b>2</b>选择照片</div>
+        <div class="step" id="stDup"><b>3</b>确认 · 挑重复</div>
+        <div class="step" id="stOrder"><b>4</b>顺序 · 场景</div>
+        <div class="step" id="st3"><b>5</b>输出</div>
       </div>
 
       <div class="again-bar" id="againBar" hidden>
@@ -3004,6 +3059,7 @@ button,input,select,textarea{font-family:inherit;letter-spacing:inherit}
       </div>
 
       <div class="panel" id="panel2" hidden>
+        <div class="step-backbar"><button class="step-back-btn" type="button" data-back="1">← 返回上一步</button><span class="sb-hint">第 1 步 · 先定方向，再选主题，封面和尾页都跟主题成套</span></div>
         <h2 class="panel-q" tabindex="-1">选一种主题</h2>
         <div class="theme-grid" id="themeGridUpload" role="group" aria-label="选择相册主题，点选后直接进入选照片"></div>
         <div class="panel-foot">
@@ -3013,6 +3069,7 @@ button,input,select,textarea{font-family:inherit;letter-spacing:inherit}
       </div>
 
       <div class="panel" id="panel3" hidden>
+        <div class="step-backbar"><button class="step-back-btn" type="button" data-back="2">← 返回上一步</button><span class="sb-hint">第 2 步 · 选好照片自动认人分组</span></div>
         <h2 class="panel-q" tabindex="-1">选择照片</h2>
         <ul class="photo-tips">
           <li><b>建议按拍摄先后顺序选</b>：排版会顺着时间讲故事，前后不跳；带拍摄日期的会自动按日期排好。</li>
@@ -3031,7 +3088,7 @@ button,input,select,textarea{font-family:inherit;letter-spacing:inherit}
             <div class="dp-title" id="dropProgressTitle">正在识别人物</div>
             <p class="dp-status" id="dropStatus">准备中…</p>
             <div class="pbar"><i id="dropBar"></i></div>
-            <p class="dp-next">认完自动到下一步：<b>确认谁是谁</b>，点一下每组的叫法就行</p>
+            <p class="dp-next">认完自动到第 3 步：<b>确认谁是谁</b>，点一下每组的叫法就行</p>
           </div>
         </div>
         <p class="cache-line" id="cacheLine" role="status"></p>
@@ -3041,6 +3098,7 @@ button,input,select,textarea{font-family:inherit;letter-spacing:inherit}
         <div class="panel-foot">
           <button class="back-link" type="button" data-back="2">← 上一步</button>
           <span class="foot-hint">选好照片，自动认人分组</span>
+          <button class="btn btn-main" type="button" id="panel3Continue" hidden>照片没问题，继续确认谁是谁 →</button>
         </div>
       </div>
       <input type="file" id="fileIn" accept="image/*,.heic,.heif" multiple hidden>
@@ -3048,53 +3106,74 @@ button,input,select,textarea{font-family:inherit;letter-spacing:inherit}
 
   </section>
   <section id="secPeople" style="display:none">
+    <div class="step-backbar"><button class="step-back-btn" type="button" id="peopleBackBtn">← 返回上一步</button><span class="sb-hint">第 3 步 · 确认谁是谁，挑重复照片也在这一步</span></div>
     <div class="sec-head"><h2>确认谁是谁</h2><span>这一步只确认人物，点一下每组的叫法，猜对不用点；照片顺序和场景下一步再排</span></div>
     <div id="analyzeBox"></div>
     <div id="peopleBox"></div>
   </section>
   <section id="secDup" style="display:none">
-    <div class="sec-head"><h2>挑一下重复照片</h2><span>每组上方先选去留，推荐的排在第一个；选好再排顺序，不用重新分组</span></div>
+    <div class="step-backbar"><button class="step-back-btn" type="button" id="dupBackBtn">← 返回上一步</button><span class="sb-hint">第 3 步 · 挑重复照片，按推荐点一下直接下一步</span></div>
+    <div class="sec-head"><h2>挑一下重复照片</h2><span>每组上方先选去留，推荐的排在第一个；不想细挑就点「按推荐选择，直接下一步」</span></div>
     <div id="dupBox"></div>
   </section>
   <section id="secOrder" style="display:none">
-    <div class="sec-head"><h2>照片顺序和场景</h2><span>拖动照片挤到想要的位置，场景会写进文案；增删照片也在这一步</span></div>
+    <div class="step-backbar"><button class="step-back-btn" type="button" id="orderBackTopBtn">← 返回上一步</button><span class="sb-hint">第 4 步 · 照片顺序和场景</span></div>
+    <div class="sec-head"><h2>照片顺序和场景</h2><span>建议按拍摄时间从早到晚排；场景用来生成每张的配文，不改就由 AI 自动生成</span></div>
     <div id="analyzeBoxOrder"></div>
     <div id="dupRemovedBox"></div>
     <div id="orderBox"></div>
   </section>
   <section id="book">
-    <div class="sec-head"><h2>你的相册做好了</h2><span>左右翻页，点照片有惊喜</span></div>
-    <div class="style-picker book-theme" id="bookThemePicker">
-      <div class="sp-head"><b>选一种主题</b><span>点一下整册换装，不用重新分组</span></div>
-      <div class="theme-grid" id="themeGridBook" role="group" aria-label="切换整本主题"></div>
-    </div>
-    <div class="style-picker" id="stylePicker">
-      <div class="sp-head"><b>封面和尾页风格</b><span>6 套成对设计，点一下就换，不用重新分组</span></div>
-      <div class="style-grid" role="group" aria-label="选择封面和尾页风格">
-        <button class="style-chip" data-cover-style="0" aria-pressed="true"><span class="sw" style="background:linear-gradient(160deg,#faf5ea 55%,#c9a35f)"></span><span><b>留白画册</b><small>大留白 · 细金线</small></span></button>
-        <button class="style-chip" data-cover-style="1" aria-pressed="false"><span class="sw" style="background:linear-gradient(160deg,#fff6e8 45%,#ff7a59)"></span><span><b>奶油手账</b><small>拍立得 · 贴纸</small></span></button>
-        <button class="style-chip" data-cover-style="2" aria-pressed="false"><span class="sw" style="background:linear-gradient(160deg,#4a3826 45%,#191210)"></span><span><b>杂志大片</b><small>全幅照片 · 大标题</small></span></button>
-        <button class="style-chip" data-cover-style="3" aria-pressed="false"><span class="sw" style="background:linear-gradient(160deg,#332922 55%,#ff9a3d)"></span><span><b>复古胶片</b><small>黑边齿孔 · 日期戳</small></span></button>
-        <button class="style-chip" data-cover-style="4" aria-pressed="false"><span class="sw" style="background:linear-gradient(160deg,#f6efdd 55%,#c0392b)"></span><span><b>国潮印章</b><small>竖排大字 · 朱红印</small></span></button>
-        <button class="style-chip" data-cover-style="5" aria-pressed="false"><span class="sw" style="background:linear-gradient(160deg,#bfe3f5,#cdeeda 60%,#ffd6e4)"></span><span><b>清新水彩</b><small>拱形照片 · 云朵花</small></span></button>
-      </div>
-    </div>
+    <div class="step-backbar"><button class="step-back-btn" type="button" id="bookBackTopBtn">← 返回上一步</button><span class="sb-hint">第 5 步 · 输出：定美颜等级、尺寸和印刷规格，然后下载</span></div>
+    <div class="sec-head"><h2>你的相册做好了</h2><span>左右翻页先看看，点照片有惊喜；没问题就在下面输出下载</span></div>
     <div class="stage" id="stage"></div>
     <div class="nav">
       <button class="arrow" id="prevBtn" aria-label="上一页">‹</button>
       <div class="cnt" id="cnt"></div>
       <button class="arrow" id="nextBtn" aria-label="下一页">›</button>
     </div>
+    <div class="output-panel" id="outputPanel">
+      <h3>第 5 步 · 输出</h3>
+      <p class="op-sub">调色已经在生成过程中<b>自动调好了</b>：每张照片单独按经典摄影参数校曝光、白平衡、饱和度和对比度，只往好看调，不用你选。你只需要定<b>美颜等级</b>，按住看原图对比一下，再选<b>相册尺寸和印刷规格</b>，最后下载。</p>
+      <div class="op-row">
+        <span class="op-lab" id="beautyLab">美颜等级</span>
+        <div class="seg" role="group" aria-labelledby="beautyLab">
+          <button type="button" data-beauty="0" aria-pressed="false">无 · 0%</button>
+          <button type="button" data-beauty="1" aria-pressed="false">低 · 30%</button>
+          <button type="button" data-beauty="2" aria-pressed="true">中 · 60%</button>
+          <button type="button" data-beauty="3" aria-pressed="false">高 · 100%</button>
+        </div>
+        <span class="op-note">只修大人，宝宝不动；轻微自然，不换脸。</span>
+      </div>
+      <div class="op-row">
+        <span class="op-lab">对比原图</span>
+        <button class="btn compare-btn" id="compareBtn" aria-label="按住查看原图">按住看原图</button>
+        <span class="op-note">按住不放看没美颜没调色的原图，松开恢复。</span>
+      </div>
+      <div class="op-row">
+        <span class="op-lab" id="sizeLab">相册尺寸</span>
+        <div class="seg" role="group" aria-labelledby="sizeLab">
+          <button type="button" data-spec-cm="15" aria-pressed="false">15×15cm</button>
+          <button type="button" data-spec-cm="20" aria-pressed="true">20×20cm</button>
+        </div>
+        <span class="op-note">方版相册，20×20cm 看照片更过瘾；照片像素不够大时选 15×15cm 更清楚。</span>
+      </div>
+      <div class="op-row">
+        <span class="op-lab" id="paperLab">印刷规格</span>
+        <div class="seg" role="group" aria-labelledby="paperLab">
+          <button type="button" data-spec-paper="标准四色" aria-pressed="true">标准四色</button>
+          <button type="button" data-spec-paper="厚页对裱" aria-pressed="false">厚页对裱</button>
+        </div>
+        <span class="op-note">标准四色轻便好翻；厚页对裱页页挺括、平摊不卷，送人更有分量。</span>
+      </div>
+      <p class="op-summary" id="specSummary"></p>
+      <button class="btn btn-main op-download" id="dlBtn">下载相册文件</button>
+    </div>
     <div class="tools">
       <button class="btn btn-butter" id="readBtn">点读这一页</button>
       <button class="btn btn-ghost" id="shuffleBtn">换一句文案</button>
-      <button class="btn beauty-btn" id="beautyBtn" aria-label="切换大人美颜档位">大人美颜 · 中档（点按切换）</button>
-      <button class="btn grade-btn" id="colorBtn" aria-label="开关自动调色">自动调色 · 开（点按关）</button>
-      <button class="btn grade-btn" id="filterBtn" aria-label="切换氛围滤镜">氛围滤镜 · 按主题自动</button>
-      <button class="btn compare-btn" id="compareBtn" aria-label="按住查看原图">按住看原图</button>
       <button class="btn btn-ghost" id="editBtn">改文案</button>
-      <button class="btn btn-main" id="dlBtn">下载相册文件</button>
-      <button class="btn btn-ghost" id="backBtn">返回修改</button>
+      <button class="btn btn-ghost" id="backBtn">← 上一步：照片顺序和场景</button>
     </div>
     <p class="grade-note" id="gradeNote" role="status"></p>
     <p class="size-line" id="sizeLine"></p>
@@ -5363,12 +5442,12 @@ Object.keys(THEME_PACKS).forEach(function(id){
   if(["warm","tender","growth","manyue","baitian","zhousui"].indexOf(id)<0)
     THEME_PACKS[id].img=THEME_PACKS[id].cardImg;
 });
-var exportThemeImg="";  
-function themeImgSrc(){var t=currentTheme();return t.img?(exportThemeImg||t.img):""}
-function themeBgImg(cls){var t=currentTheme();
-  return '<img'+(cls?' class="'+cls+'"':"")+' src="'+themeImgSrc()+'" alt="" '+
-    'onerror="this.onerror=null;if(this.dataset.fb){this.style.display=\'none\'}'+
-    'else{this.dataset.fb=1;this.src=\''+t.cardImg+'\'}">'}
+/* 主题卡上的照片只是选主题时的示例，绝不进真实相册：
+   封面/尾页/章节/书脊的背景一律用用户自己的照片（虚化压暗打底）。 */
+function themeBgImg(cls,photoSrc){
+  if(!photoSrc)return "";
+  return '<img'+(cls?' class="'+cls+'"':"")+' src="'+photoSrc+'" alt="" aria-hidden="true">';
+}
 function readLargeTheme(){return currentAudience==="longevity"||!!currentTheme().readLarge}
 function oralEnabled(){return currentAudience==="longevity"||(currentAudience==="family"&&!!currentTheme().readLarge)}
 
@@ -5377,7 +5456,7 @@ var LINE_PACKS={
 baby:{id:"baby",name:"宝宝",roles:["宝宝","爸爸","妈妈","爷爷","奶奶","姥姥","姥爷","其他亲戚","路人"],
  hero:"宝宝",heroGuessLabel:"出镜最多，文案里先按「宝宝」写",defaultName:"小宝贝",
  titlePh:"比如：宝宝的第一个春天",
- panelSub2:"为宝宝选一种主题：每张卡就是这套主题的封面样张，可爱宝宝照片装进主题相框，配色、背景、贴纸、艺术字都在上面，生成后整本跟它统一，也能换。",
+ panelSub2:"为宝宝选一种主题：每张卡就是这套主题的封面样张，可爱宝宝照片装进主题相框，配色、背景、贴纸、艺术字都在上面，封面、尾页和整本都跟它成套统一。",
  uploadSub:"点这里一次选很多张，或把照片拖进来",
  scenes:["日常","吃饭","出门玩","玩耍","洗漱","洗澡","睡觉","串门","开心大笑","哭闹委屈","穿新衣服","生日","第一次","全家福"],groupScene:"全家福",
  beautyRoles:["爸爸","妈妈","爷爷","奶奶","姥姥","姥爷","外公","外婆"],beautyNote:"只修爸爸妈妈爷爷奶奶等大面部，宝宝不动",
@@ -5402,7 +5481,7 @@ baby:{id:"baby",name:"宝宝",roles:["宝宝","爸爸","妈妈","爷爷","奶奶
 birthday:{id:"birthday",name:"生日",roles:["寿星","家人","朋友","同学","同事","其他亲戚","路人"],
  hero:"寿星",heroGuessLabel:"出镜最多，文案里先按「寿星」写",defaultName:"寿星",
  titlePh:"比如：生日派对",
- panelSub2:"为寿星选一种主题——按年龄分好了：儿童少年小伙伴派对、青年朋友庆生、中年老友聚餐、长辈儿孙围寿大字。每张卡就是封面样张，照片装进主题相框，配色、背景、贴纸、艺术字都在上面，生成后整本跟它统一，也能换。册尾还留了许愿页和祝福留言墙，打印出来可以手写；照片拍摄日期跨度够的话，还会有一页往年对比。",
+ panelSub2:"为寿星选一种主题——按年龄分好了：儿童少年小伙伴派对、青年朋友庆生、中年老友聚餐、长辈儿孙围寿大字。每张卡就是封面样张，照片装进主题相框，配色、背景、贴纸、艺术字都在上面，封面、尾页和整本都跟它成套统一。册尾还留了许愿页和祝福留言墙，打印出来可以手写；照片拍摄日期跨度够的话，还会有一页往年对比。",
  uploadSub:"点这里一次选很多张，蛋糕、合影、吹蜡烛的都放进来",
  scenes:["日常","生日","吹蜡烛","切蛋糕","收礼物","聚会","吃饭","出门","开心大笑","合影"],groupScene:"合影",
  beautyRoles:["寿星","家人","朋友","同事","同学"],beautyNote:"只修已确认的大面部，未确认和路人不动",
@@ -5421,7 +5500,7 @@ birthday:{id:"birthday",name:"生日",roles:["寿星","家人","朋友","同学"
 couple:{id:"couple",name:"爱情·情侣",roles:["他","她","家人","朋友","其他亲戚","路人"],
  hero:"他",heroGuessLabel:"出镜最多，文案里先按「他」写，不合适点一下换",defaultName:"我们",
  titlePh:"比如：我们的一百天",
- panelSub2:"为你们选一种主题——按年龄分好了：青年心动与星河、中年一起下厨、长辈执子之手大字。每张卡就是封面样张，照片装进主题相框，配色、背景、贴纸、艺术字都在上面，生成后整本跟它统一，也能换。",
+ panelSub2:"为你们选一种主题——按年龄分好了：青年心动与星河、中年一起下厨、长辈执子之手大字。每张卡就是封面样张，照片装进主题相框，配色、背景、贴纸、艺术字都在上面，封面、尾页和整本都跟它成套统一。",
  uploadSub:"点这里一次选很多张，合影、日常、旅行照都放进来",
  scenes:["日常","约会","出门","吃饭","旅行","在家","开心大笑","纪念日","合影"],groupScene:"合影",
  beautyRoles:["他","她","朋友","家人"],beautyNote:"只修已确认的大面部，未确认和路人不动",
@@ -5440,7 +5519,7 @@ couple:{id:"couple",name:"爱情·情侣",roles:["他","她","家人","朋友","
 travel:{id:"travel",name:"旅游",roles:["主角","同行伙伴","家人","朋友","其他亲戚","路人"],
  hero:"主角",heroGuessLabel:"出镜最多，文案里先按「这趟旅行的主角」写",defaultName:"我们",
  titlePh:"比如：去看海的那几天",
- panelSub2:"为这趟旅行选一种主题——按年龄分好了：青年在路上、青中年山海、中年带家人、长辈慢慢看世界大字。每张卡就是封面样张，人物与风景照片装进主题相框，配色、背景、贴纸、艺术字都在上面，生成后整本跟它统一，也能换。",
+ panelSub2:"为这趟旅行选一种主题——按年龄分好了：青年在路上、青中年山海、中年带家人、长辈慢慢看世界大字。每张卡就是封面样张，人物与风景照片装进主题相框，配色、背景、贴纸、艺术字都在上面，封面、尾页和整本都跟它成套统一。",
  uploadSub:"点这里一次选很多张，风景照、合影、美食都放进来",
  scenes:["日常","在路上","风景","出门","吃饭","住宿","购物","开心大笑","合影"],groupScene:"合影",
  beautyRoles:["主角","同行伙伴","家人","朋友"],beautyNote:"只修已确认的大面部，未确认和路人不动",
@@ -5459,7 +5538,7 @@ travel:{id:"travel",name:"旅游",roles:["主角","同行伙伴","家人","朋�
 graduation:{id:"graduation",name:"毕业",roles:["毕业生","同学","老师","家人","朋友","路人"],
  hero:"毕业生",heroGuessLabel:"出镜最多，文案里先按「毕业生」写",defaultName:"毕业生",
  titlePh:"比如：毕业季",
- panelSub2:"为毕业生选一种主题：每张卡就是这套主题的封面样张，真实照片装进主题相框，配色、背景、贴纸、艺术字都在上面，生成后整本跟它统一，也能换。册尾还留了「同窗寄语」和「给未来的自己」两页，打印出来可以手写签名。",
+ panelSub2:"为毕业生选一种主题：每张卡就是这套主题的封面样张，真实照片装进主题相框，配色、背景、贴纸、艺术字都在上面，封面、尾页和整本都跟它成套统一。册尾还留了「同窗寄语」和「给未来的自己」两页，打印出来可以手写签名。",
  uploadSub:"点这里一次选很多张，毕业照、校园、同学合影都放进来",
  scenes:["日常","毕业典礼","校园","穿学位服","合影","聚会","吃饭","出门","开心大笑"],groupScene:"合影",
  beautyRoles:["毕业生","同学","老师","家人","朋友"],beautyNote:"只修已确认的大面部，未确认和路人不动",
@@ -5478,7 +5557,7 @@ graduation:{id:"graduation",name:"毕业",roles:["毕业生","同学","老师","
 longevity:{id:"longevity",name:"贺寿",roles:["寿星","儿孙","家人","其他亲戚","朋友","路人"],
  hero:"寿星",heroGuessLabel:"出镜最多，文案里先按「寿星」写",defaultName:"寿星",
  titlePh:"比如：八十大寿",
- panelSub2:"为寿星选一种主题：每张卡就是这套主题的封面样张，真实照片装进主题相框，配色、背景、贴纸、艺术字都在上面，生成后整本跟它统一，也能换。",
+ panelSub2:"为寿星选一种主题：每张卡就是这套主题的封面样张，真实照片装进主题相框，配色、背景、贴纸、艺术字都在上面，封面、尾页和整本都跟它成套统一。",
  uploadSub:"点这里一次选很多张，寿宴、合影、切蛋糕的都放进来",
  scenes:["日常","贺寿宴","切蛋糕","合影","吃饭","在家","出门","开心大笑","全家福"],groupScene:"全家福",
  beautyRoles:["寿星","儿孙","家人","朋友"],beautyNote:"只修已确认的大面部，轻度提亮不磨掉岁月痕迹，未确认和路人不动",
@@ -5497,7 +5576,7 @@ longevity:{id:"longevity",name:"贺寿",roles:["寿星","儿孙","家人","其�
 weddingday:{id:"weddingday",name:"婚礼",roles:["新郎","新娘","家人","伴郎","伴娘","朋友","其他亲戚","路人"],
  hero:"新郎",heroGuessLabel:"出镜最多，文案里先按「新郎」写，不合适点一下换",defaultName:"我们",
  titlePh:"比如：我们的婚礼",
- panelSub2:"为结婚那一天选一种主题：每张卡就是这套主题的封面样张，真实照片装进主题相框，配色、背景、贴纸、艺术字都在上面，生成后整本跟它统一，也能换。",
+ panelSub2:"为结婚那一天选一种主题：每张卡就是这套主题的封面样张，真实照片装进主题相框，配色、背景、贴纸、艺术字都在上面，封面、尾页和整本都跟它成套统一。",
  uploadSub:"点这里一次选很多张，婚纱照、仪式、敬酒、亲友合影都放进来",
  scenes:["日常","婚礼","迎亲","敬酒","切蛋糕","合影","出门","吃饭","开心大笑"],groupScene:"合影",
  beautyRoles:["新郎","新娘","伴郎","伴娘","家人","朋友"],beautyNote:"只修已确认的大面部，未确认和路人不动",
@@ -5517,7 +5596,7 @@ weddingday:{id:"weddingday",name:"婚礼",roles:["新郎","新娘","家人","伴
 wedding:{id:"wedding",name:"纪念日",roles:["主角","另一位主角","家人","孩子","朋友","其他亲戚","路人"],
  hero:"主角",heroGuessLabel:"出镜最多，文案里先按「主角」写",defaultName:"我们",
  titlePh:"比如：我们的纪念日",
- panelSub2:"为这个纪念日选一种主题——结婚纪念、恋爱纪念、相识、入职等都行，按年龄分好了：青年烛光晚餐、青中年玫瑰、中年烟火日常、长辈金婚银婚大字。每张卡就是封面样张，生成后整本跟它统一，也能换。",
+ panelSub2:"为这个纪念日选一种主题——结婚纪念、恋爱纪念、相识、入职等都行，按年龄分好了：青年烛光晚餐、青中年玫瑰、中年烟火日常、长辈金婚银婚大字。每张卡就是封面样张，封面、尾页和整本都跟它成套统一。",
  uploadSub:"点这里一次选很多张，从起点那天到今天的照片、合影都放进来",
  scenes:["日常","纪念日","聚会","合影","吃饭","在家","出门","旅行","开心大笑"],groupScene:"合影",
  beautyRoles:["主角","另一位主角","家人","朋友","同事"],beautyNote:"只修已确认的大面部，未确认和路人不动",
@@ -5536,7 +5615,7 @@ wedding:{id:"wedding",name:"纪念日",roles:["主角","另一位主角","家人
 pet:{id:"pet",name:"宠物",roles:["主人","家人","朋友","其他亲戚","路人"],
  hero:"主人",heroGuessLabel:"出镜最多，文案里先按「主人」写",defaultName:"毛孩子",
  titlePh:"比如：毛孩子的日常",
- panelSub2:"为毛孩子选一种主题：每张卡就是这套主题的封面样张，真实照片装进主题相框，配色、背景、贴纸、艺术字都在上面，生成后整本跟它统一，也能换。",
+ panelSub2:"为毛孩子选一种主题：每张卡就是这套主题的封面样张，真实照片装进主题相框，配色、背景、贴纸、艺术字都在上面，封面、尾页和整本都跟它成套统一。",
  uploadSub:"点这里一次选很多张，猫狗特写、和主人的合影都放进来",
  scenes:["日常","玩耍","出门","吃饭","睡觉","洗澡","调皮捣蛋","开心大笑","合影"],groupScene:"合影",
  beautyRoles:["主人","家人","朋友"],beautyNote:"只修已确认的大面部，毛孩子的脸一点不动，未确认和路人也不动",
@@ -5555,7 +5634,7 @@ pet:{id:"pet",name:"宠物",roles:["主人","家人","朋友","其他亲戚","�
 family:{id:"family",name:"回忆录",roles:["主角","家人","儿孙","其他亲戚","朋友","同事","同学","路人"],
  hero:"主角",heroGuessLabel:"出镜最多，文案里先按「回忆录的主角」写",defaultName:"我的人生",
  titlePh:"比如：我的人生故事",
- panelSub2:"为这本回忆录选一种主题——按年龄分好了：青年青春纪念册、中年人生半程、中老年时光里的我们、长辈口述人生大字，还带「慢慢说」口述提问。每张卡就是封面样张，照片装进主题相框，配色、背景、贴纸、艺术字都在上面，生成后整本跟它统一，也能换。",
+ panelSub2:"为这本回忆录选一种主题——按年龄分好了：青年青春纪念册、中年人生半程、中老年时光里的我们、长辈口述人生大字，还带「慢慢说」口述提问。每张卡就是封面样张，照片装进主题相框，配色、背景、贴纸、艺术字都在上面，封面、尾页和整本都跟它成套统一。",
  uploadSub:"点这里一次选很多张，老照片、合影、生活照都放进来",
  scenes:["日常","老照片","合影","聚会","吃饭","在家","工作","出门","开心大笑"],groupScene:"合影",
  beautyRoles:["主角","家人","儿孙","其他亲戚","朋友","同事","同学"],beautyNote:"只修已确认的大面部，孩子的脸一点不动，未确认和路人也不动",
@@ -5581,6 +5660,62 @@ function allRoles(extra){
     var li=roles.indexOf("路人"); if(li>=0)roles.splice(li,0,r); else roles.push(r);}});
   if(extra&&roles.indexOf(extra)<0)roles.push(extra);
   return roles;
+}
+/* 身份选择排序：第一个是这个创作方向大概率的主角（小孩过生日就是「小寿星」），
+   第二个是照片里这个人大概率的身份（小孩就是「宝宝」），后面才是其他叫法，选起来不用找。 */
+function isHeroRole(r){return r===heroRole()||r==="小寿星"}
+function peopleHasHero(set){return set.has(heroRole())||set.has("小寿星")}
+/* 看着像不像小孩：合影里脸明显更低、更小，或选的主题就是儿童少年。
+   没有年龄模型，只做排序和预猜用，猜错点一下就换。 */
+function childLikePerson(per){
+  if(!per||!per.members)return false;
+  var t=currentTheme();
+  var top=persons.slice().sort(function(a,b){
+    return b.count-a.count||b.members.length-a.members.length})[0];
+  if(t.age==="儿童少年"&&per===top)return true;
+  var shared=0,childish=0;
+  per.members.forEach(function(m){
+    var others=[];
+    persons.forEach(function(o){
+      if(o===per)return;
+      o.members.forEach(function(om){if(om.photo===m.photo)others.push(om.face.box)});
+    });
+    if(!others.length)return;
+    shared++;
+    var myCy=m.face.box.y+m.face.box.h/2;
+    var tall=others.slice().sort(function(a,b){return a.y-b.y})[0];
+    var tallCy=tall.y+tall.h/2;
+    if(myCy-tallCy>=0.10&&m.face.box.h<=tall.h*0.85)childish++;
+  });
+  return shared>=1&&childish>=Math.ceil(shared/2);
+}
+function subjectRoleFor(per){
+  if(childLikePerson(per)){
+    var map={birthday:"小寿星",longevity:"儿孙",wedding:"孩子",family:"儿孙",baby:"宝宝"};
+    if(map[currentAudience])return map[currentAudience];
+  }
+  return heroRole();
+}
+function likelyRoleFor(per){
+  if(childLikePerson(per))return "宝宝";
+  var roles=currentRoles();
+  for(var i=0;i<roles.length;i++)
+    if(!isHeroRole(roles[i])&&roles[i]!=="路人")return roles[i];
+  return heroRole();
+}
+function rolesForPerson(per){
+  var subject=subjectRoleFor(per),likely=likelyRoleFor(per);
+  var top=persons.slice().sort(function(a,b){
+    return b.count-a.count||b.members.length-a.members.length})[0];
+  var isSubject=per===top||isHeroRole(per.guess)||isHeroRole(per.role)&&!per.pendingIdentity;
+  var head=isSubject?[subject,likely]:[likely,subject];
+  var out=[];
+  head.concat([heroRole()]).concat(allRoles(per.role)).forEach(function(r){
+    if(r&&out.indexOf(r)<0)out.push(r);
+  });
+  var li=out.indexOf("路人");
+  if(li>=0){out.splice(li,1);out.push("路人")}
+  return out;
 }
 function gamesEnabled(){return currentAudience==="baby"}  
 function currentScenes(){return currentLine().scenes}
@@ -6589,9 +6724,9 @@ function photoEvidence(p,idx){
     group:faces.length>=4||roles.length>=3,
     parents:p.people.has("爸爸")&&p.people.has("妈妈"),
     grandparents:p.people.has("爷爷")&&p.people.has("奶奶"),
-    alone:faces.length===1&&p.people.size===1&&p.people.has(heroRole()),
+    alone:faces.length===1&&p.people.size===1&&peopleHasHero(p.people),
     pair:faces.length===2,
-    heroWith:p.people.has(heroRole())&&p.people.size>=2,
+    heroWith:peopleHasHero(p.people)&&p.people.size>=2,
     closeup:(babyFace&&babyFace.box.w>=0.26)||maxFaceW>=0.36
   };
   ev.eating=manual==="吃饭"||ev.food;
@@ -7625,8 +7760,8 @@ function loadImg(src){return new Promise(function(res,rej){var img=new Image();i
 function setBar(text){
   $("barInfo").textContent=text;
   var mb=$("makeBtn");
-  mb.disabled=analyzing||importing||!!dupReview||photos.length===0||recognitionBlocked;
-  mb.textContent=dupReview?"先挑重复照片":(albumStep==="people"?"下一步 →":"生成相册");
+  mb.disabled=analyzing||importing||photos.length===0||recognitionBlocked;
+  mb.textContent=dupReview?"选好了，下一步 →":(albumStep==="people"?"下一步 →":albumStep==="order"?"生成相册 →":"生成相册");
   var b=$("bar");if(b)b.classList.toggle("show",photos.length>0);
 }
 function isHeic(f){return /heic|heif/i.test(f.type)||/\.(heic|heif)$/i.test(f.name||"")}
@@ -7856,11 +7991,10 @@ function startDupReview(groups,returnTo){
   $("secOrder").style.display="none";
   $("book").style.display="none";
   $("secDup").style.display="block";
-  $("stDup").classList.add("on");
-  var ts=$("topStep");if(ts)ts.textContent="第 3 步 · 挑重复照片";
+  setFlowStep(3,"第 3 步 · 挑重复照片");
   var c=dupCounts();
   setBar("发现 "+dupReview.groups.length+" 组重复/高度类似照片（涉及 "+c.involved+
-    " 张）：每组上方选去留，推荐的排在第一个；选好"+(dupReturnTo==="order"?"就去排顺序和场景":"就生成相册"));
+    " 张）：不想细挑就点「按推荐选择，直接下一步」，一下就好");
   renderDupReview();
   try{$("secDup").scrollIntoView({behavior:"smooth"})}catch(e){}
 }
@@ -7878,8 +8012,8 @@ function renderDupReview(){
   html+='<p class="dup-note">剔除只是<b>不进相册</b>，不会删你手机里的原文件，选完之后也能恢复。'+
     '<b>每组上方先选</b>：两张都要、要第一张、要第二张，<b>我推荐的排在第一个</b>，不改就按推荐走；也可以点单张照片下面的按钮细调。每组至少留一张。</p>';
   html+='<div class="dup-actions">'+
-    '<button class="btn btn-butter" id="dupRecBtn">按推荐剔除重复</button>'+
-    '<button class="btn btn-ghost" id="dupKeepAllBtn">全部保留，不剔除</button>'+
+    '<button class="btn btn-main" id="dupRecBtn">按推荐选择，直接下一步 →</button>'+
+    '<button class="btn btn-ghost" id="dupKeepAllBtn">全部保留，直接下一步</button>'+
     '<button class="btn btn-ghost" id="dupCancelBtn">'+(dupReturnTo==="order"?"先回去确认谁是谁":"先回去排顺序")+'</button></div>';
   groups.forEach(function(g,gi){
     var keepN=dupGroupKeepCount(g);
@@ -7944,7 +8078,7 @@ function renderDupReview(){
   html+='<div class="dup-apply"><button class="btn btn-main" id="dupApplyBtn">'+
     (dupReturnTo==="order"?"选好了，下一步：照片顺序和场景":"选好了，生成相册")+
     (c.removed?"（保留 "+c.kept+" 张，剔除 "+c.removed+" 张）":"（全部保留，共 "+c.kept+" 张）")+'</button>'+
-    '<p class="dup-note">不选直接点这个按钮，就按每组第一个推荐选项走。</p></div>';
+    '<p class="dup-note">自己细挑完点这个按钮；不想细挑，回到上面点「按推荐选择，直接下一步」就行。</p></div>';
   html+='</div>';
   if(prevH>0)box.style.minHeight=prevH+"px";
   box.innerHTML=html;
@@ -7992,16 +8126,13 @@ function renderDupReview(){
   });
   $("dupRecBtn").addEventListener("click",function(){
     groups.forEach(function(g){g.keep=Object.assign({},g.defaultKeep)});
-    renderDupReview();
-    var cc=dupCounts();
-    setBar("已按推荐：保留 "+cc.kept+" 张，剔除 "+cc.removed+" 张重复照片，点下面按钮继续");
+    applyDupReview();
   });
   $("dupKeepAllBtn").addEventListener("click",function(){
     groups.forEach(function(g){
       g.members.forEach(function(p){g.keep[p.uid]=true});
     });
-    renderDupReview();
-    setBar("全部保留，不剔除任何一张：相册里可能会出现几乎一样的照片");
+    applyDupReview();
   });
   $("dupCancelBtn").addEventListener("click",cancelDupReview);
   $("dupApplyBtn").addEventListener("click",applyDupReview);
@@ -10044,8 +10175,8 @@ function cropFace(p,box){
 }
 function personLabel(per){
   if(per.confirmed)return per.role;
-  if(per.guess===heroRole()&&!per.pendingIdentity)return heroRole()+"（预猜）";
-  if(per.guess===heroRole())return "待确认·预猜"+heroRole();
+  if(isHeroRole(per.guess)&&!per.pendingIdentity)return per.guess+"（预猜）";
+  if(isHeroRole(per.guess))return "待确认·预猜"+per.guess;
   return "待确认";
 }
 function buildPersons(){
@@ -10196,15 +10327,18 @@ function buildPersons(){
   });
    
   var hero=heroRole();
-  var babyTaken=persons.some(function(per){return per.confirmed&&per.role===hero});
+  var babyTaken=persons.some(function(per){return per.confirmed&&isHeroRole(per.role)});
   var top=persons.slice().sort(function(a,b){
     return b.count-a.count||b.members.length-a.members.length;
   })[0];
   persons.forEach(function(per){
     if(per.confirmed){per.pendingIdentity=false;return}
     if(!babyTaken&&per===top&&(per.count>=2||persons.length===1)){
-      per.guess=hero;per.role=hero;per.pendingIdentity=false;
-      per.guessLabel=currentLine().heroGuessLabel;
+      var subj=subjectRoleFor(per);
+      per.guess=subj;per.role=subj;per.pendingIdentity=false;
+      per.guessLabel=subj!==hero
+        ?"出镜最多，看着像小朋友，文案里先按「"+subj+"」写"
+        :currentLine().heroGuessLabel;
     }else{
       per.guess="";per.role=currentRoles().indexOf("其他亲戚")>=0?"其他亲戚":hero;per.pendingIdentity=true;
       per.guessLabel=per.solo?"只出现了一次，先单独一组":"点一下选文案叫法（示例，可不改）";
@@ -10228,7 +10362,7 @@ function buildPersons(){
     });
   }
   persons.sort(function(a,b){
-    var rank=function(per){return per.role===heroRole()&&!per.pendingIdentity?0:(per.confirmed?1:2)};
+    var rank=function(per){return isHeroRole(per.role)&&!per.pendingIdentity?0:(per.confirmed?1:2)};
     return rank(a)-rank(b)||b.count-a.count;
   });
   persons.forEach(function(per,i){per.id=i});
@@ -10256,7 +10390,7 @@ function silentSuspectFaceCount(){
   return n;
 }
 function isBabyFace(f){
-  var hero=persons.filter(function(x){return x.role===heroRole()&&!x.pendingIdentity})[0];
+  var hero=persons.filter(function(x){return isHeroRole(x.role)&&!x.pendingIdentity})[0];
   return !!(hero&&hero.memberUids.indexOf(f.uid)>=0);
 }
 function isHeroFace(f){return isBabyFace(f)}
@@ -10351,19 +10485,6 @@ function movePhoto(from,to){
   setBar("这张挤到第 "+(to+1)+" 张了，生成相册就按现在的顺序翻页");
 }
  
-function blessStepHTML(){
-  var bless=userBlessText();
-  return '<div class="bless-step"><h3>写一句放在相册里的话（选填）</h3>'+
-    '<p class="bs-sub">写一句话放进相册的二维码里，扫码就能看到、点喇叭能听朗读。<b>不写也行</b>，那就不放二维码。也可以试录一段声音，下载存好。</p>'+
-    '<textarea id="blessInput" maxlength="120" aria-label="写一句放在相册里的话，本机演示" placeholder="比如一句祝福、一句心里话（只写进你下载的文件）">'+esc(userBlessing)+'</textarea>'+
-    '<div class="bs-status" id="blessStatus">'+(bless
-      ?"<b>写好了。</b>生成后二维码里装的就是这句示例文字，只在你下载的文件里。"
-      :"还没写。不写也行，生成后就不放二维码，我不会替你编一句。")+'</div>'+
-    '<div class="rec-row"><button class="rec-btn" id="blessRecBtn" type="button">试录一段声音</button>'+
-    '<button class="rec-dl" id="blessRecDl" type="button" style="display:none">下载这段试录存好</button></div>'+
-    '<audio id="blessRecAudio" controls style="display:none"></audio>'+
-    '<p class="rec-note" id="blessRecNote">试录刷新页面就没了，想留住记得下载存好。</p>';
-}
 function renderPeople(anchor){
   var box=$("peopleBox");
   var prevY=window.scrollY||document.documentElement.scrollTop||0;
@@ -10378,13 +10499,14 @@ function renderPeople(anchor){
   if(needRetry)
     html+='<div class="row-btns" style="margin:0 0 14px"><button class="btn btn-butter" id="retryModelBtn">重试分组</button></div>';
   persons.forEach(function(per){
-    var chips=allRoles(per.role).map(function(r){
-      return '<button class="chip'+(per.role===r&&!per.pendingIdentity?" on":"")+'" data-person="'+per.id+'" data-role="'+r+'">'+r+'</button>';
+    var chips=rolesForPerson(per).map(function(r,ri){
+      return '<button class="chip'+(per.role===r&&!per.pendingIdentity?" on":"")+(ri<2?" rec":"")+
+        '" data-person="'+per.id+'" data-role="'+r+'">'+r+(ri===0?"<em>推荐</em>":"")+'</button>';
     }).join("");
     var head=per.confirmed
       ?'这是 <span class="guess">'+esc(per.role)+'</span> <span style="color:var(--mint);font-size:13px">· 你确认过</span>'
       :per.pendingIdentity
-        ?'这位是？<span class="guess">待确认，点一下告诉我</span>'+(per.guess===heroRole()?' <span style="color:var(--sub);font-size:13px">（'+esc(currentLine().heroGuessLabel)+'）</span>':"")
+        ?'这位是？<span class="guess">待确认，点一下告诉我</span>'+(isHeroRole(per.guess)?' <span style="color:var(--sub);font-size:13px">（'+esc(per.guessLabel||currentLine().heroGuessLabel)+'）</span>':"")
         :'我预猜这是 <span class="guess">'+esc(per.role)+'</span>，猜对不用点，猜错点一下改';
     var others=persons.filter(function(x){return x.id!==per.id});
     var mergeHtml=others.length
@@ -10423,7 +10545,7 @@ function renderPeople(anchor){
     html+='<div class="row-btns" style="margin:0 0 14px">'+
       '<button class="btn btn-ghost" id="ignoreAllPendBtn">待确认的全部忽略</button></div>';
   }
-  html+='<div class="step-nav"><p>这一步<b>只确认谁是谁</b>，猜对不用点。下一步先挑重复照片，再到第 4 步排<b>照片顺序和场景</b>（增删照片也在那一步），最后生成相册。</p>'+
+  html+='<div class="step-nav"><p>这一步<b>只确认谁是谁</b>，猜对不用点。下一步先挑重复照片，再到第 4 步排<b>照片顺序和场景</b>（增删照片也在那一步），第 5 步输出下载。</p>'+
     '<button type="button" class="btn btn-main" id="peopleNextBtn"'+
     ((analyzing||importing||recognitionBlocked||!photos.length)?" disabled":"")+'>下一步 →</button></div>';
   if(prevH>0)box.style.minHeight=prevH+"px";  
@@ -10537,16 +10659,26 @@ function renderPeople(anchor){
 }
 
 /* ===== 第 4 步：照片顺序和场景（增删也在这一步） =====
-   第 2 步只确认谁是谁；顺序、场景、加照片、删照片都在这里。 */
+   第 3 步只确认谁是谁、挑重复；顺序、场景、加照片、删照片都在这里。 */
 function setTopStep(text){var ts=$("topStep");if(ts)ts.textContent=text}
+/* 全程五步：1创作方向·主题 2选择照片 3确认谁是谁·挑重复 4照片顺序和场景 5输出 */
+function setFlowStep(n,label){
+  var ids=["st1","st2","stDup","stOrder","st3"];
+  ids.forEach(function(id,i){var el=$(id);if(el)el.classList.toggle("on",i<n)});
+  document.querySelectorAll("#rail .rail-item").forEach(function(li){
+    var k=+li.getAttribute("data-rail");
+    li.classList.toggle("on",k===n);
+    li.classList.toggle("done",k<n);
+  });
+  if(label)setTopStep(label);
+}
 function showPeopleStep(scroll){
   albumStep="people";
   $("secOrder").style.display="none";
   $("secDup").style.display="none";
   $("book").style.display="none";
   $("secPeople").style.display="block";
-  $("st2").classList.add("on");
-  setTopStep("第 2 步 · 确认谁是谁");
+  setFlowStep(3,"第 3 步 · 确认谁是谁");
   renderPeople();
   if(scroll)try{$("secPeople").scrollIntoView({behavior:"smooth"})}catch(e){}
 }
@@ -10556,11 +10688,9 @@ function showOrderStep(scroll){
   $("secDup").style.display="none";
   $("book").style.display="none";
   $("secOrder").style.display="block";
-  $("stDup").classList.add("on");
-  $("stOrder").classList.add("on");
-  setTopStep("第 4 步 · 照片顺序和场景");
+  setFlowStep(4,"第 4 步 · 照片顺序和场景");
   renderOrder();
-  setBar("第 4 步：拖动照片排顺序、看看场景对不对，好了点「生成相册」");
+  setBar("第 4 步：建议按拍摄时间排，场景不改就自动生成配文，好了点「下一步：输出」");
   if(scroll)try{$("secOrder").scrollIntoView({behavior:"smooth"})}catch(e){}
 }
 function goNextFromPeople(){
@@ -10601,9 +10731,8 @@ function renderOrder(anchor){
     '<div class="pm-count">已选 <b>'+photos.length+'</b> 张 · 最少 '+MIN_PHOTOS+' 张 · 建议 40–50 张配 40 页左右 · 最多 '+MAX_PHOTOS+' 张<br>'+pmHint+'</div></div>'+
     '<button type="button" class="btn btn-main pm-add" id="moreBtnTop">＋ 继续添加照片</button></div>'+
     '<p class="pm-help">新加的照片会自动认人、按拍摄日期排进来；删照片点照片右上角<b>黑圈里的白 ×</b>，只从这本相册移除，不删手机里的原图。</p></div>';
-  html+='<p class="strip-help"><b>顺序</b>已经尽量按拍摄时间排好了。想调整就<b>按住照片拖动</b>，把它<b>挤进</b>两张照片之间松手——中间的照片会自动让位，不是两张互换位置。'+
-    '<br><b>场景是干什么用的？</b>生成相册时，每张的文案会按场景写（比如「吃饭」写干饭、「开心大笑」写笑声）。场景我先按照片内容和「'+esc(currentLine().name)+'」这个方向猜好了，'+
-    '猜错了点下拉换一个，或者自己填一句（比如「去奶奶家」），文案就会用你填的。</p>';
+  html+='<div class="strip-help"><p><b>排序建议：按拍摄时间从早到晚。</b>带拍摄日期的已经自动排好了，没日期的按你选择的顺序排，故事顺着时间讲不跳。想调整就<b>按住照片拖动</b>，把它<b>挤进</b>两张照片之间松手——中间的照片会自动让位，不是两张互换位置。</p>'+
+    '<p><b>场景是用来生成配文的。</b>每张照片的文案会按场景写（比如「吃饭」写干饭、「开心大笑」写笑声）。场景已经按照片内容和「'+esc(currentLine().name)+'」这个方向<b>自动猜好、自动生成</b>，<b>选填</b>——不改也能直接生成；猜错了点下拉换一个，或者自己填一句（比如「去奶奶家」），文案就会用你填的。</p></div>';
   html+='<div class="strip">'+photos.map(function(p,i){
     var sceneList=currentScenes().slice();
     if(sceneList.indexOf(p.scene)<0)sceneList.push(p.scene);
@@ -10632,11 +10761,10 @@ function renderOrder(anchor){
   }).join("")+
     '<button type="button" class="add-tile" id="addTileBtn"><span class="add-plus" aria-hidden="true">＋</span>添加照片'+
     '<small>新照片自动认人<br>按拍摄日期排进来</small></button></div>';
-  html+=blessStepHTML();
   html+='<div class="step-nav"><button type="button" class="btn btn-ghost" id="orderBackBtn">← 上一步：确认谁是谁</button>'+
-    '<p>顺序和场景都好了，就生成相册；生成后还能回来改。</p>'+
+    '<p>顺序和场景都好了，就到第 5 步输出；生成后还能回来改。</p>'+
     '<button type="button" class="btn btn-ghost" id="clearBtn">清空重选</button>'+
-    '<button type="button" class="btn btn-main" id="orderMakeBtn">生成相册 →</button></div>';
+    '<button type="button" class="btn btn-main" id="orderMakeBtn">下一步：输出 →</button></div>';
   if(prevH>0)box.style.minHeight=prevH+"px";
   box.innerHTML=html;
   function restoreScroll(){
@@ -10684,16 +10812,7 @@ function renderOrder(anchor){
   box.querySelectorAll("[data-del]").forEach(function(b){
     b.addEventListener("click",function(){deletePhotoAt(+b.dataset.del,b)});
   });
-  var blessInput=$("blessInput");
-  if(blessInput)blessInput.addEventListener("input",function(){
-    userBlessing=blessInput.value;
-    var st=$("blessStatus");
-    if(st)st.innerHTML=userBlessText()
-      ?"<b>写好了。</b>生成后二维码里装的就是这句示例文字，只在你下载的文件里。"
-      :"还没写。不写也行，生成后就不放二维码，我不会替你编一句。";
-  });
-  wireRecorder($("blessRecBtn"),$("blessRecAudio"),$("blessRecDl"),$("blessRecNote"),
-    function(){return userBlessText()||"对翻这本相册的人说一句话"});
+
   $("moreBtnTop").addEventListener("click",function(){fileIn.click()});
   $("addTileBtn").addEventListener("click",function(){fileIn.click()});
   $("orderBackBtn").addEventListener("click",function(){showPeopleStep(true)});
@@ -10883,7 +11002,7 @@ function babyCrop(){
     });
     if(best&&best.p.img)return cropFace(best.p,best.o.box);
   }
-  var hero=persons.filter(function(x){return x.role===heroRole()})[0];
+  var hero=persons.filter(function(x){return isHeroRole(x.role)})[0];
   return hero?hero.crop:(photos[0]?photos[0].src:"");
 }
 function coverIndex(exclude){
@@ -11139,7 +11258,7 @@ function coverHTML(ctx,mini){
   }
   var seal=st.id==="guoc"?esc(ctx.name):(st.id==="film"?esc(ctx.range):"");
    
-  var bg=t.img?'<div class="cv-bg">'+themeBgImg()+'</div><div class="cv-bg-mask"></div>'+
+  var bg=t.img?'<div class="cv-bg">'+themeBgImg("",cover.src)+'</div><div class="cv-bg-mask"></div>'+
     '<div class="cv-ghost '+WEBFONTS[t.fonts[0]].cls+'" aria-hidden="true">'+esc(t.name)+'</div>':"";
   var deco=t.img?"":sticker("cloud","#bfe3f5",52,"top:4.5%;left:5%;transform:rotate(-5deg)").replace('class="sticker"','class="sticker cv-deco"')+
     sticker(st.id==="water"?"flower":"heart",st.id==="water"?"#ff9fb2":"#ff7a59",44,"bottom:5.5%;left:5%;transform:rotate(-8deg)").replace('class="sticker"','class="sticker cv-deco"');
@@ -11159,7 +11278,7 @@ function coverHTML(ctx,mini){
 }
 function spineHTML(ctx){
   var st=coverStyle(),t=currentTheme();
-  var bg=t.img?themeBgImg("sp-bg")+'<div class="sp-mask"></div>':"";
+  var bg=t.img?themeBgImg("sp-bg",ctx.cover.src)+'<div class="sp-mask"></div>':"";
   return '<div class="page spread"><div class="tag f-wenkai">书脊展开 · 打印装订时照这个样子</div>'+
     '<div class="mini-back bk bk-'+st.id+(t.img?" bk-photo-theme":"")+' mini">'+backInnerHTML(ctx,true)+'</div>'+
     '<div class="spine sp-'+st.id+'">'+bg+themeTexLayer()+'<img src="'+babyCrop()+'" alt="">'+
@@ -11169,7 +11288,7 @@ function spineHTML(ctx){
 }
 function backInnerHTML(ctx,mini){
   var st=coverStyle(),t=currentTheme();
-  var bg=t.img?'<div class="bk-bg">'+themeBgImg()+'</div><div class="bk-bg-mask"></div>'+
+  var bg=t.img?'<div class="bk-bg">'+themeBgImg("",ctx.cover.src)+'</div><div class="bk-bg-mask"></div>'+
     '<div class="bk-ghost '+WEBFONTS[t.fonts[0]].cls+'" aria-hidden="true">'+esc(t.name)+'</div>':"";
   return bg+'<div class="bk-frame"></div>'+themeTexLayer()+
     '<div class="bk-top f-notosans">'+esc(ctx.title+" · "+t.name)+'</div>'+
@@ -11217,7 +11336,7 @@ function dividerPageHTML(o){
   var note=card?"":'<div class="div-note">这一章有 '+o.segCount+' 张照片，慢慢翻</div>';
   var dateLine=o.dateLine||"";
    
-  var bg=t.img?'<div class="div-bg">'+themeBgImg()+'</div><div class="div-bg-mask"></div>'+
+  var bg=t.img?'<div class="div-bg">'+themeBgImg("",(ph.length?photos[ph[0]].src:(photos[0]?photos[0].src:"")))+'</div><div class="div-bg-mask"></div>'+
     '<div class="div-ghost '+WEBFONTS[t.fonts[0]].cls+'" aria-hidden="true">'+esc(t.name)+'</div>':"";
   var inner=bg+o.stickers+
     '<div class="div-ch-no f-notosans">第 '+(o.chapterNo)+' 章</div>'+
@@ -11630,7 +11749,7 @@ function makeGameSpecs(){
   var hasPending=persons.some(function(x){return x.pendingIdentity&&!x.confirmed});
    
   shuffleArr(currentRoles().filter(function(r){return r!=="路人"})).forEach(function(role){
-    if(hasPending&&role!==heroRole())return;
+    if(hasPending&&!isHeroRole(role))return;
     var s=makeFindPersonSpec(role);
     if(s)groups.hide.push(s);
   });
@@ -11682,7 +11801,7 @@ function makeGameSpecs(){
       function(p){return p.people.has(line.pairRoles[0])&&p.people.has(line.pairRoles[1])},
       "里"+line.pairRoles[0]+"和"+line.pairRoles[1]+"都在"),
     makeFindSceneSpec("heroonly",line.heroAloneQ.split("{name}").join(babyName()),
-      function(p){return countFacesIn(p)===1&&p.people.has(heroRole())&&p.people.size===1},
+      function(p){return countFacesIn(p)===1&&peopleHasHero(p.people)&&p.people.size===1},
       "里只有一个人"),
     makeFindSceneSpec("outdoor","找一找，哪张照片是在外面拍的？",
       function(p){return p.sceneConf==="high"&&["出门","出门玩","风景","旅行","在路上"].indexOf(p.scene)>=0},"是在外面拍的")
@@ -12234,9 +12353,13 @@ var ADULT_ROLES=["爸爸","妈妈","爷爷","奶奶","姥姥","姥爷","外公",
 var BEAUTY_LEVELS={
   1:Object.assign({},GRADE_PARAMS.beauty,{alpha:0.45,detailMin:0.76,detailMax:0.98,
      toneAmt:0.16,bright:1.030,redAmt:0.25,eps:0.0016,radiusFrac:0.034,
-     maxDelta:0.055,label:"轻档"}),
-  2:Object.assign({},GRADE_PARAMS.beauty,{label:"中档"})
+     maxDelta:0.055,label:"低档 · 30%"}),
+  2:Object.assign({},GRADE_PARAMS.beauty,{label:"中档 · 60%"}),
+  3:Object.assign({},GRADE_PARAMS.beauty,{alpha:0.80,detailMin:0.52,detailMax:0.94,
+     toneAmt:0.38,bright:1.075,redAmt:0.45,eps:0.0026,radiusFrac:0.046,
+     maxDelta:0.105,label:"高档 · 100%"})
 };
+var BEAUTY_LABEL={0:"无 · 0%",1:"低 · 30%",2:"中 · 60%",3:"高 · 100%"};
  
 var THEME_FILTER={
   warm:"warm",tender:"fresh",growth:"fresh",manyue:"warm",baitian:"peach",zhousui:"warm",
@@ -12258,24 +12381,20 @@ function effectiveFilterId(){
   return filterMode;
 }
 function syncGradeBtns(){
-  var bb=$("beautyBtn"),cb=$("colorBtn"),fb=$("filterBtn"),note=$("gradeNote");
-  if(bb){bb.textContent=beautyLevel===0?"大人美颜 · 已关（点按打开）":
-    "大人美颜 · "+BEAUTY_LEVELS[beautyLevel].label+"（点按切换）";
-    bb.classList.toggle("off",beautyLevel===0);}
-  if(cb){cb.textContent=colorOn?"自动调色 · 开（点按关）":"自动调色 · 已关（点按打开）";
-    cb.classList.toggle("off",!colorOn);}
+  document.querySelectorAll("[data-beauty]").forEach(function(b){
+    b.setAttribute("aria-pressed",String(+b.getAttribute("data-beauty")===beautyLevel));
+  });
+  var note=$("gradeNote");
   var fid=effectiveFilterId();
-  if(fb){fb.textContent=filterMode==="off"?"氛围滤镜 · 已关（点按打开）":
-      "氛围滤镜 · "+FILTERS[fid].label+(filterMode==="auto"?"（按主题自动）":"（点按切换）");
-    fb.classList.toggle("off",filterMode==="off");}
   if(note){
-    note.innerHTML="大人美颜<b>"+(beautyLevel===0?"已关":BEAUTY_LEVELS[beautyLevel].label)+
-      "</b>（轻微自然，只修大人，宝宝不动）· 自动调色<b>"+(colorOn?"开":"已关")+
-      "</b>（每张单独校曝光、白平衡、饱和度、色相、对比度）· 氛围滤镜<b>"+
+    note.innerHTML="美颜等级<b>"+BEAUTY_LABEL[beautyLevel]+
+      "</b>（只修大人，宝宝不动）· 调色<b>已自动调好</b>"+
+      "（生成时每张单独按经典摄影参数校曝光、白平衡、饱和度、对比度）· 氛围滤镜<b>"+
       (fid?FILTERS[fid].label:"已关")+"</b>"+
       (filterMode==="auto"&&fid?"（按主题「"+esc(currentTheme().name)+"」自动匹配，整册统一）":"")+
       "。按住「看原图」对比。";
   }
+  syncOutputPanel();
 }
 function syncBeautyBtn(){syncGradeBtns()}
 function adultFacesOf(p){
@@ -12283,7 +12402,7 @@ function adultFacesOf(p){
   persons.forEach(function(per){
     var isAdult=beautyRoles.indexOf(per.role)>=0||
       (customRoles.indexOf(per.role)>=0&&
-       !/宝宝|孩子|儿童|小朋友|毛孩子|儿子|女儿|孙子|孙女|小孩|婴儿|幼儿|少年|少女/.test(per.role));
+       !/宝宝|小寿星|孩子|儿童|小朋友|毛孩子|儿子|女儿|孙子|孙女|小孩|婴儿|幼儿|少年|少女/.test(per.role));
     if(!per.pendingIdentity&&isAdult)
       (per.memberUids||[]).forEach(function(u){adultUids[u]=1});
   });
@@ -12345,7 +12464,7 @@ function enhanceAll(){
  
 function refreshGrade(msg){
   if(!photos.length){syncGradeBtns();return Promise.resolve()}
-  var btns=[$("beautyBtn"),$("colorBtn"),$("filterBtn")];
+  var btns=Array.prototype.slice.call(document.querySelectorAll("[data-beauty]"));
   btns.forEach(function(b){if(b)b.disabled=true});
   return enhanceAll().then(function(){
     btns.forEach(function(b){if(b)b.disabled=false});
@@ -12361,6 +12480,20 @@ function refreshGrade(msg){
    按整页方版估算有效分辨率 = 短边像素 ÷ (cm ÷ 2.54)，四舍五入后分三档。
    只读尺寸元数据，不阻止下载。 */
 var printCheckCm=20,printCheckSig="";
+var albumSpec={cm:20,paper:"标准四色"};
+function syncOutputPanel(){
+  document.querySelectorAll("[data-spec-cm]").forEach(function(b){
+    b.setAttribute("aria-pressed",String(+b.getAttribute("data-spec-cm")===albumSpec.cm));
+  });
+  document.querySelectorAll("[data-spec-paper]").forEach(function(b){
+    b.setAttribute("aria-pressed",String(b.getAttribute("data-spec-paper")===albumSpec.paper));
+  });
+  var el=$("specSummary");if(!el)return;
+  el.innerHTML=pages.length
+    ?"这一本共 <b>"+pages.length+" 页</b> · <b>"+photos.length+" 张</b>照片，输出规格：<b>"+
+      albumSpec.cm+"×"+albumSpec.cm+"cm · "+albumSpec.paper+"</b>。下载的是电子版相册文件，离线也能翻；要印实体书就按这个尺寸和规格。"
+    :"";
+}
 function printTier(p,cm){
   if(!p.origW||!p.origH)return "unknown";
   var dpi=Math.round(Math.min(p.origW,p.origH)/(cm/2.54));
@@ -12418,8 +12551,8 @@ function renderPrintCheck(force){
   box.hidden=false;
   box.querySelectorAll("[data-pc-cm]").forEach(function(b){
     b.addEventListener("click",function(){
-      printCheckCm=+b.getAttribute("data-pc-cm");
-      renderPrintCheck(true);
+      printCheckCm=+b.getAttribute("data-pc-cm");albumSpec.cm=printCheckCm;
+      syncOutputPanel();renderPrintCheck(true);
     });
   });
 }
@@ -12599,9 +12732,7 @@ function makeBook(instant){
     if(dupGroups.length){startDupReview(dupGroups,"book");return}
     dupPendingUids={};
   }
-  $("stDup").classList.add("on");
-  $("stOrder").classList.add("on");
-
+  setFlowStep(4);
   enhanceAll().then(function(){finishMakeBook(instant)});
 }
 function finishMakeBook(instant){
@@ -12609,15 +12740,17 @@ function finishMakeBook(instant){
   makeGameSpecs();
   pages=buildPages(false);cur=0;
   albumStep="book";
-  setTopStep("第 5 步 · 成册下载");
-  $("book").style.display="block";$("st3").classList.add("on");
+  setFlowStep(5,"第 5 步 · 输出");
+  $("book").style.display="block";
+  syncGradeBtns();
   $("sizeLine").innerHTML=sizeLineHTML();
   showPage();$("book").scrollIntoView({behavior:instant?"auto":"smooth"});
    
   setBar("相册做好啦：共 "+photos.length+" 张照片、"+pages.length+" 页，翻翻看，没问题就下载存好");
 }
 $("makeBtn").addEventListener("click",function(){
-  if(albumStep==="people")goNextFromPeople();
+  if(dupReview)applyDupReview();
+  else if(albumStep==="people")goNextFromPeople();
   else makeBook(false);
 });
 document.querySelectorAll("[data-cover-style]").forEach(function(b){
@@ -12643,24 +12776,29 @@ document.addEventListener("keydown",function(e){
   if(e.key==="ArrowRight"&&cur<pages.length-1){cur++;showPage()}
   if(e.key==="ArrowLeft"&&cur>0){cur--;showPage()}
 });
-$("beautyBtn").addEventListener("click",function(){
-  beautyLevel=beautyLevel===2?1:beautyLevel===1?0:2;
-  beautyOn=beautyLevel>0;
-  refreshGrade(beautyLevel===0?"大人美颜已关掉（调色和滤镜还在），按住「看原图」可对比":
-    "大人美颜"+BEAUTY_LEVELS[beautyLevel].label+"："+currentLine().beautyNote+"；按住「看原图」可对比");
+document.querySelectorAll("[data-beauty]").forEach(function(b){
+  b.addEventListener("click",function(){
+    var lv=+b.getAttribute("data-beauty");
+    if(lv===beautyLevel)return;
+    beautyLevel=lv;beautyOn=beautyLevel>0;
+    syncGradeBtns();
+    refreshGrade(beautyLevel===0?"美颜已关（调色还是自动调好的），按住「看原图」可对比":
+      "美颜等级"+BEAUTY_LABEL[beautyLevel]+"："+currentLine().beautyNote+"；按住「看原图」可对比");
+  });
 });
-$("colorBtn").addEventListener("click",function(){
-  colorOn=!colorOn;
-  refreshGrade(colorOn?"自动调色已打开：每张照片单独校曝光、白平衡、饱和度、色相和对比度":
-    "自动调色已关掉，照片颜色回到原样（美颜和滤镜还在）");
+document.querySelectorAll("[data-spec-cm]").forEach(function(b){
+  b.addEventListener("click",function(){
+    albumSpec.cm=+b.getAttribute("data-spec-cm");printCheckCm=albumSpec.cm;
+    syncOutputPanel();renderPrintCheck(true);
+    setBar("相册尺寸定成 "+albumSpec.cm+"×"+albumSpec.cm+"cm，印刷规格「"+albumSpec.paper+"」");
+  });
 });
-$("filterBtn").addEventListener("click",function(){
-  var order=["auto"].concat(FILTER_ORDER).concat(["off"]);
-  filterMode=order[(order.indexOf(filterMode)+1)%order.length];
-  var fid=effectiveFilterId();
-  refreshGrade(filterMode==="off"?"氛围滤镜已关掉，整册回到调色后的原色":
-    "氛围滤镜「"+FILTERS[fid].label+"」"+(filterMode==="auto"?"按主题「"+currentTheme().name+"」自动匹配":"")+
-    "，整册统一；继续点可换下一种");
+document.querySelectorAll("[data-spec-paper]").forEach(function(b){
+  b.addEventListener("click",function(){
+    albumSpec.paper=b.getAttribute("data-spec-paper");
+    syncOutputPanel();
+    setBar("印刷规格定成「"+albumSpec.paper+"」，尺寸 "+albumSpec.cm+"×"+albumSpec.cm+"cm");
+  });
 });
  
 (function(){
@@ -12719,9 +12857,21 @@ $("readBtn").addEventListener("click",function(){
   else text=currentLine().backH.replace(/<br>/g,"")+"。"+currentLine().backP.replace(/<br>/g,"").split("{name}").join(babyName());
   speakText(text);
 });
-$("backBtn").addEventListener("click",function(){
-  $("st3").classList.remove("on");
-  showOrderStep(true);
+$("backBtn").addEventListener("click",function(){showOrderStep(true)});
+$("bookBackTopBtn").addEventListener("click",function(){showOrderStep(true)});
+$("orderBackTopBtn").addEventListener("click",function(){showPeopleStep(true)});
+$("dupBackBtn").addEventListener("click",function(){cancelDupReview()});
+$("peopleBackBtn").addEventListener("click",function(){
+  if(analyzing||importing)return;
+  $("secPeople").style.display="none";$("secOrder").style.display="none";
+  $("secDup").style.display="none";$("book").style.display="none";
+  var c=$("panel3Continue");if(c)c.hidden=!photos.length;
+  if(window.__wizardGo)window.__wizardGo(3,true);
+  setBar("这是第 2 步选择照片：可以继续添加，也可以点「继续确认谁是谁」回去");
+});
+$("panel3Continue").addEventListener("click",function(){
+  if(window.__wizardFinish)window.__wizardFinish(photos.length,false);
+  showPeopleStep(true);
 });
 
 function toDataURL(src){
@@ -12766,20 +12916,17 @@ $("dlBtn").addEventListener("click",function(){
   var btn=this;btn.disabled=true;btn.textContent="正在打包…";
   var crops=persons.map(function(p){return p.crop});
   Promise.all(photos.map(function(p){return toDataURL(p.src)})
-    .concat(crops.map(function(c){return toDataURL(c)}))
-    .concat(currentTheme().img?[toDataURL(currentTheme().img)]:[])).then(function(urls){
-    exportThemeImg=currentTheme().img?urls[photos.length+crops.length]:"";
+    .concat(crops.map(function(c){return toDataURL(c)}))).then(function(urls){
     var saved=photos.map(function(p){return p.src});
     photos.forEach(function(p,i){p.src=urls[i]});
     persons.forEach(function(p,i){p.crop=urls[photos.length+i]});
     var html=exportHTML();
     var blob=new Blob([html],{type:"text/html;charset=utf-8"});
     var a=document.createElement("a");
-    a.href=URL.createObjectURL(blob);a.download=albumTitle()+".html";a.click();
+    a.href=URL.createObjectURL(blob);a.download=albumTitle()+"（"+albumSpec.cm+"×"+albumSpec.cm+"cm·"+albumSpec.paper+"）.html";a.click();
     setTimeout(function(){URL.revokeObjectURL(a.href)},4000);
     photos.forEach(function(p,i){p.src=saved[i]});
     persons.forEach(function(p,i){p.crop=crops[i]});
-    exportThemeImg="";
     pages=buildPages(false);showPage();
     btn.disabled=false;btn.textContent="下载相册文件";
     downloaded=true;
@@ -13076,13 +13223,13 @@ function renderPickers(){
   var cur=AUDIENCES.filter(function(a){return a.id===currentAudience})[0]||AUDIENCES[0];
   var chips=cur.themes.map(themeChipHTML).join("");
   scheduleThemeCoverFonts(chips);
-  ["themeGridUpload","themeGridBook"].forEach(function(gid){
+  ["themeGridUpload"].forEach(function(gid){
     var g=$(gid);if(g)g.innerHTML=chips;
   });
   var d=$("themeDesc");
   if(d)d.innerHTML="已选 <b>"+esc(currentTheme().name)+"</b>"+
     (currentTheme().age?"（"+esc(currentTheme().age)+(currentTheme().readLarge?" · 大字易读":"")+"）":"")+
-    " · "+esc(currentTheme().desc)+"，整本跟它统一，生成后可一键换。";
+    " · "+esc(currentTheme().desc)+"，封面、尾页和整本都跟它成套统一。";
 }
 function setTheme(id){
   if(!THEME_PACKS[id]||id===currentThemeId){renderPickers();return}
@@ -13340,7 +13487,8 @@ initModelLazy();
   var topStep=document.getElementById("topStep");
   var doneBar=document.getElementById("doneBar"),doneText=document.getElementById("doneText");
   var postSteps=document.getElementById("postSteps");
-  var labels=["","第 1 步 · 创作方向","第 2 步 · 选一种主题","第 3 步 · 选择照片"];
+  var labels=["","第 1 步 · 创作方向","第 1 步 · 选一种主题","第 2 步 · 选择照片"];
+  var flowOfPanel=[0,1,1,2];
   var step=1,finished=false;
   function themeName(){try{return currentTheme().name}catch(e){return ""}}
   function go(n,focus){
@@ -13349,9 +13497,9 @@ initModelLazy();
     panels.forEach(function(p,i){if(p)p.hidden=(i!==n)});
     railItems.forEach(function(li){
       var k=+li.getAttribute("data-rail");
-      li.classList.toggle("on",k===n);
-      li.classList.toggle("done",k<n);
-      if(k<n)li.setAttribute("title","点这里回去改");else li.removeAttribute("title");
+      li.classList.toggle("on",k===flowOfPanel[n]);
+      li.classList.toggle("done",k<flowOfPanel[n]);
+      if(k<flowOfPanel[n])li.setAttribute("title","点这里回去改");else li.removeAttribute("title");
     });
     if(topStep)topStep.textContent=labels[n];
     if(focus){
@@ -13363,11 +13511,19 @@ initModelLazy();
   function finish(count,again,failed){
     finished=true;
     panels.forEach(function(p){if(p)p.hidden=true});
-    railItems.forEach(function(li){li.classList.remove("on");li.classList.add("done")});
+    railItems.forEach(function(li){
+      var k=+li.getAttribute("data-rail"),cur=again?5:3;
+      li.classList.toggle("on",k===cur);
+      li.classList.toggle("done",k<cur);
+    });
+    ["st1","st2","stDup","stOrder","st3"].forEach(function(id,i){
+      var el=document.getElementById(id);
+      if(el)el.classList.toggle("on",i<(again?5:3));
+    });
     doneText.innerHTML=(function(){try{return currentLine().name}catch(e){return "宝宝"}})()+" · "+themeName()+
       "<span>"+(again?("同一批 "+count+" 张照片，分组留着。"):failed?("已收到 "+count+" 张照片，这次没分出组——下面可以重试，或不用分组直接做。"):(count?("已收到 "+count+" 张照片，人物分好组了——先确认谁是谁，再挑重复、排顺序和场景。"):"照片收到，人物分好组了——先确认谁是谁，再挑重复、排顺序和场景。"))+"</span>";
     doneBar.hidden=false;postSteps.hidden=false;
-    if(topStep)topStep.textContent=again?"第 5 步 · 成册下载":"第 2 步 · 确认谁是谁";
+    if(topStep)topStep.textContent=again?"第 5 步 · 输出":"第 3 步 · 确认谁是谁";
   }
   document.addEventListener("click",function(e){
     var ab=e.target.closest?e.target.closest("[data-audience]"):null;
@@ -13400,7 +13556,8 @@ initModelLazy();
     li.addEventListener("click",function(){
       if(window.importing||window.analyzing)return;
       var k=+li.getAttribute("data-rail");
-      if(finished||k<step)go(k,true);
+      if(k===1&&(finished||step>1))go(1,true);
+      else if(k===2&&(finished||step===3))go(3,true);
     });
   });
   document.getElementById("doneEdit").addEventListener("click",function(){go(1,true)});
