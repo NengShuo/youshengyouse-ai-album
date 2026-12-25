@@ -227,9 +227,9 @@ section{margin-top:26px}
 .person .ops select,.pending select{border:2px solid var(--line);background:var(--bg);border-radius:999px;padding:7px 12px;font-size:13.5px;min-height:40px;max-width:100%}
 .person .splitrow{margin-top:10px}
 .person .splitrow .lab{font-size:12.5px;color:var(--sub);margin-bottom:6px}
-.person .splitrow .thumbs{display:flex;flex-wrap:wrap;gap:7px}
+.person .splitrow .thumbs{display:flex;flex-wrap:wrap;gap:12px}
 .person .splitrow button{padding:0;border-radius:50%;line-height:0}
-.person .splitrow img{width:46px;height:46px;border-radius:50%;object-fit:cover;border:2px solid var(--line)}
+.person .splitrow img{width:54px;height:54px;border-radius:50%;object-fit:cover;border:2px solid var(--line)}
 .person .splitrow button:hover img{border-color:var(--coral)}
 .pending{background:var(--card);border:2px dashed var(--butter);border-radius:20px;padding:14px;display:grid;grid-template-columns:64px 1fr;gap:13px;margin-bottom:12px}
 .pending .faceimg{width:64px;height:64px;border-radius:50%;object-fit:cover;border:3px solid var(--butter)}
@@ -1835,7 +1835,21 @@ textarea:focus-visible,[tabindex]:focus-visible{
 .chip,.mini-btn,.done-edit,.dup-card .d-btns button,.dup-removed .r-item button{min-height:44px}
 .person .ops select,.pending select{min-height:44px}
 .thumb select{min-height:40px}
-.thumb .del{width:40px;height:40px;min-height:40px;font-size:15px}
+.thumb .del{width:40px;height:40px;min-height:40px;font-size:15px;background:#111;color:#fff;border:2.5px solid #fff;box-shadow:0 3px 10px rgba(0,0,0,.35)}
+.photo-manage{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:16px;margin-bottom:14px;box-shadow:var(--shadow)}
+.pm-head{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.pm-head h3{font-size:17px;margin:0 0 4px}
+.pm-count{color:var(--sub);font-size:13.5px;line-height:1.65}
+.pm-count b{color:var(--coral);font-size:16px}
+.pm-add{flex:none}
+.pm-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:16px;margin-top:14px;padding:12px 12px 4px 4px}
+.pm-item{position:relative}
+.pm-item img{width:100%;aspect-ratio:1/1;object-fit:cover;display:block;border-radius:14px;border:2px solid var(--line)}
+.pm-ord{position:absolute;left:6px;bottom:6px;background:rgba(0,0,0,.55);color:#fff;border-radius:999px;padding:1px 8px;font-size:11.5px;font-weight:700}
+.pm-del{position:absolute;top:-12px;right:-12px;width:40px;height:40px;min-height:40px;border-radius:50%;background:#111;color:#fff;border:2.5px solid #fff;box-shadow:0 3px 10px rgba(0,0,0,.35);font-size:16px;font-weight:700;display:grid;place-items:center;z-index:2}
+.pm-del:active{transform:scale(.92)}
+.pm-help{color:var(--sub);font-size:13px;line-height:1.7;margin-top:10px}
+@media(max-width:560px){.pm-grid{grid-template-columns:repeat(auto-fill,minmax(68px,1fr));gap:15px}.pm-add{width:100%}}
 .back-link{display:inline-flex;align-items:center;min-height:44px}
 .rail-item.done{min-height:44px}
 summary{min-height:44px;display:flex;align-items:center;justify-content:center}
@@ -2936,7 +2950,7 @@ button,input,select,textarea{font-family:inherit;letter-spacing:inherit}
         <h2 class="panel-q" tabindex="-1">选择照片</h2>
         <ul class="photo-tips">
           <li><b>建议按拍摄先后顺序选</b>：排版会顺着时间讲故事，前后不跳；带拍摄日期的会自动按日期排好。</li>
-          <li><b>建议一次选 30–40 张</b>，正好配 40 页左右；<b>最少 10 张起，最多 70 张</b>——照片多时会自动多用一页两张的版式排，不会太挤。</li>
+          <li><b>建议一次选 40–50 张</b>，正好配 40 页左右；<b>最少 30 张起，最多 70 张</b>——太少撑不起一本 40 页的册子，照片多时会自动多用一页两张的版式排，不会太挤。选完还能继续添加、也能删掉不想要的。</li>
           <li><b>正脸清楚的认人更准</b>：侧脸、背影、太小太糊的可能认不出来，可以多放几张正脸照帮它认。</li>
           <li>选完<b>自动认人分组</b>、<b>排查重复太像的照片</b>（不会直接删，由你挑去留）；确认谁是谁后，<b>自动排版成册</b>。</li>
         </ul>
@@ -2944,7 +2958,7 @@ button,input,select,textarea{font-family:inherit;letter-spacing:inherit}
           <div class="drop-idle" id="dropIdle">
             <span class="plus" aria-hidden="true"><svg viewBox="0 0 24 24" width="34" height="34" fill="none"><path d="M12 4v16M4 12h16" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span>
             <div class="big" id="dropBig">选择照片</div>
-            <p id="dropSub">点这里一次选很多张（建议 30–40 张，最少 10 张，最多 70 张），或把照片拖进来</p>
+            <p id="dropSub">点这里一次选很多张（建议 40–50 张配 40 页左右，最少 30 张，最多 70 张），或把照片拖进来</p>
           </div>
           <div class="drop-progress" id="dropProgress" hidden aria-live="polite">
             <div class="face" aria-hidden="true"><svg width="38" height="38" viewBox="0 0 48 48"><circle cx="16" cy="19" r="3.4" fill="#6b4a00"/><circle cx="32" cy="19" r="3.4" fill="#6b4a00"/><path d="M14 30c3 5 17 5 20 0" stroke="#6b4a00" stroke-width="3.6" fill="none" stroke-linecap="round"/></svg></div>
@@ -4646,10 +4660,10 @@ var qrcode = function() {
 </script>
 <script>
 "use strict";
-var ROLES=["宝宝","爸爸","妈妈","爷爷","奶奶","外公","外婆","其他家人","路人"];
+var ROLES=["宝宝","爸爸","妈妈","爷爷","奶奶","姥姥","姥爷","其他亲戚","路人"];
 var SCENES=["日常","吃饭","睡觉","玩耍","出门","洗澡","生日","第一次","全家福"];
  
-var MAX_PHOTOS=70;
+var MAX_PHOTOS=70; var MIN_PHOTOS=30; /* 最少30张起做成册，建议40-50张正好配40页左右，最多70张 */
 var photos=[];   
 var persons=[];  
 var pages=[], cur=0, gameSpecs=[], messageText="";
@@ -5287,13 +5301,13 @@ function oralEnabled(){return currentAudience==="longevity"||(currentAudience===
 
  
 var LINE_PACKS={
-baby:{id:"baby",name:"宝宝",roles:["宝宝","爸爸","妈妈","爷爷","奶奶","外公","外婆","其他家人","路人"],
+baby:{id:"baby",name:"宝宝",roles:["宝宝","爸爸","妈妈","爷爷","奶奶","姥姥","姥爷","其他亲戚","路人"],
  hero:"宝宝",heroGuessLabel:"出镜最多，文案里先按「宝宝」写",defaultName:"小宝贝",
  titlePh:"比如：宝宝的第一个春天",
  panelSub2:"为宝宝选一种主题：每张卡就是这套主题的封面样张，可爱宝宝照片装进主题相框，配色、背景、贴纸、艺术字都在上面，生成后整本跟它统一，也能换。",
  uploadSub:"点这里一次选很多张，或把照片拖进来",
  scenes:["日常","吃饭","睡觉","玩耍","出门","洗澡","生日","第一次","全家福"],groupScene:"全家福",
- beautyRoles:["爸爸","妈妈","爷爷","奶奶","外公","外婆"],beautyNote:"只修爸爸妈妈爷爷奶奶等大面部，宝宝不动",
+ beautyRoles:["爸爸","妈妈","爷爷","奶奶","姥姥","姥爷","外公","外婆"],beautyNote:"只修爸爸妈妈爷爷奶奶等大面部，宝宝不动",
  whoFallback:"家人",signShort:"爸爸妈妈谨记",blessCardTitle:"我们写的话",
  msgTitle:"写给{name}的话",msgFrom:"爸爸妈妈的寄语",
  backH:"谢谢你<br>来到我们家",backP:"{name}，愿你慢慢长大，<br>愿我们陪你走过每个四季。",
@@ -5312,7 +5326,7 @@ baby:{id:"baby",name:"宝宝",roles:["宝宝","爸爸","妈妈","爷爷","奶奶
  closeupQ:"找一找，哪张照片离{name}最近、脸最大？",findNameRole:"宝宝",
  reportAsk:"出镜最多的一组文案里先按「宝宝」写，不合适点一下换示例叫法；其他人不靠年龄瞎猜辈分，点一下选示例叫法即可，不选就用通用叫法。",
  noFaceNote:"没认出人（背影/没露脸？按宝宝页处理）"},
-birthday:{id:"birthday",name:"生日",roles:["寿星","家人","朋友","同事","同学","路人"],
+birthday:{id:"birthday",name:"生日",roles:["寿星","家人","朋友","同学","同事","其他亲戚","路人"],
  hero:"寿星",heroGuessLabel:"出镜最多，文案里先按「寿星」写",defaultName:"寿星",
  titlePh:"比如：生日派对",
  panelSub2:"为寿星选一种主题——按年龄分好了：儿童少年小伙伴派对、青年朋友庆生、中年老友聚餐、长辈儿孙围寿大字。每张卡就是封面样张，照片装进主题相框，配色、背景、贴纸、艺术字都在上面，生成后整本跟它统一，也能换。册尾还留了许愿页和祝福留言墙，打印出来可以手写；照片拍摄日期跨度够的话，还会有一页往年对比。",
@@ -5331,7 +5345,7 @@ birthday:{id:"birthday",name:"生日",roles:["寿星","家人","朋友","同事"
   "许个愿：{name}，新的一岁最想实现什么？说出来更容易实现。"],
  reportAsk:"出镜最多的一组文案里先按「寿星」写，不合适点一下换示例叫法；其他人是家人还是朋友，点一下选示例叫法即可，不选就用通用叫法，我不瞎猜。",
  noFaceNote:"没认出人（蛋糕/礼物特写？照常进相册）"},
-couple:{id:"couple",name:"爱情·情侣",roles:["他","她","朋友","家人","路人"],
+couple:{id:"couple",name:"爱情·情侣",roles:["他","她","家人","朋友","其他亲戚","路人"],
  hero:"他",heroGuessLabel:"出镜最多，文案里先按「他」写，不合适点一下换",defaultName:"我们",
  titlePh:"比如：我们的一百天",
  panelSub2:"为你们选一种主题——按年龄分好了：青年心动与星河、中年一起下厨、长辈执子之手大字。每张卡就是封面样张，照片装进主题相框，配色、背景、贴纸、艺术字都在上面，生成后整本跟它统一，也能换。",
@@ -5350,7 +5364,7 @@ couple:{id:"couple",name:"爱情·情侣",roles:["他","她","朋友","家人","
   "说说从认识到现在，哪一刻最让你觉得选对了人？"],
  reportAsk:"出镜最多的一组文案里先按「他」写，另一组可选「她」等示例叫法；不选就用通用叫法，我不靠长相瞎猜。",
  noFaceNote:"没认出人（风景/美食？照常进相册）"},
-travel:{id:"travel",name:"旅游",roles:["主角","同行伙伴","家人","朋友","路人"],
+travel:{id:"travel",name:"旅游",roles:["主角","同行伙伴","家人","朋友","其他亲戚","路人"],
  hero:"主角",heroGuessLabel:"出镜最多，文案里先按「这趟旅行的主角」写",defaultName:"我们",
  titlePh:"比如：去看海的那几天",
  panelSub2:"为这趟旅行选一种主题——按年龄分好了：青年在路上、青中年山海、中年带家人、长辈慢慢看世界大字。每张卡就是封面样张，人物与风景照片装进主题相框，配色、背景、贴纸、艺术字都在上面，生成后整本跟它统一，也能换。",
@@ -5388,7 +5402,7 @@ graduation:{id:"graduation",name:"毕业",roles:["毕业生","同学","老师","
   "本机试录一句祝福示例：愿你前程似锦，顶峰相见。"],
  reportAsk:"出镜最多的一组文案里先按「毕业生」写，不合适点一下换示例叫法；同学、老师、家人点一下选示例叫法即可，不选就用通用叫法，我不靠年龄瞎猜。",
  noFaceNote:"没认出人（校园风景？照常进相册）"},
-longevity:{id:"longevity",name:"贺寿",roles:["寿星","儿孙","家人","朋友","路人"],
+longevity:{id:"longevity",name:"贺寿",roles:["寿星","儿孙","家人","其他亲戚","朋友","路人"],
  hero:"寿星",heroGuessLabel:"出镜最多，文案里先按「寿星」写",defaultName:"寿星",
  titlePh:"比如：八十大寿",
  panelSub2:"为寿星选一种主题：每张卡就是这套主题的封面样张，真实照片装进主题相框，配色、背景、贴纸、艺术字都在上面，生成后整本跟它统一，也能换。",
@@ -5407,7 +5421,7 @@ longevity:{id:"longevity",name:"贺寿",roles:["寿星","儿孙","家人","朋�
   "本机试录一句祝福示例：愿您身体健康，年年有今日，岁岁有今朝。"],
  reportAsk:"出镜最多的一组文案里先按「寿星」写，不合适点一下换示例叫法；儿孙、家人、朋友点一下选示例叫法即可，不选就用通用叫法，我不靠年龄瞎猜辈分。",
  noFaceNote:"没认出人（寿桃/蛋糕特写？照常进相册）"},
-weddingday:{id:"weddingday",name:"婚礼",roles:["新郎","新娘","伴郎","伴娘","家人","朋友","路人"],
+weddingday:{id:"weddingday",name:"婚礼",roles:["新郎","新娘","家人","伴郎","伴娘","朋友","其他亲戚","路人"],
  hero:"新郎",heroGuessLabel:"出镜最多，文案里先按「新郎」写，不合适点一下换",defaultName:"我们",
  titlePh:"比如：我们的婚礼",
  panelSub2:"为结婚那一天选一种主题：每张卡就是这套主题的封面样张，真实照片装进主题相框，配色、背景、贴纸、艺术字都在上面，生成后整本跟它统一，也能换。",
@@ -5427,7 +5441,7 @@ weddingday:{id:"weddingday",name:"婚礼",roles:["新郎","新娘","伴郎","伴
   "对很多年以后的我们说一句话：还记得今天吗？"],
  reportAsk:"出镜最多的一组文案里先按「新郎」写，其他组可选示例叫法，预设里没有的可以自己写一个示例；不选就用通用叫法，我不靠长相瞎猜。",
  noFaceNote:"没认出人（戒指/捧花特写？照常进相册）"},
-wedding:{id:"wedding",name:"纪念日",roles:["主角","另一位主角","家人","朋友","同事","路人"],
+wedding:{id:"wedding",name:"纪念日",roles:["主角","另一位主角","家人","孩子","朋友","其他亲戚","路人"],
  hero:"主角",heroGuessLabel:"出镜最多，文案里先按「主角」写",defaultName:"我们",
  titlePh:"比如：我们的纪念日",
  panelSub2:"为这个纪念日选一种主题——结婚纪念、恋爱纪念、相识、入职等都行，按年龄分好了：青年烛光晚餐、青中年玫瑰、中年烟火日常、长辈金婚银婚大字。每张卡就是封面样张，生成后整本跟它统一，也能换。",
@@ -5446,7 +5460,7 @@ wedding:{id:"wedding",name:"纪念日",roles:["主角","另一位主角","家人
   "本机试录一句祝福示例：愿你们年年有今日，岁岁有今朝。"],
  reportAsk:"出镜最多的一组文案里先按「主角」写，不合适点一下换示例叫法；另一位主角、家人、朋友、同事点一下选示例叫法即可，不选就用通用叫法，预设里没有的可以自己写一个示例，我不靠长相瞎猜。",
  noFaceNote:"没认出人（礼物/蛋糕/老照片特写？照常进相册）"},
-pet:{id:"pet",name:"宠物",roles:["主人","家人","朋友","路人"],
+pet:{id:"pet",name:"宠物",roles:["主人","家人","朋友","其他亲戚","路人"],
  hero:"主人",heroGuessLabel:"出镜最多，文案里先按「主人」写",defaultName:"毛孩子",
  titlePh:"比如：毛孩子的日常",
  panelSub2:"为毛孩子选一种主题：每张卡就是这套主题的封面样张，真实照片装进主题相框，配色、背景、贴纸、艺术字都在上面，生成后整本跟它统一，也能换。",
@@ -5465,13 +5479,13 @@ pet:{id:"pet",name:"宠物",roles:["主人","家人","朋友","路人"],
   "学一声{name}的叫声，看看它理不理你。"],
  reportAsk:"出镜最多的一组文案里先按「主人」写，其他组可选示例叫法，不选就用通用叫法；毛孩子会自动找小猫小狗，认不到绝不编。",
  noFaceNote:"没认出人（毛孩子特写？正好，照常进相册）"},
-family:{id:"family",name:"回忆录",roles:["主角","家人","朋友","同事","同学","其他家人","路人"],
+family:{id:"family",name:"回忆录",roles:["主角","家人","儿孙","其他亲戚","朋友","同事","同学","路人"],
  hero:"主角",heroGuessLabel:"出镜最多，文案里先按「回忆录的主角」写",defaultName:"我的人生",
  titlePh:"比如：我的人生故事",
  panelSub2:"为这本回忆录选一种主题——按年龄分好了：青年青春纪念册、中年人生半程、中老年时光里的我们、长辈口述人生大字，还带「慢慢说」口述提问。每张卡就是封面样张，照片装进主题相框，配色、背景、贴纸、艺术字都在上面，生成后整本跟它统一，也能换。",
  uploadSub:"点这里一次选很多张，老照片、合影、生活照都放进来",
  scenes:["日常","老照片","合影","聚会","出门","吃饭"],groupScene:"合影",
- beautyRoles:["主角","家人","朋友","同事","同学","其他家人"],beautyNote:"只修已确认的大面部，孩子的脸一点不动，未确认和路人也不动",
+ beautyRoles:["主角","家人","儿孙","其他亲戚","朋友","同事","同学"],beautyNote:"只修已确认的大面部，孩子的脸一点不动，未确认和路人也不动",
  whoFallback:"家人朋友",signShort:"家人谨记",blessCardTitle:"我们写的话",
  msgTitle:"写给{name}的话",msgFrom:"家人的寄语",
  backH:"把日子<br>讲成故事",backP:"{name}，愿这些照片里的故事，<br>被一代一代讲下去。",
@@ -6031,6 +6045,9 @@ var REL_POOLS={
 "妈妈":["妈妈的眼里有星星，因为里面装着{name}。","妈妈的怀抱有魔力，{name}再闹腾，靠上去就安静了。","妈妈看{name}的眼神，是这世上最温柔的光。","妈妈一抱，{name}就找到了全世界最舒服的位置。"],
 "外公":["外公笑起来，皱纹里都藏着对{name}的疼爱。","外公的口袋里总有惊喜，{name}一见他就伸小手。","外公陪{name}的时候，耐心好得不得了。"],
 "外婆":["外婆做的饭、哼的歌，都是{name}童年的味道。","外婆抱{name}的姿势最熟练，一看就是练过千百遍。","外婆看{name}，怎么看都看不够。"],
+"姥姥":["姥姥做的饭、哼的歌，都是{name}童年的味道。","姥姥抱{name}的姿势最熟练，一看就是练过千百遍。","姥姥看{name}，怎么看都看不够。"],
+"姥爷":["姥爷笑起来，皱纹里都藏着对{name}的疼爱。","姥爷的口袋里总有惊喜，{name}一见他就伸小手。","姥爷陪{name}的时候，耐心好得不得了。"],
+"其他亲戚":["被亲戚们围着的{name}，从小就知道自己是被爱着的。","大家抢着抱{name}，{name}倒是来者不拒。","亲戚们都在身边，{name}的底气足得很。"],
 "其他家人":["被家人围着的{name}，从小就知道自己是被爱着的。","大家抢着抱{name}，{name}倒是来者不拒。","家人都在身边，{name}的底气足得很。"]
 };
 var CLOSE_POOL=[
@@ -6446,7 +6463,7 @@ Object.assign(THEME_CAPTIONS,{
 function whoStr(p){
   var hero=heroRole();
   var others=Array.from(p.people).filter(function(x){return x!==hero&&x!=="路人"})
-    .map(function(x){return x==="其他家人"?"家人":x});
+    .map(function(x){return (x==="其他家人"||x==="其他亲戚")?"家人":x});
   others=Array.from(new Set(others));
   if(!others.length)return currentLine().whoFallback;
   if(others.length===1)return others[0];
@@ -6579,7 +6596,7 @@ function claimOk(t,p,ev){
   if(/小狗|狗狗|干饭狗/.test(t)&&!ev.clsSet.dog)return false;
   if(/毛茸茸的朋友|小伙伴|小动物/.test(t)&&!ev.animal)return false;
   if(/睡着|睡觉|梦里|睡得|哄你睡|睡吧|睡颜|小呼噜/.test(t)&&!ev.sleeping&&!bless)return false;
-  var kin=["爸爸","妈妈","爷爷","奶奶","外公","外婆"];
+  var kin=["爸爸","妈妈","爷爷","奶奶","姥姥","姥爷","外公","外婆"];
   for(var k=0;k<kin.length;k++)
     if(t.indexOf(kin[k])>=0&&!people.has(kin[k])&&!bless)return false;
   if(/干饭|吃得津津|美味时刻|一口接一口|注意力全在吃的/.test(t)&&!ev.eating)return false;
@@ -9999,7 +10016,7 @@ function buildPersons(){
       memberUids:cl.members.map(function(m){return m.face.uid}),
       solo:!!cl.solo,
       crop:cropFace(photos[biggest.photo],biggest.face.box),
-      role:currentRoles().indexOf("其他家人")>=0?"其他家人":heroRole(),guess:"",confirmed:false,pendingIdentity:true,guessLabel:""};
+      role:currentRoles().indexOf("其他亲戚")>=0?"其他亲戚":heroRole(),guess:"",confirmed:false,pendingIdentity:true,guessLabel:""};
   });
    
   var inherit=[];
@@ -10042,7 +10059,7 @@ function buildPersons(){
       per.guess=hero;per.role=hero;per.pendingIdentity=false;
       per.guessLabel=currentLine().heroGuessLabel;
     }else{
-      per.guess="";per.role=currentRoles().indexOf("其他家人")>=0?"其他家人":hero;per.pendingIdentity=true;
+      per.guess="";per.role=currentRoles().indexOf("其他亲戚")>=0?"其他亲戚":hero;per.pendingIdentity=true;
       per.guessLabel=per.solo?"只出现了一次，先单独一组":"点一下选文案叫法（示例，可不改）";
     }
   });
@@ -10214,6 +10231,21 @@ function renderPeople(anchor){
   var needRetry=modelState==="failed"||totalFaceCount()===0||photos.some(function(p){return p.detectFailed});
   if(needRetry)
     html+='<div class="row-btns" style="margin:0 0 14px"><button class="btn btn-butter" id="retryModelBtn">重试分组</button></div>';
+  if(photos.length){
+    var pmHint=photos.length<MIN_PHOTOS
+      ?"还差 "+(MIN_PHOTOS-photos.length)+" 张到最少 "+MIN_PHOTOS+" 张，建议点右边继续添加"
+      :photos.length<40?"已够最少 "+MIN_PHOTOS+" 张，再加到 40–50 张正好配 40 页左右"
+      :photos.length<=50?"40–50 张正好配 40 页左右，这个数量刚好"
+      :"照片比较多，会自动多用一页两张的版式排，不会太挤";
+    html+='<div class="photo-manage"><div class="pm-head"><div><h3>照片管理</h3>'+
+      '<div class="pm-count">已选 <b>'+photos.length+'</b> 张 · 最少 '+MIN_PHOTOS+' 张 · 建议 40–50 张配 40 页左右 · 最多 '+MAX_PHOTOS+' 张<br>'+pmHint+'</div></div>'+
+      '<button type="button" class="btn btn-main pm-add" id="moreBtnTop">＋ 继续添加照片</button></div>'+
+      '<div class="pm-grid">'+photos.map(function(p,i){
+        return '<div class="pm-item"><img src="'+p.src+'" alt="第'+(i+1)+'张照片"><span class="pm-ord">'+(i+1)+'</span>'+
+          '<button type="button" class="pm-del" data-del="'+i+'" aria-label="删除第'+(i+1)+'张照片" title="删除这张照片">✕</button></div>';
+      }).join("")+'</div>'+
+      '<p class="pm-help">删照片：点照片右上角<b>黑圈里的白 ×</b>，只从这本相册移除，不删手机里的原图。照片之间留了空隙、× 做得够大，不容易点错；删完下面的人物分组会自动更新。</p></div>';
+  }
   persons.forEach(function(per){
     var chips=allRoles(per.role).map(function(r){
       return '<button class="chip'+(per.role===r&&!per.pendingIdentity?" on":"")+'" data-person="'+per.id+'" data-role="'+r+'">'+r+'</button>';
@@ -10239,7 +10271,7 @@ function renderPeople(anchor){
     html+='<div class="person" data-anchor="per:'+(per.memberUids[0]||per.id)+'"><img class="faceimg" src="'+per.crop+'" alt="分析到的人物"><div>'+
       '<h3>'+head+'</h3>'+
       '<div class="sub">出现在 '+per.count+' 张照片里'+(per.guessLabel?" · "+esc(per.guessLabel):"")+'</div>'+
-      '<div class="chips">'+chips+'</div>'+'<div class="custom-role"><input data-custom-input="'+per.id+'" maxlength="8" placeholder="如都不是，请自行输入" aria-label="如都不是，请自行输入称呼">'+'<button type="button" data-custom-btn="'+per.id+'">用这个称呼</button></div>'+mergeHtml+splitHtml+'</div></div>';
+      '<div class="chips">'+chips+'</div>'+'<div class="custom-role"><input data-custom-input="'+per.id+'" maxlength="8" placeholder="如都不是，请自行输入称呼" aria-label="如都不是，请自行输入称呼">'+'<button type="button" data-custom-btn="'+per.id+'">用这个称呼</button></div>'+mergeHtml+splitHtml+'</div></div>';
   });
   if(!persons.length)html+='<p class="note">还没有分出组。点上面「重试分组」再跑一遍，或加几张正脸清楚的照片；我不会编造人物。</p>';
   var pend=pendingFaces();  
@@ -10272,7 +10304,7 @@ function renderPeople(anchor){
     return '<div class="thumb" draggable="true" data-thumb="'+i+'" data-anchor="thumb:'+p.uid+'">'+
       '<span class="ord-badge">第 '+(i+1)+' 张</span>'+
       '<img src="'+p.src+'" alt="第'+(i+1)+'张照片"'+focalStyle(p,3/3.6,0.5,0.42)+'>'+
-      '<button class="del" data-del="'+i+'" aria-label="删掉这张">✕</button>'+
+      '<button class="del" data-del="'+i+'" aria-label="删除第'+(i+1)+'张照片" title="删除这张照片">✕</button>'+
       '<div class="meta2">'+
       '<div class="move-row"><button type="button" data-move="'+i+':-1" '+(i===0?"disabled":"")+' aria-label="把第'+(i+1)+'张往前挪">← 前移</button>'+
       '<button type="button" data-move="'+i+':1" '+(i===photos.length-1?"disabled":"")+' aria-label="把第'+(i+1)+'张往后挪">后移 →</button></div>'+
@@ -10282,7 +10314,7 @@ function renderPeople(anchor){
       '<div class="when">'+(p.date?fmtShort(p.date)+(p.dateSrc==="exif"?" · 拍摄日":""):"第 "+(i+1)+" 张 · 无拍摄日期")+'</div></div></div>';
   }).join("")+'</div>';
   html+=blessStepHTML();
-  html+='<div class="row-btns"><button class="btn btn-ghost" id="moreBtn">再加几张照片</button>'+
+  html+='<div class="row-btns"><button class="btn btn-ghost" id="moreBtn">＋ 继续添加照片</button>'+
     '<button class="btn btn-ghost" id="clearBtn">清空重选</button></div>';
   if(prevH>0)box.style.minHeight=prevH+"px";  
   box.innerHTML=html;
@@ -10445,12 +10477,14 @@ function renderPeople(anchor){
       photos.forEach(function(p,i){guessScene(p,i)});
       buildPersons();renderPeople();
       if(totalFaceCount()===0){recognitionBlocked=true;setBar("剩下的照片里一张脸都没检出：点重试分组，或明确选择不用分组直接做")}
-      else setBar("还剩 "+photos.length+" 张，确认好就可以生成");
+      else setBar("还剩 "+photos.length+" 张"+(photos.length<MIN_PHOTOS?"，还差 "+(MIN_PHOTOS-photos.length)+" 张到最少 "+MIN_PHOTOS+" 张，点上面「继续添加照片」再加几张":"，确认好就可以生成"));
     });
   });
   var retryBtn=$("retryModelBtn");
   if(retryBtn)retryBtn.addEventListener("click",retryRecognition);
   $("moreBtn").addEventListener("click",function(){fileIn.click()});
+  var moreBtnTop=$("moreBtnTop");
+  if(moreBtnTop)moreBtnTop.addEventListener("click",function(){fileIn.click()});
   $("clearBtn").addEventListener("click",function(){
     objGen++;  
     photos=[];persons=[];messageText="";userBlessing="";manualOrder=false;gameSpecs=[];downloaded=false;recognitionBlocked=false;
@@ -11822,7 +11856,7 @@ var beautyLevel=2;
 var beautyOn=true;
 var colorOn=true;
 var filterMode="auto";  
-var ADULT_ROLES=["爸爸","妈妈","爷爷","奶奶","外公","外婆"];
+var ADULT_ROLES=["爸爸","妈妈","爷爷","奶奶","姥姥","姥爷","外公","外婆"];
 var BEAUTY_LEVELS={
   1:Object.assign({},GRADE_PARAMS.beauty,{alpha:0.45,detailMin:0.76,detailMax:0.98,
      toneAmt:0.16,bright:1.030,redAmt:0.25,eps:0.0016,radiusFrac:0.034,
@@ -12695,7 +12729,7 @@ function applyLineUI(){
   var line=currentLine();
   var sub=$("panel2Sub");if(sub)sub.textContent=line.panelSub2;
   var at=$("albumTitle");if(at)at.placeholder=line.titlePh;
-  var ds=$("dropSub");if(ds)ds.textContent=line.uploadSub+"（建议 30–40 张，最少 10 张，最多 "+MAX_PHOTOS+" 张）";
+  var ds=$("dropSub");if(ds)ds.textContent=line.uploadSub+"（建议 40–50 张配 40 页左右，最少 "+MIN_PHOTOS+" 张，最多 "+MAX_PHOTOS+" 张）";
 }
 function setAudience(id){
   var a=AUDIENCES.filter(function(x){return x.id===id})[0];
@@ -12711,7 +12745,7 @@ function setAudience(id){
   if(persons.length&&!againMode){
     persons.forEach(function(per){
       per.confirmed=false;per.pendingIdentity=true;per.guess="";
-      per.role=currentRoles().indexOf("其他家人")>=0?"其他家人":heroRole();
+      per.role=currentRoles().indexOf("其他亲戚")>=0?"其他亲戚":heroRole();
       per.guessLabel="换了创作方向，请重新点一下他是谁";
     });
     syncPeople();
