@@ -3049,6 +3049,82 @@ button,input,select,textarea{font-family:inherit;letter-spacing:inherit}
 .to-output{display:block;margin:20px auto 0;font-size:16px;padding:15px 34px;min-height:54px}
 @media(max-width:640px){.rail .rail-item .rail-name{font-size:10.5px}.steps{font-size:11px}}
 @media (prefers-reduced-motion:reduce){.strip .add-tile:hover{transform:none}.edit-panel .ep-thumbs button:hover,.edit-panel .ep-stickers button:hover{transform:none}}
+
+/* ===== 2026-12-26 五步丝滑流程 / 按推荐下一步 / 成品拖动旋转 / 照片不压字 ===== */
+.rail{grid-template-columns:repeat(5,1fr)}
+.rail::before{left:10%;right:10%}
+.rail::after{left:10%}
+.rail:has(>.rail-item[data-rail="2"].on)::after{width:20%}
+.rail:has(>.rail-item[data-rail="3"].on)::after{width:40%}
+.rail:has(>.rail-item[data-rail="4"].on)::after{width:60%}
+.rail:has(>.rail-item[data-rail="5"].on)::after{width:80%}
+.steps{grid-template-columns:repeat(5,1fr)}
+.step-backbar{flex-wrap:wrap}
+.step-backbar .sb-hint{flex:1 1 auto;min-width:0}
+.step-next-btn{margin-left:auto;display:inline-flex;align-items:center;gap:6px;min-height:48px;
+  padding:11px 22px;white-space:nowrap;flex:none;border:2px solid #c8402a;border-radius:999px;
+  background:#c8402a;color:#fff;font-size:16px;font-weight:800;letter-spacing:.02em;
+  box-shadow:0 8px 20px rgba(200,64,42,.32);transition:transform .18s var(--spring),background .15s}
+.step-next-btn:hover{background:#a93420}
+.step-next-btn:active{transform:scale(.96)}
+.step-next-btn:disabled{opacity:.45;box-shadow:none}
+@media(max-width:640px){
+  .step-back-btn{padding:9px 14px;font-size:13.5px}
+  .step-next-btn{padding:11px 16px;font-size:15px}
+  .step-backbar .sb-hint{display:none}
+}
+/* 重复照片：只有顶部「按推荐」是红色大按钮，其余选项不用红色框 */
+.dup-actions{align-items:center}
+.dup-rec-main{border:2.5px solid #c8402a!important;background:#c8402a!important;color:#fff!important;
+  font-size:18px!important;font-weight:800;padding:15px 30px!important;min-height:56px;
+  box-shadow:0 10px 24px rgba(200,64,42,.35)}
+.dup-rec-main:hover{background:#a93420!important}
+.dup-opt.rec{border-color:var(--ink)}
+.dup-opt em{background:var(--ink);color:var(--bg)}
+.dup-opt.on{background:var(--ink);border-color:var(--ink);color:var(--bg);box-shadow:none}
+.dup-opt.on em{background:var(--bg);color:var(--ink)}
+.dup-badge.dropb{background:var(--ink);color:var(--bg)}
+.dup-card .d-btns button.off-on{background:var(--card);border-color:var(--ink);color:var(--ink)}
+.dup-group h3 .tag-sure{color:var(--ink)}
+/* 成品：文字永远在照片上面，照片区高度封顶，不压艺术字和文案 */
+.page .cap{position:relative;z-index:6;flex:none}
+.page .sticker,.page .tape{z-index:5}
+.lay-full .cap{z-index:6;max-height:44%;overflow:hidden}
+.lay-polar .frame{flex:0 1 auto;min-height:0;max-height:60%;display:flex;flex-direction:column}
+.lay-polar .phbox{flex:1;min-height:0}
+.lay-polar .frame img{height:100%;aspect-ratio:auto}
+.lay-arch .arch{flex:0 1 auto;min-height:0;max-height:62%}
+.lay-duo .duo{height:54%;flex:none}
+.lay-edit{display:flex;flex-direction:column}
+.lay-edit .phbox{flex:0 1 auto;min-height:0;max-height:58%}
+.lay-edit .ph{height:100%;aspect-ratio:auto}
+.lay-mat .mat{flex:0 1 auto;min-height:0;max-height:60%;display:flex}
+.lay-mat .phbox{flex:1;min-height:0}
+.lay-mat .mat img{height:100%;aspect-ratio:auto}
+.lay-split .phwrap{height:auto;flex:1;min-height:0}
+.lay-film .phbox{flex:1;min-height:0}
+.lay-film .phbox img{height:100%;aspect-ratio:auto}
+.divider .div-title{flex:none;z-index:3}
+.divider .div-photos{flex:0 1 auto}
+/* 成品编辑：按住照片拖动，选中虚框 + 旋转把手 */
+#stage .edit-unit{touch-action:none}
+#stage .lay-duo .d1.edit-unit,#stage .lay-duo .d2.edit-unit{position:absolute}
+#stage .sticker.edit-unit{position:absolute}
+#stage .lay-full img.main.edit-unit{position:absolute}
+.edit-handle{top:8px;right:8px}
+.edit-rotate{top:8px;left:8px}
+#stage .cap.edit-unit,#stage .sticker.edit-unit{touch-action:pan-y}
+#stage .edit-unit.selected{outline:2.5px dashed var(--accent);outline-offset:4px}
+#stage .edit-unit.dragging{outline:2.5px dashed var(--accent);outline-offset:4px;z-index:9;cursor:grabbing}
+.edit-rotate{position:absolute;top:-18px;left:-14px;z-index:31;width:38px;height:38px;border-radius:50%;
+  background:var(--accent);color:#fff;display:none;place-items:center;font-size:19px;line-height:1;
+  cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;
+  box-shadow:0 4px 14px rgba(27,23,18,.35)}
+.edit-unit.selected .edit-rotate,.edit-unit.dragging .edit-rotate{display:grid}
+.edit-rotate:active{cursor:grabbing}
+.tools{display:flex;justify-content:space-between;gap:12px;max-width:520px;margin:16px auto 0}
+.tools .btn{flex:1}
+@media (prefers-reduced-motion:reduce){.step-next-btn:active{transform:none}}
 </style>
 </head>
 <body>
@@ -3077,18 +3153,16 @@ button,input,select,textarea{font-family:inherit;letter-spacing:inherit}
     </div>
 
     <div class="wizard" id="wizard">
-      <ol class="rail" id="rail" aria-label="制作步骤，一共六步">
+      <ol class="rail" id="rail" aria-label="制作步骤，一共五步">
         <li class="rail-item on" data-rail="1"><b>1</b><span class="rail-name">方向主题</span></li>
         <li class="rail-arrow" aria-hidden="true"><svg width="22" height="10" viewBox="0 0 22 10" fill="none"><path d="M1 5h18M15.5 1.5 19 5l-3.5 3.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></li>
-        <li class="rail-item" data-rail="2"><b>2</b><span class="rail-name">选择照片</span></li>
+        <li class="rail-item" data-rail="2"><b>2</b><span class="rail-name">选择照片与人物确认</span></li>
         <li class="rail-arrow" aria-hidden="true"><svg width="22" height="10" viewBox="0 0 22 10" fill="none"><path d="M1 5h18M15.5 1.5 19 5l-3.5 3.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></li>
-        <li class="rail-item" data-rail="3"><b>3</b><span class="rail-name">确认重复</span></li>
+        <li class="rail-item" data-rail="3"><b>3</b><span class="rail-name">顺序场景</span></li>
         <li class="rail-arrow" aria-hidden="true"><svg width="22" height="10" viewBox="0 0 22 10" fill="none"><path d="M1 5h18M15.5 1.5 19 5l-3.5 3.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></li>
-        <li class="rail-item" data-rail="4"><b>4</b><span class="rail-name">顺序场景</span></li>
+        <li class="rail-item" data-rail="4"><b>4</b><span class="rail-name">成品展示</span></li>
         <li class="rail-arrow" aria-hidden="true"><svg width="22" height="10" viewBox="0 0 22 10" fill="none"><path d="M1 5h18M15.5 1.5 19 5l-3.5 3.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></li>
-        <li class="rail-item" data-rail="5"><b>5</b><span class="rail-name">成品展示</span></li>
-        <li class="rail-arrow" aria-hidden="true"><svg width="22" height="10" viewBox="0 0 22 10" fill="none"><path d="M1 5h18M15.5 1.5 19 5l-3.5 3.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></li>
-        <li class="rail-item" data-rail="6"><b>6</b><span class="rail-name">输出</span></li>
+<li class="rail-item" data-rail="5"><b>5</b><span class="rail-name">输出设置</span></li>
       </ol>
 
       <div class="done-bar" id="doneBar" hidden>
@@ -3097,11 +3171,10 @@ button,input,select,textarea{font-family:inherit;letter-spacing:inherit}
       </div>
       <div class="steps post-steps" id="postSteps" hidden>
         <div class="step on" id="st1"><b>1</b>方向主题</div>
-        <div class="step" id="st2"><b>2</b>选择照片</div>
-        <div class="step" id="stDup"><b>3</b>确认重复</div>
-        <div class="step" id="stOrder"><b>4</b>顺序场景</div>
-        <div class="step" id="st3"><b>5</b>成品展示</div>
-        <div class="step" id="stOutput"><b>6</b>输出</div>
+        <div class="step" id="st2"><b>2</b>选择照片与人物确认</div>
+        <div class="step" id="stOrder"><b>3</b>顺序场景</div>
+        <div class="step" id="st3"><b>4</b>成品展示</div>
+        <div class="step" id="stOutput"><b>5</b>输出设置</div>
       </div>
 
       <div class="again-bar" id="againBar" hidden>
@@ -3110,6 +3183,7 @@ button,input,select,textarea{font-family:inherit;letter-spacing:inherit}
       </div>
 
       <div class="panel" id="panel1">
+        <div class="step-backbar"><span class="sb-hint">第 1 步 · 方向主题</span><button class="step-next-btn" type="button" id="dirNextBtn">按推荐进入下一步 →</button></div>
         <h2 class="panel-q" tabindex="-1">创作方向</h2>
         <div class="line-picker" id="linePicker">
           <div class="aud-row" id="audienceRow" role="group" aria-label="选择创作方向，点选后直接进入选主题"></div>
@@ -3118,7 +3192,7 @@ button,input,select,textarea{font-family:inherit;letter-spacing:inherit}
       </div>
 
       <div class="panel" id="panel2" hidden>
-        <div class="step-backbar"><button class="step-back-btn" type="button" data-back="1">← 返回上一步：创作方向</button><span class="sb-hint">第 1 步 · 选主题</span></div>
+        <div class="step-backbar"><button class="step-back-btn" type="button" data-back="1">← 返回上一步：创作方向</button><span class="sb-hint">第 1 步 · 选主题</span><button class="step-next-btn" type="button" id="themeNextBtn">按推荐进入下一步 →</button></div>
         <h2 class="panel-q" tabindex="-1">选一种主题</h2>
         <div class="theme-grid" id="themeGridUpload" role="group" aria-label="选择相册主题，点选后直接进入选照片"></div>
         <div class="panel-foot">
@@ -3127,7 +3201,7 @@ button,input,select,textarea{font-family:inherit;letter-spacing:inherit}
       </div>
 
       <div class="panel" id="panel3" hidden>
-        <div class="step-backbar"><button class="step-back-btn" type="button" data-back="2">← 返回上一步：选主题</button><span class="sb-hint">第 2 步 · 选择照片</span></div>
+        <div class="step-backbar"><button class="step-back-btn" type="button" data-back="2">← 返回上一步：选主题</button><span class="sb-hint">第 2 步 · 选择照片与人物确认</span><button class="step-next-btn" type="button" id="selectNextBtn">按推荐进入下一步 →</button></div>
         <h2 class="panel-q" tabindex="-1">选择照片</h2>
         <ul class="photo-tips">
           <li><b>建议按拍摄先后顺序选</b>：排版会顺着时间讲故事，前后不跳；带拍摄日期的会自动按日期排好。</li>
@@ -3146,7 +3220,7 @@ button,input,select,textarea{font-family:inherit;letter-spacing:inherit}
             <div class="dp-title" id="dropProgressTitle">正在识别人物</div>
             <p class="dp-status" id="dropStatus">准备中…</p>
             <div class="pbar"><i id="dropBar"></i></div>
-            <p class="dp-next">认完自动到第 3 步：<b>确认谁是谁</b>，点一下每组的叫法就行</p>
+            <p class="dp-next">认完就在这一步<b>确认谁是谁</b>，点一下每组的叫法就行</p>
           </div>
         </div>
         <p class="cache-line" id="cacheLine" role="status"></p>
@@ -3160,24 +3234,24 @@ button,input,select,textarea{font-family:inherit;letter-spacing:inherit}
 
   </section>
   <section id="secPeople" style="display:none">
-    <div class="step-backbar"><button class="step-back-btn" type="button" id="peopleBackBtn">← 返回上一步：选择照片</button><span class="sb-hint">第 3 步 · 确认谁是谁</span></div>
+    <div class="step-backbar"><button class="step-back-btn" type="button" id="peopleBackBtn">← 返回上一步：选择照片</button><span class="sb-hint">第 2 步 · 选择照片与人物确认</span><button class="step-next-btn" type="button" id="peopleNextTopBtn">按推荐进入下一步 →</button></div>
     <div class="sec-head"><h2>确认谁是谁</h2><span>点一下每组是谁就行</span></div>
     <div id="analyzeBox"></div>
     <div id="peopleBox"></div>
   </section>
   <section id="secDup" style="display:none">
-    <div class="step-backbar"><button class="step-back-btn" type="button" id="dupBackBtn">← 返回上一步：确认谁是谁</button><span class="sb-hint">第 3 步 · 挑重复照片，按推荐点一下直接下一步</span></div>
-    <div class="sec-head"><h2>挑一下重复照片</h2><span>每组上方先选去留，推荐的排在第一个；不想细挑就点「按推荐选择，直接下一步」</span></div>
+    <div class="step-backbar"><button class="step-back-btn" type="button" id="dupBackBtn">← 返回上一步：确认谁是谁</button><span class="sb-hint">第 2 步 · 挑重复照片</span><button class="step-next-btn" type="button" id="dupNextTopBtn">按推荐进入下一步 →</button></div>
+    <div class="sec-head"><h2>挑一下重复照片</h2></div>
     <div id="dupBox"></div>
   </section>
   <section id="secOrder" style="display:none">
-    <div class="step-backbar"><button class="step-back-btn" type="button" id="orderBackTopBtn">← 返回上一步：确认谁是谁</button><span class="sb-hint">第 4 步 · 照片顺序和场景</span></div>
-    <div class="sec-head"><h2>照片顺序和场景</h2><span>建议按拍摄顺序排序上传；场景用来生成每张的配文，不改就由 AI 自动生成</span></div>
+    <div class="step-backbar"><button class="step-back-btn" type="button" id="orderBackTopBtn">← 返回上一步：确认谁是谁</button><span class="sb-hint">第 3 步 · 照片顺序和场景</span><button class="step-next-btn" type="button" id="orderNextTopBtn">按推荐进入下一步 →</button></div>
+    <div class="sec-head"><h2>照片顺序和场景</h2><span>场景和配文都已自动定好，不用改，点右上角直接下一步</span></div>
     <div id="analyzeBoxOrder"></div>
     <div id="orderBox"></div>
   </section>
   <section id="book">
-    <div class="step-backbar"><button class="step-back-btn" type="button" id="bookBackTopBtn">← 返回上一步：照片顺序和场景</button><span class="sb-hint">第 5 步 · 成品展示</span></div>
+    <div class="step-backbar"><button class="step-back-btn" type="button" id="bookBackTopBtn">← 返回上一步：照片顺序和场景</button><span class="sb-hint">第 4 步 · 成品展示</span><button class="step-next-btn" type="button" id="bookNextTopBtn">按推荐进入下一步 →</button></div>
     <div class="sec-head"><h2>你的相册做好了</h2><span>左右翻看先看看，没问题就到下一步输出下载</span></div>
     <p class="size-red" id="sizeLineRed" role="status"></p>
     <div class="stage" id="stage"></div>
@@ -3186,23 +3260,19 @@ button,input,select,textarea{font-family:inherit;letter-spacing:inherit}
       <div class="cnt" id="cnt"></div>
       <button class="arrow" id="nextBtn" aria-label="下一页">›</button>
     </div>
-    <p class="edit-hint"><b>点照片</b>换图 · <b>点文字</b>直接改 · <b>拖 ⠿</b> 挪照片、文字和贴纸 · <b>点贴纸</b>换一个</p>
     <div class="edit-panel" id="editPanel" hidden></div>
     <input type="file" id="replaceFileIn" accept="image/*,.heic,.heif" hidden>
     <div class="tools">
-      <button class="btn btn-butter" id="readBtn">点读这一页</button>
-      <button class="btn btn-ghost" id="shuffleBtn">换一句文案</button>
+      <button class="btn btn-butter" id="layoutBtn" type="button">更换排版样式</button>
+      <button class="btn btn-ghost" id="shuffleBtn" type="button">换一句文案</button>
     </div>
-    <button class="btn btn-main to-output" id="toOutputBtn" type="button">下一步：输出 →</button>
+    <button class="btn btn-main to-output" id="toOutputBtn" type="button">下一步：输出设置 →</button>
   </section>
   <section id="secOutput">
-    <div class="step-backbar"><button class="step-back-btn" type="button" id="outputBackBtn">← 返回上一步：成品展示</button><span class="sb-hint">第 6 步 · 输出</span></div>
-    <div class="sec-head"><h2>输出</h2><span>定美颜等级、尺寸和印刷规格，然后下载</span></div>
+    <div class="step-backbar"><button class="step-back-btn" type="button" id="outputBackBtn">← 返回上一步：成品展示</button><span class="sb-hint">第 5 步 · 输出设置</span><button class="step-next-btn" type="button" id="outputNextTopBtn">按推荐下载相册文件 ↓</button></div>
+    <div class="sec-head"><h2>输出设置</h2></div>
     <p class="size-red" id="sizeLineRed2" role="status"></p>
-    <div class="output-preview" id="outputPreview" aria-hidden="true"></div>
     <div class="output-panel" id="outputPanel">
-      <h3>第 6 步 · 输出</h3>
-      <p class="op-sub">调色已经<b>自动调好了</b>，不用你选。定<b>美颜等级</b>、<b>相册尺寸和印刷规格</b>，最后下载。</p>
       <div class="op-row">
         <span class="op-lab" id="beautyLab">美颜等级</span>
         <div class="seg" role="group" aria-labelledby="beautyLab">
@@ -3234,7 +3304,6 @@ button,input,select,textarea{font-family:inherit;letter-spacing:inherit}
     <p class="grade-note" id="gradeNote" role="status"></p>
     <p class="size-line" id="sizeLine"></p>
     <div id="afterDl"></div>
-    <p class="hint">下载后离线也能打开翻看，自己保存好。</p>
   </section>
 
 </main>
@@ -7826,7 +7895,7 @@ function setBar(text){
   $("barInfo").textContent=text;
   var mb=$("makeBtn");
   mb.disabled=analyzing||importing||photos.length===0||recognitionBlocked;
-  mb.textContent=dupReview?"选好了，下一步 →":(albumStep==="people"?"下一步 →":albumStep==="order"?"下一步：成品展示 →":albumStep==="book"?"下一步：输出 →":albumStep==="output"?"下载相册文件":"生成相册");
+  mb.textContent=dupReview?"选好了，下一步 →":(albumStep==="people"?"下一步 →":albumStep==="order"?"下一步：成品展示 →":albumStep==="book"?"下一步：输出设置 →":albumStep==="output"?"下载相册文件":"生成相册");
   if(typeof updateSizeLines==="function")updateSizeLines();
   var b=$("bar");if(b)b.classList.toggle("show",photos.length>0);
 }
@@ -8056,8 +8125,10 @@ function startDupReview(groups,returnTo){
   $("secPeople").style.display="none";
   $("secOrder").style.display="none";
   $("book").style.display="none";
+  if($("secOutput"))$("secOutput").style.display="none";
   $("secDup").style.display="block";
-  setFlowStep(3,"第 3 步 · 挑重复照片");
+  $("dupBackBtn").textContent=dupReturnTo==="order"?"← 返回上一步：确认谁是谁":"← 返回上一步：照片顺序和场景";
+  setFlowStep(2,"第 2 步 · 挑重复照片");
   var c=dupCounts();
   setBar("发现 "+dupReview.groups.length+" 组重复/高度类似照片（涉及 "+c.involved+
     " 张）：不想细挑就点「按推荐选择，直接下一步」，一下就好");
@@ -8075,12 +8146,9 @@ function renderDupReview(){
     (c.sure&&c.maybe?'；':'')+
     (c.maybe?'<b>'+c.maybe+' 组</b>只是有点像（比如连拍时表情、动作变了），我拿不准，默认全部保留':'')+
     '。留哪张你说了算。</div>';
-  html+='<p class="dup-note">剔除只是<b>不进相册</b>，不会删你手机里的原文件，选完之后也能恢复。'+
-    '<b>每组上方先选</b>：两张都要、要第一张、要第二张，<b>我推荐的排在第一个</b>，不改就按推荐走；也可以点单张照片下面的按钮细调。每组至少留一张。</p>';
   html+='<div class="dup-actions">'+
-    '<button class="btn btn-main" id="dupRecBtn">按推荐选择，直接下一步 →</button>'+
-    '<button class="btn btn-ghost" id="dupKeepAllBtn">全部保留，直接下一步</button>'+
-    '<button class="btn btn-ghost" id="dupCancelBtn">'+(dupReturnTo==="order"?"先回去确认谁是谁":"先回去排顺序")+'</button></div>';
+    '<button class="btn dup-rec-main" id="dupRecBtn">按推荐选择，直接下一步 →</button>'+
+    '<button class="btn btn-ghost" id="dupKeepAllBtn">全部保留，直接下一步</button></div>';
   groups.forEach(function(g,gi){
     var keepN=dupGroupKeepCount(g);
     var maxSharp=Math.max.apply(null,g.members.map(function(p){return p.sharp||0}).concat([0]));
@@ -8138,13 +8206,13 @@ function renderDupReview(){
     });
     html+='</div>';
     html+='<div class="g-foot"><span class="g-status">本组保留 '+keepN+' / '+g.members.length+' 张'+
-      (keepN===1?'（每组至少留一张，都不想要的，下一步排顺序时再删）':"")+'</span></div>';
+''+'</span></div>';
     html+='</div>';
   });
   html+='<div class="dup-apply"><button class="btn btn-main" id="dupApplyBtn">'+
     (dupReturnTo==="order"?"选好了，下一步：照片顺序和场景":"选好了，生成相册")+
     (c.removed?"（保留 "+c.kept+" 张，剔除 "+c.removed+" 张）":"（全部保留，共 "+c.kept+" 张）")+'</button>'+
-    '<p class="dup-note">自己细挑完点这个按钮；不想细挑，回到上面点「按推荐选择，直接下一步」就行。</p></div>';
+'</div>';
   html+='</div>';
   if(prevH>0)box.style.minHeight=prevH+"px";
   box.innerHTML=html;
@@ -8200,7 +8268,6 @@ function renderDupReview(){
     });
     applyDupReview();
   });
-  $("dupCancelBtn").addEventListener("click",cancelDupReview);
   $("dupApplyBtn").addEventListener("click",applyDupReview);
 }
 function cancelDupReview(){
@@ -10214,8 +10281,8 @@ async function analyze(autoMake){
         (pendingN?"；有 "+pendingN+" 组新人，回上一步确认叫法，不确认也能生成":"；继续排顺序，好了点「生成相册」"))
       :(photos.length+" 张照片看完了，分出 "+persons.length+" 个人"+
         (pendingN?"，"+pendingN+" 组等你确认谁是谁":"")+
-        (pendFaceN?"，还有 "+pendFaceN+" 张脸在待确认里":"")+
-        (dupLater?"。确认完点「下一步」，先挑重复照片，再排顺序和场景":"。确认完点「下一步」，去排照片顺序和场景")));
+        (pendFaceN?"，还有 "+pendFaceN+" 张脸一起在下面确认":"")+
+        (dupLater?"。确认完点右上角「按推荐进入下一步」，先挑重复照片":"。确认完点右上角「按推荐进入下一步」，去排照片顺序和场景")));
     var silentFaces=silentSuspectFaceCount();
     if(silentFaces)try{console.info("[album] 太小/太糊的脸静默忽略 "+silentFaces+
       " 张，界面不提示；静默排除的照片累计 "+silentExcludedPhotos+" 张")}catch(e){}
@@ -10504,7 +10571,7 @@ function reportHTML(){
   var failedIdx=photos.map(function(p,i){return p.detectFailed?i+1:null}).filter(Boolean);
   var html="看完了 <b>"+photos.length+" 张</b>照片，分出 <b>"+persons.length+" 个人</b>"+
     (pendingN?"，其中 <b>"+pendingN+" 组</b>等你确认谁是谁":"")+
-    (pend?"，还有 <b>"+pend+" 张脸</b>没敢乱归，在下面待确认":"")+"。";
+    (pend?"，还有 <b>"+pend+" 张脸</b>也在下面一起确认":"")+"。";
   if(dated.length&&!undated)
     html+="已经按拍摄日期排好顺序。";
   else if(dated.length&&undated)
@@ -10515,7 +10582,7 @@ function reportHTML(){
     html+="<b>这次没分出组</b>，点「重试分组」再跑一遍，或加几张正脸清楚的照片。";
   else if(failedIdx.length)
     html+="有 <b>"+failedIdx.length+" 张</b>没认出来，其余已分好；点「重试分组」可以补上。";
-  html+="<br><b>接下来确认谁是谁</b>：点一下每组是谁，确认完点「下一步」挑重复照片，再排顺序和场景。";
+  html+="<br><b>确认谁是谁</b>：点一下每张脸旁边是谁就行，都不是就自己输入称呼；确认完点右上角「按推荐进入下一步」。";
   return '<div class="report">'+html+'</div>';
 }
 function pendingReason(e){
@@ -10591,24 +10658,23 @@ function renderPeople(anchor){
       '<div class="chips">'+chips+'</div>'+'<div class="custom-role"><input data-custom-input="'+per.id+'" maxlength="8" placeholder="如都不是，请自行输入称呼" aria-label="如都不是，请自行输入称呼">'+'<button type="button" data-custom-btn="'+per.id+'">用这个称呼</button></div>'+mergeHtml+splitHtml+'</div></div>';
   });
   if(!persons.length)html+='<p class="note">还没有分出组。点上面「重试分组」再跑一遍，或加几张正脸清楚的照片；我不会编造人物。</p>';
-  var pend=pendingFaces();  
-  if(pend.length){
-    html+='<div class="strip-head"><h3 class="art">待确认的脸</h3><span>这几张我没敢乱归类（怕串人），你点一下归属；不点也能直接生成</span></div>';
-    pend.forEach(function(e){
-      var opts=persons.map(function(o){
-        return '<option value="'+o.id+'">是'+esc(personLabel(o))+'（'+o.count+'张）</option>';
-      }).join("");
-      var babyPer=currentAudience==="baby"?persons.filter(function(o){return o.role==="宝宝"&&!o.pendingIdentity})[0]:null;
-      html+='<div class="pending" data-anchor="face:'+e.face.uid+'"><img class="faceimg" src="'+cropFace(photos[e.photo],e.face.box)+'" alt="待确认的脸"><div>'+
-        '<h3>'+(e.face.backCandidate&&currentAudience==="baby"?"疑似宝宝背影":"这张脸是谁？")+'</h3><div class="sub">在第 '+(e.photo+1)+' 张照片里 · '+esc(pendingReason(e))+'</div>'+
-        '<div class="ops">'+(e.face.backCandidate&&babyPer?'<button class="mini-btn" data-pend-baby="'+e.face.uid+'">就是宝宝</button>':"")+
-        (persons.length?'<select data-pend-assign="'+e.face.uid+'" aria-label="把这张脸归给某个人"><option value="">归给…</option>'+opts+'</select>':"")+
-        '<button class="mini-btn" data-pend-new="'+e.face.uid+'">是新的人</button>'+
-        '<button class="mini-btn" data-pend-ignore="'+e.face.uid+'">不是家人，忽略</button></div></div></div>';
-    });
-    html+='<div class="row-btns" style="margin:0 0 14px">'+
-      '<button class="btn btn-ghost" id="ignoreAllPendBtn">待确认的全部忽略</button></div>';
-  }
+  /* 没敢乱归的脸不单独列一区：和上面的人物卡一样排在一起，
+     头像旁边直接给人物待选框，点一下就归好；都不是就自己输入称呼。 */
+  var pend=pendingFaces();
+  pend.forEach(function(e){
+    var candChips=persons.map(function(o){
+      return '<button type="button" class="chip" data-pend-assign-btn="'+e.face.uid+':'+o.id+'">是'+esc(personLabel(o))+'</button>';
+    }).join("");
+    html+='<div class="person" data-anchor="face:'+e.face.uid+'"><img class="faceimg" src="'+cropFace(photos[e.photo],e.face.box)+'" alt="要确认是谁的脸"><div>'+
+      '<h3>'+(e.face.backCandidate&&currentAudience==="baby"?'疑似宝宝背影':'这位是？<span class="guess">点一下告诉我</span>')+'</h3>'+
+      '<div class="sub">在第 '+(e.photo+1)+' 张照片里</div>'+
+      '<div class="chips">'+candChips+
+      '<button type="button" class="chip" data-pend-new="'+e.face.uid+'">是新的人</button>'+
+      '<button type="button" class="chip" data-pend-ignore="'+e.face.uid+'">无关人员</button></div>'+
+      '<div class="custom-role"><input data-pend-custom-input="'+e.face.uid+'" maxlength="8" placeholder="如都不是，请自行输入称呼" aria-label="如都不是，请自行输入称呼">'+
+      '<button type="button" data-pend-custom-btn="'+e.face.uid+'">用这个称呼</button></div>'+
+      '</div></div>';
+  });
   html+='<div class="step-nav"><p>点完每组是谁，就点下一步挑重复照片。</p>'+
     '<button type="button" class="btn btn-main" id="peopleNextBtn"'+
     ((analyzing||importing||recognitionBlocked||!photos.length)?" disabled":"")+'>下一步 →</button></div>';
@@ -10678,14 +10744,41 @@ function renderPeople(anchor){
       if(per&&f)splitFace(per,f);
     });
   });
-  box.querySelectorAll("[data-pend-assign]").forEach(function(sel){
-    sel.addEventListener("change",function(){
-      if(!sel.value)return;
-      var f=faceByUid(sel.dataset.pendAssign),per=personById(sel.value);
+  box.querySelectorAll("[data-pend-assign-btn]").forEach(function(b){
+    b.addEventListener("click",function(){
+      var parts=b.dataset.pendAssignBtn.split(":");
+      var f=faceByUid(parts[0]),per=personById(parts[1]);
       if(!f||!per)return;
       freezeClustering();
       f.groupOverride=per.members[0].face.groupOverride;f.pending=false;
-      buildPersons();renderPeople("face:"+f.uid);
+      buildPersons();renderPeople("per:"+per.memberUids[0]);
+    });
+  });
+  function applyPendCustom(f,input){
+    var v=(input.value||"").trim().slice(0,8);
+    if(!v){input.focus();return}
+    if(customRoles.indexOf(v)<0&&currentRoles().indexOf(v)<0)customRoles.push(v);
+    freezeClustering();
+    f.manual=true;f.pending=false;f.groupOverride="solo:"+f.uid;
+    buildPersons();
+    var per=persons.filter(function(x){return x.memberUids.indexOf(f.uid)>=0})[0];
+    if(per){per.role=v;per.guess=v;per.confirmed=true;per.pendingIdentity=false;syncPeople()}
+    renderPeople(per?"per:"+per.memberUids[0]:null);
+    setBar("记下了：文案里就叫「"+v+"」，只用在这本相册里");
+  }
+  box.querySelectorAll("[data-pend-custom-btn]").forEach(function(b){
+    b.addEventListener("click",function(){
+      var f=faceByUid(b.dataset.pendCustomBtn);
+      var input=box.querySelector('[data-pend-custom-input="'+b.dataset.pendCustomBtn+'"]');
+      if(f&&input)applyPendCustom(f,input);
+    });
+  });
+  box.querySelectorAll("[data-pend-custom-input]").forEach(function(input){
+    input.addEventListener("keydown",function(e){
+      if(e.key!=="Enter")return;
+      e.preventDefault();
+      var f=faceByUid(input.dataset.pendCustomInput);
+      if(f)applyPendCustom(f,input);
     });
   });
   box.querySelectorAll("[data-pend-new]").forEach(function(b){
@@ -10693,22 +10786,6 @@ function renderPeople(anchor){
       var f=faceByUid(b.dataset.pendNew);
       if(f){freezeClustering();f.manual=true;f.pending=false;f.groupOverride="solo:"+f.uid;buildPersons();renderPeople("face:"+f.uid)}
     });
-  });
-  box.querySelectorAll("[data-pend-baby]").forEach(function(b){
-    b.addEventListener("click",function(){
-      var f=faceByUid(b.dataset.pendBaby);
-      var babyPer=persons.filter(function(o){return o.role==="宝宝"&&!o.pendingIdentity})[0];
-      if(!f||!babyPer)return;
-      freezeClustering();
-      f.groupOverride=babyPer.members[0].face.groupOverride;f.pending=false;
-      buildPersons();renderPeople("face:"+f.uid);
-    });
-  });
-  var ignoreAllBtn=$("ignoreAllPendBtn");
-  if(ignoreAllBtn)ignoreAllBtn.addEventListener("click",function(){
-    freezeClustering();
-    pendingFaces().forEach(function(e){e.face.ignored=true;e.face.pending=false});
-    buildPersons();renderPeople();
   });
   box.querySelectorAll("[data-pend-ignore]").forEach(function(b){
     b.addEventListener("click",function(){
@@ -10722,12 +10799,13 @@ function renderPeople(anchor){
   if(nextBtn)nextBtn.addEventListener("click",goNextFromPeople);
 }
 
-/* ===== 第 4 步：照片顺序和场景（增删也在这一步） =====
-   第 3 步只确认谁是谁、挑重复；顺序、场景、加照片、删照片都在这里。 */
+/* ===== 第 3 步：照片顺序和场景（增删也在这一步） =====
+   第 2 步选择照片、确认谁是谁、挑重复；顺序、场景、加照片、删照片都在这里。 */
 function setTopStep(text){var ts=$("topStep");if(ts)ts.textContent=text}
-/* 全程六步：1方向·主题 2选择照片 3确认·挑重复 4顺序·场景 5成品展示 6输出 */
+/* 全程五步：1方向主题 2选择照片与人物确认（含挑重复） 3顺序场景 4成品展示 5输出设置。
+   流程条只由 setFlowStep 一处更新，当前在哪一步就亮哪一步，不提前跳。 */
 function setFlowStep(n,label){
-  var ids=["st1","st2","stDup","stOrder","st3","stOutput"];
+  var ids=["st1","st2","stOrder","st3","stOutput"];
   ids.forEach(function(id,i){var el=$(id);if(el)el.classList.toggle("on",i<n)});
   document.querySelectorAll("#rail .rail-item").forEach(function(li){
     var k=+li.getAttribute("data-rail");
@@ -10743,7 +10821,7 @@ function showPeopleStep(scroll){
   $("book").style.display="none";
   if($("secOutput"))$("secOutput").style.display="none";
   $("secPeople").style.display="block";
-  setFlowStep(3,"第 3 步 · 确认谁是谁");
+  setFlowStep(2,"第 2 步 · 选择与确认");
   renderPeople();
   if(scroll)try{$("secPeople").scrollIntoView({behavior:"smooth"})}catch(e){}
 }
@@ -10754,9 +10832,9 @@ function showOrderStep(scroll){
   $("book").style.display="none";
   if($("secOutput"))$("secOutput").style.display="none";
   $("secOrder").style.display="block";
-  setFlowStep(4,"第 4 步 · 照片顺序和场景");
+  setFlowStep(3,"第 3 步 · 照片顺序和场景");
   renderOrder();
-  setBar("第 4 步：建议按拍摄顺序排序上传，场景不改就自动生成配文，好了点「下一步：成品展示」");
+  setBar("第 3 步：顺序和场景都按推荐定好了，点右上角「按推荐进入下一步」直接看成品");
   if(scroll)try{$("secOrder").scrollIntoView({behavior:"smooth"})}catch(e){}
 }
 function goNextFromPeople(){
@@ -10773,10 +10851,7 @@ function renderCurrentStep(anchor){
   else renderPeople(anchor);
 }
 function sceneLabelOf(p){
-  if(p.sceneManual)return "你定的场景 · 文案按这个写";
-  if(p.sceneConf==="high")return "我猜这张是 · 文案先按这个写";
-  if(p.sceneConf==="mid")return "我大概猜是 · 猜错点下面改";
-  return "没猜准，先按日常 · 点下面改";
+  return p.sceneManual?"你定的场景":"场景已自动定好，配文按这个写";
 }
 function renderOrder(anchor){
   renderDupRemoved();
@@ -10884,7 +10959,7 @@ function deletePhotoAt(i,btn){
     if(!photos.length){
       persons=[];albumStep="people";
       $("secOrder").style.display="none";
-      $("st2").classList.remove("on");$("stDup").classList.remove("on");$("stOrder").classList.remove("on");
+      $("stOrder").classList.remove("on");setFlowStep(2,"第 2 步 · 选择与确认");
       setBar("还没有照片，先选择几张吧");
       $("secUpload").scrollIntoView({behavior:"smooth"});
       return;
@@ -12696,7 +12771,7 @@ function cancelAgainBook(){
   if(s.peopleDisplay==="block"&&persons.length)renderPeople();
   if(s.orderDisplay==="block")renderOrder();
   if(window.__wizardFinish)window.__wizardFinish(photos.length,true);
-  $("book").style.display="block";if($("secOutput"))$("secOutput").style.display="none";albumStep="book";setFlowStep(5,"第 5 步 · 成品展示");
+  $("book").style.display="block";if($("secOutput"))$("secOutput").style.display="none";albumStep="book";setFlowStep(4,"第 4 步 · 成品展示");
   showPage();
   try{$("book").scrollIntoView({behavior:"smooth"})}catch(e){}
   setBar("已回到当前这本，刚才没有改动它");
@@ -12716,7 +12791,7 @@ function confirmAgainBook(){
 }
 $("againCancelBtn").addEventListener("click",cancelAgainBook);
 
-/* ===== 第 5 步成品展示：文字可改、照片可换、贴纸可换、单位可拖 =====
+/* ===== 第 4 步成品展示：文字可改、照片可挪可转、上传替换、贴纸可换 =====
    改动存成该页快照，翻页/下载/打印都带上；背景和装饰层不动。 */
 var editedSnapshots={},editStickerEl=null,replacePhotoIdx=null,captureTimer=null;
 function pageKey(pg){
@@ -12727,9 +12802,9 @@ function capturePageEdit(){
   var pg=pages[cur];if(!pg)return;
   var pageEl=$("stage")&&$("stage").querySelector(".page");if(!pageEl)return;
   var clone=pageEl.cloneNode(true);
-  clone.querySelectorAll(".edit-handle,.heart").forEach(function(el){el.remove()});
+  clone.querySelectorAll(".edit-handle,.edit-rotate,.heart").forEach(function(el){el.remove()});
   clone.querySelectorAll("[contenteditable]").forEach(function(el){el.removeAttribute("contenteditable")});
-  clone.querySelectorAll(".edit-unit").forEach(function(el){el.classList.remove("edit-unit")});
+  clone.querySelectorAll(".edit-unit").forEach(function(el){el.classList.remove("edit-unit","selected","dragging")});
   clone.querySelectorAll("[data-edit-wired],[data-photo-wired]").forEach(function(el){
     el.removeAttribute("data-edit-wired");el.removeAttribute("data-photo-wired");
   });
@@ -12755,19 +12830,15 @@ function applyEditedSnapshots(list){
   });
   return list;
 }
-function syncOutputPreview(){
-  var box=$("outputPreview");if(!box||!pages.length)return;
-  box.innerHTML=pages[Math.min(cur,pages.length-1)].html;
-}
 function showPreviewStep(){
   albumStep="book";
   $("secPeople").style.display="none";$("secDup").style.display="none";
   $("secOrder").style.display="none";
   if($("secOutput"))$("secOutput").style.display="none";
   $("book").style.display="block";
-  setFlowStep(5,"第 5 步 · 成品展示");
+  setFlowStep(4,"第 4 步 · 成品展示");
   jumpScrollTo(Math.max(0,$("book").getBoundingClientRect().top+(window.scrollY||0)-76));
-  setBar("第 5 步成品展示：左右翻看，点照片换图、点文字改、拖 ⠿ 挪位置，没问题点「下一步：输出」");
+  setBar("第 4 步成品展示：左右翻看，没问题点右上角「按推荐进入下一步」");
 }
 function showOutputStep(){
   capturePageEdit();
@@ -12775,28 +12846,20 @@ function showOutputStep(){
   $("secPeople").style.display="none";$("secDup").style.display="none";
   $("secOrder").style.display="none";$("book").style.display="none";
   $("secOutput").style.display="block";
-  setFlowStep(6,"第 6 步 · 输出");
-  syncOutputPanel();updateSizeLines();syncOutputPreview();
+  setFlowStep(5,"第 5 步 · 输出设置");
+  syncOutputPanel();updateSizeLines();
   jumpScrollTo(Math.max(0,$("secOutput").getBoundingClientRect().top+(window.scrollY||0)-76));
-  setBar("第 6 步输出：定美颜等级、尺寸和印刷规格，然后下载");
+  setBar("第 5 步输出设置：参数都按推荐定好了，直接下载就行");
 }
 function openReplacePanel(idx){
   replacePhotoIdx=idx;
   var panel=$("editPanel");if(!panel)return;
-  panel.innerHTML='<h4>换这张照片：点一张已上传的，或重新添加</h4>'+
-    '<div class="ep-thumbs">'+photos.map(function(ph,i){
-      return '<button type="button" data-replace-with="'+i+'" aria-label="换成第 '+(i+1)+' 张照片"'+
-        (i===idx?' style="border-color:var(--accent)"':"")+'><img src="'+ph.src+'" alt=""></button>';
-    }).join("")+'</div>'+
-    '<div class="ep-row"><button type="button" class="btn btn-main" id="replaceUploadBtn">重新添加照片</button>'+
+  panel.innerHTML='<h4>替换这张照片</h4>'+
+    '<div class="ep-row"><button type="button" class="btn btn-main" id="replaceUploadBtn">上传照片并替换</button>'+
     '<button type="button" class="btn btn-ghost" id="editPanelClose">不用换了</button></div>';
   panel.hidden=false;
-  panel.querySelectorAll("[data-replace-with]").forEach(function(b){
-    b.addEventListener("click",function(){replacePhotoWith(+b.dataset.replaceWith)});
-  });
   $("replaceUploadBtn").addEventListener("click",function(){$("replaceFileIn").click()});
   $("editPanelClose").addEventListener("click",function(){panel.hidden=true});
-  panel.scrollIntoView({behavior:"smooth",block:"nearest"});
 }
 function rebuildAfterReplace(){
   editedSnapshots={};
@@ -12804,18 +12867,6 @@ function rebuildAfterReplace(){
   pages=buildPages(false);cur=Math.min(keep,pages.length-1);
   var panel=$("editPanel");if(panel)panel.hidden=true;
   showPage();updateSizeLines();
-}
-function replacePhotoWith(j){
-  var i=replacePhotoIdx;
-  if(i==null||j===i||!photos[i]||!photos[j])return;
-  var tmp=photos[i];photos[i]=photos[j];photos[j]=tmp;
-  persons.forEach(function(per){
-    per.photoIdxs=(per.photoIdxs||[]).map(function(pi){return pi===i?j:pi===j?i:pi});
-    (per.members||[]).forEach(function(m){if(m.photo===i)m.photo=j;else if(m.photo===j)m.photo=i});
-  });
-  downloaded=false;
-  rebuildAfterReplace();
-  setBar("换好了，这页现在是第 "+(j+1)+" 张照片，原来那张去了第 "+(j+1)+" 张的位置");
 }
 function openStickerPanel(el){
   editStickerEl=el;
@@ -12840,42 +12891,119 @@ function openStickerPanel(el){
     });
   });
   $("editPanelClose").addEventListener("click",function(){panel.hidden=true});
-  panel.scrollIntoView({behavior:"smooth",block:"nearest"});
+  }
+var unitDraggedAt=0;
+function applyUnitTransform(el){
+  var dx=parseFloat(el.dataset.dx||"0"),dy=parseFloat(el.dataset.dy||"0");
+  var rot=parseFloat(el.dataset.rot||"0"),base=el.dataset.baseTransform||"";
+  el.style.transform="translate("+dx+"px,"+dy+"px) rotate("+rot+"deg) "+base;
 }
-function wireDragUnit(el){
+function selectUnit(el){
+  document.querySelectorAll("#stage .edit-unit.selected").forEach(function(x){
+    if(x!==el)x.classList.remove("selected");
+  });
+  if(el)el.classList.add("selected");
+}
+/* 照片/贴纸：按住就能挪（手机长按出虚框，电脑按住拖），照片左上角 ↻ 拖着旋转；
+   文案块拖 ⠿ 挪。挪完位置和角度都存进这一页，翻页/下载都带上。 */
+function wireDragUnit(el,opts){
   if(!el||el.dataset.editWired)return;
+  opts=opts||{};
   el.dataset.editWired="1";
   el.classList.add("edit-unit");
   if(el.dataset.baseTransform==null)el.dataset.baseTransform=el.style.transform||"";
-  var handle=document.createElement("span");
-  handle.className="edit-handle";handle.textContent="⠿";
-  handle.setAttribute("aria-hidden","true");
-  handle.title="拖动挪位置";
-  if(el.tagName==="IMG"&&el.parentElement){
-    handle.style.top="14px";handle.style.right="14px";handle.style.opacity=".85";
-    el.parentElement.appendChild(handle);
-  }else el.appendChild(handle);
-  handle.addEventListener("click",function(e){e.stopPropagation();e.preventDefault()});
-  handle.addEventListener("pointerdown",function(e){
-    e.preventDefault();e.stopPropagation();
+  var isSvg=el.tagName&&el.tagName.toLowerCase()==="svg";
+  if(!isSvg){
+    var handle=document.createElement("span");
+    handle.className="edit-handle";handle.textContent="⠿";
+    handle.setAttribute("aria-hidden","true");handle.title="按住拖动挪位置";
+    el.appendChild(handle);
+    handle.addEventListener("click",function(e){e.stopPropagation();e.preventDefault()});
+    if(opts.photo){
+      var rot=document.createElement("span");
+      rot.className="edit-rotate";rot.textContent="↻";
+      rot.setAttribute("aria-hidden","true");rot.title="拖动旋转照片";
+      el.appendChild(rot);
+      rot.addEventListener("click",function(e){e.stopPropagation();e.preventDefault()});
+      rot.addEventListener("pointerdown",function(e){
+        e.preventDefault();e.stopPropagation();selectUnit(el);
+        var r=el.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;
+        var a0=Math.atan2(e.clientY-cy,e.clientX-cx)*180/Math.PI;
+        var rot0=parseFloat(el.dataset.rot||"0");
+        el.classList.add("dragging");
+        function mv(ev){
+          var a=Math.atan2(ev.clientY-cy,ev.clientX-cx)*180/Math.PI;
+          var v=Math.max(-45,Math.min(45,rot0+(a-a0)));
+          if(Math.abs(v)<3)v=0;
+          el.dataset.rot=v;applyUnitTransform(el);
+        }
+        function up(){
+          document.removeEventListener("pointermove",mv);
+          document.removeEventListener("pointerup",up);
+          document.removeEventListener("pointercancel",up);
+          el.classList.remove("dragging");unitDraggedAt=Date.now();
+          capturePageEdit();
+        }
+        document.addEventListener("pointermove",mv);
+        document.addEventListener("pointerup",up);
+        document.addEventListener("pointercancel",up);
+      });
+    }
+  }
+  function beginDrag(e){
     var sx=e.clientX,sy=e.clientY;
     var dx0=parseFloat(el.dataset.dx||"0"),dy0=parseFloat(el.dataset.dy||"0");
-    var base=el.dataset.baseTransform||"";
-    function mv(ev){
-      var dx=dx0+(ev.clientX-sx),dy=dy0+(ev.clientY-sy);
-      el.dataset.dx=dx;el.dataset.dy=dy;
-      el.style.transform="translate("+dx+"px,"+dy+"px) "+base;
+    var pageEl=el.closest(".page"),pr=pageEl?pageEl.getBoundingClientRect():null;
+    var maxDx=pr?pr.width*0.5:300,maxDy=pr?pr.height*0.4:300;
+    var started=false,timer=null;
+    function start(){
+      if(started)return;started=true;
+      selectUnit(el);el.classList.add("dragging");
+      if(navigator.vibrate)try{navigator.vibrate(25)}catch(err){}
     }
-    function up(){
+    if(e.pointerType==="mouse")start();
+    else timer=setTimeout(start,300);
+    function mv(ev){
+      if(!started){
+        if(Math.abs(ev.clientX-sx)+Math.abs(ev.clientY-sy)>12){
+          clearTimeout(timer);cleanup();return;
+        }
+        return;
+      }
+      ev.preventDefault();
+      var dx=Math.max(-maxDx,Math.min(maxDx,dx0+(ev.clientX-sx)));
+      var dy=Math.max(-maxDy,Math.min(maxDy,dy0+(ev.clientY-sy)));
+      el.dataset.dx=dx;el.dataset.dy=dy;applyUnitTransform(el);
+    }
+    function cleanup(){
+      clearTimeout(timer);
       document.removeEventListener("pointermove",mv);
       document.removeEventListener("pointerup",up);
       document.removeEventListener("pointercancel",up);
-      capturePageEdit();
+    }
+    function up(ev){
+      var was=started&&
+        (Math.abs(ev.clientX-sx)+Math.abs(ev.clientY-sy)>6||e.pointerType!=="mouse");
+      cleanup();
+      el.classList.remove("dragging");
+      if(was){unitDraggedAt=Date.now();capturePageEdit()}
     }
     document.addEventListener("pointermove",mv);
     document.addEventListener("pointerup",up);
     document.addEventListener("pointercancel",up);
-  });
+  }
+  if(opts.bodyDrag){
+    el.addEventListener("pointerdown",function(e){
+      if(e.target.closest(".edit-handle,.edit-rotate"))return;
+      if(e.target.closest("[contenteditable]"))return;
+      beginDrag(e);
+    });
+  }else{
+    var h=el.querySelector(".edit-handle");
+    if(h)h.addEventListener("pointerdown",function(e){
+      e.preventDefault();e.stopPropagation();beginDrag(e);
+    });
+  }
 }
 function wirePageEditing(){
   var stage=$("stage");if(!stage)return;
@@ -12909,31 +13037,34 @@ function wirePageEditing(){
       el.addEventListener("click",function(e){e.stopPropagation()});
     });
   });
-  /* 照片：点换图，拖 ⠿ 挪（游戏/互动页不动，免得把题目弄坏） */
+  /* 照片：按住挪、↻ 旋转、点一下上传替换（游戏/互动页不动，免得把题目弄坏） */
   var editablePage=!pg||["photo","cover","divider","back"].indexOf(pg.type)>=0;
   if(editablePage)stage.querySelectorAll("img[data-photo-idx]").forEach(function(im){
     var frame=im.closest(".frame,.arch,.phwrap,.mat,.breath-ph,.cv-photo,.bd-ph,figure")||
       im.closest(".d1,.d2")||im.closest(".phbox")||im;
     if(frame.dataset.photoWired)return;
     frame.dataset.photoWired="1";
-    wireDragUnit(frame);
-    frame.title="点一下换照片，拖 ⠿ 挪位置";
+    wireDragUnit(frame,{photo:true,bodyDrag:true});
+    frame.title="按住拖动挪位置，点一下上传照片并替换";
     frame.addEventListener("click",function(e){
-      if(e.target.closest(".edit-handle"))return;
+      if(e.target.closest(".edit-handle,.edit-rotate"))return;
       e.stopPropagation();
+      selectUnit(frame);
+      if(Date.now()-unitDraggedAt<350)return;
       openReplacePanel(+im.getAttribute("data-photo-idx"));
     });
   });
   /* 文案块：拖 ⠿ 挪 */
-  stage.querySelectorAll(".cap").forEach(function(cap){wireDragUnit(cap)});
+  stage.querySelectorAll(".cap").forEach(function(cap){wireDragUnit(cap,{})});
   /* 贴纸：点换贴纸，拖 ⠿ 挪 */
   if(editablePage)stage.querySelectorAll(".sticker").forEach(function(st){
     if(st.closest(".edit-panel"))return;
-    wireDragUnit(st);
-    st.title="点一下换贴纸，拖 ⠿ 挪位置";
+    wireDragUnit(st,{bodyDrag:true});
+    st.title="按住拖动挪位置，点一下换贴纸";
     st.addEventListener("click",function(e){
-      if(e.target.closest(".edit-handle"))return;
       e.stopPropagation();
+      selectUnit(st);
+      if(Date.now()-unitDraggedAt<350)return;
       openStickerPanel(st);
     });
   });
@@ -12950,7 +13081,7 @@ function showPage(){
   $("prevBtn").disabled=cur===0;$("nextBtn").disabled=cur===pages.length-1;
   var t=pages[cur].type;
   $("shuffleBtn").style.display=t==="photo"?"":"none";
-  $("readBtn").style.display=(t==="photo"||t==="back"||t==="message"||t==="divider"||t==="speak"||t==="stars"||t==="slowtalk"||t==="bdcompare"||t==="bdwish"||t==="bdwall")?"":"none";
+  $("layoutBtn").style.display=(t==="photo"||t==="cover"||t==="spine"||t==="back")?"":"none";
   if(t==="game")wireGame(pages[cur]);
   if(t==="stars")wireStars(pages[cur]);
   if(t==="speak")wireSpeakPage();
@@ -12970,7 +13101,6 @@ function showPage(){
     burstHearts(pageEl,e);
   });
   wirePageEditing();
-  if($("secOutput")&&$("secOutput").style.display==="block")syncOutputPreview();
 }
 function burstHearts(el,e){
   var r=el.getBoundingClientRect();
@@ -12995,7 +13125,6 @@ function makeBook(instant){
     if(dupGroups.length){startDupReview(dupGroups,"book");return}
     dupPendingUids={};
   }
-  setFlowStep(4);
   var ob=$("orderMakeBtn");
   if(ob){ob.disabled=true;ob.textContent="正在生成成品…"}
   setBar("正在生成成品展示，马上就好…");
@@ -13009,7 +13138,7 @@ function finishMakeBook(instant){
   editedSnapshots={};
   pages=buildPages(false);cur=0;
   albumStep="book";
-  setFlowStep(5,"第 5 步 · 成品展示");
+  setFlowStep(4,"第 4 步 · 成品展示");
   $("secPeople").style.display="none";$("secDup").style.display="none";
   $("secOrder").style.display="none";
   if($("secOutput"))$("secOutput").style.display="none";
@@ -13017,7 +13146,7 @@ function finishMakeBook(instant){
   syncGradeBtns();syncOutputPanel();updateSizeLines();
   showPage();
   jumpScrollTo(Math.max(0,$("book").getBoundingClientRect().top+(window.scrollY||0)-76));
-  setBar("相册做好啦：共 "+photos.length+" 张照片、"+pages.length+" 页。左右翻看，点照片换图、点文字改、拖 ⠿ 挪位置，没问题点「下一步：输出」");
+  setBar("相册做好啦：共 "+photos.length+" 张照片、"+pages.length+" 页。左右翻看，没问题点右上角「按推荐进入下一步」");
 }
 $("makeBtn").addEventListener("click",function(){
   if(dupReview)applyDupReview();
@@ -13038,7 +13167,8 @@ $("stage").addEventListener("touchend",function(e){
   if(touchX===null)return;
   var dx=e.changedTouches[0].clientX-touchX,dy=e.changedTouches[0].clientY-touchY;
   touchX=null;touchY=null;
-  if(e.target.closest("textarea")||e.target.closest("[contenteditable]")||e.target.closest(".edit-handle"))return;
+  if(e.target.closest("textarea")||e.target.closest("[contenteditable]")||e.target.closest(".edit-handle,.edit-rotate"))return;
+  if(Date.now()-unitDraggedAt<450)return;
   if(Math.abs(dx)<42||Math.abs(dx)<Math.abs(dy)*1.4)return;  
   if(dx<0&&cur<pages.length-1){cur++;showPage()}
   if(dx>0&&cur>0){cur--;showPage()}
@@ -13104,20 +13234,87 @@ $("shuffleBtn").addEventListener("click",function(){
   pg.html=photoPageHTML(p,pg.idx,pg.layout,pg.idx2!==null&&pg.idx2!==undefined?photos[pg.idx2]:null,pg.idx2,pg.pageNo,pg.oralQ||null,pg.gradQ||null);
   showPage();
 });
-$("readBtn").addEventListener("click",function(){
-  var text="",t=pages[cur].type;
-  if(t==="photo"){var p=photos[pages[cur].idx];text=p.title+"。"+p.body}
-  else if(t==="message")text=messageText||defaultMessage();
-  else if(t==="divider")text=(pages[cur].text||"")+(userBlessText()?"。"+userBlessText():"");
-  else if(t==="speak")text=currentPrompt||speakPrompts()[0];
-  else if(t==="stars")text="星星收集。宝宝每找到一个答案，就涂一颗星星。";
-  else if(t==="bdcompare"||t==="bdwish"||t==="bdwall")text=pages[cur].text||"";
-  else text=currentLine().backH.replace(/<br>/g,"")+"。"+currentLine().backP.replace(/<br>/g,"").split("{name}").join(babyName());
-  speakText(text);
+/* 更换排版样式：这一页换一种版式，照片和文案不动，排版重新摆正不压字 */
+$("layoutBtn").addEventListener("click",function(){
+  var pg=pages[cur];if(!pg)return;
+  if(pg.type==="cover"||pg.type==="spine"||pg.type==="back"){
+    setCoverStyle((coverStyleIdx+1)%COVER_STYLES.length);return;
+  }
+  if(pg.type!=="photo")return;
+  var p=photos[pg.idx];if(!p)return;
+  var order=["polar","arch","mat","edit","split","breath","film","full"];
+  var aspects={polar:4/3.8,arch:3/3.5,edit:4/3.7,mat:4/3.6,film:4/3.1};
+  function valid(lay,ph){
+    if(lay==="full")return !!fullCaptionPos(ph);
+    if(aspects[lay]&&!cropFits(ph,aspects[lay]))return false;
+    if(readLargeTheme()&&(lay==="full"||lay==="film"||lay==="breath"))return false;
+    return true;
+  }
+  function nextLayout(from,ph){
+    var i=order.indexOf(from);
+    for(var k=1;k<=order.length;k++){
+      var lay=order[(i+k)%order.length];
+      if(lay!==from&&valid(lay,ph))return lay;
+    }
+    return from;
+  }
+  delete editedSnapshots[pageKey(pg)];
+  if(pg.idx2!==null&&pg.idx2!==undefined&&photos[pg.idx2]){
+    /* 双图页换版式：拆成两页单图，照片一张不少 */
+    var p2=photos[pg.idx2],idx2=pg.idx2;
+    var lay1=nextLayout("duo",p),lay2=nextLayout(lay1,p2);
+    var remap=[];
+    pages.forEach(function(x,xi){
+      if(xi>cur&&x.pageNo&&editedSnapshots[pageKey(x)])
+        remap.push({x:x,html:editedSnapshots[pageKey(x)]});
+    });
+    pg.idx2=null;pg.layout=lay1;
+    pg.html=photoPageHTML(p,pg.idx,lay1,null,null,pg.pageNo,pg.oralQ||null,pg.gradQ||null);
+    pages.splice(cur+1,0,{type:"photo",idx:idx2,idx2:null,layout:lay2,
+      pageNo:pg.pageNo+1,oralQ:null,gradQ:null,
+      html:photoPageHTML(p2,idx2,lay2,null,null,pg.pageNo+1,null,null)});
+    pages.forEach(function(x,xi){
+      if(x.pageNo){
+        x.pageNo=xi;
+        x.html=x.html.replace(/— \d+ —/,"— "+xi+" —");
+      }
+    });
+    remap.forEach(function(r){editedSnapshots[pageKey(r.x)]=r.html});
+  }else{
+    var lay=nextLayout(pg.layout,p);
+    pg.layout=lay;
+    pg.html=photoPageHTML(p,pg.idx,lay,null,null,pg.pageNo,pg.oralQ||null,pg.gradQ||null);
+  }
+  showPage();
+  setBar("排版换好了，不喜欢再点一次「更换排版样式」");
 });
 $("bookBackTopBtn").addEventListener("click",function(){capturePageEdit();showOrderStep(true)});
 $("toOutputBtn").addEventListener("click",function(){showOutputStep()});
 $("outputBackBtn").addEventListener("click",function(){showPreviewStep()});
+/* 每一步右上角「按推荐进入下一步」：不用细调，一路点下去就看到成品 */
+$("dirNextBtn").addEventListener("click",function(){
+  if(window.__wizardGo)window.__wizardGo(2,true);
+});
+$("themeNextBtn").addEventListener("click",function(){
+  if(typeof againMode!=="undefined"&&againMode){confirmAgainBook();return}
+  if(window.__wizardGo)window.__wizardGo(3,true);
+});
+$("selectNextBtn").addEventListener("click",function(){
+  if(analyzing||importing)return;
+  if(photos.length){
+    if(window.__wizardFinish)window.__wizardFinish(photos.length,false);
+    showPeopleStep(true);
+  }else drop.click();
+});
+$("peopleNextTopBtn").addEventListener("click",goNextFromPeople);
+$("dupNextTopBtn").addEventListener("click",function(){
+  if(!dupReview)return;
+  dupReview.groups.forEach(function(g){g.keep=Object.assign({},g.defaultKeep)});
+  applyDupReview();
+});
+$("orderNextTopBtn").addEventListener("click",function(){makeBook(false)});
+$("bookNextTopBtn").addEventListener("click",function(){capturePageEdit();showOutputStep()});
+$("outputNextTopBtn").addEventListener("click",function(){$("dlBtn").click()});
 $("replaceFileIn").addEventListener("change",function(){
   var f=this.files&&this.files[0];this.value="";
   if(!f||replacePhotoIdx==null)return;
@@ -13712,10 +13909,10 @@ initModelLazy();
   var steps=document.querySelector(".steps");
   function syncSteps(){
     if(!steps)return;
-    var ids=["st1","st2","stDup","stOrder","st3","stOutput"],done=0;
+    var ids=["st1","st2","stOrder","st3","stOutput"],done=0;
     ids.forEach(function(id){var el=document.getElementById(id);
       if(el&&el.classList.contains("on"))done++});
-    steps.style.setProperty("--step-pct",(8+done/6*92)+"%");
+    steps.style.setProperty("--step-pct",(8+done/5*92)+"%");
   }
   if(steps&&"MutationObserver" in window){
     new MutationObserver(syncSteps).observe(steps,{attributes:true,subtree:true,attributeFilter:["class"]});
@@ -13768,7 +13965,7 @@ initModelLazy();
   var topStep=document.getElementById("topStep");
   var doneBar=document.getElementById("doneBar"),doneText=document.getElementById("doneText");
   var postSteps=document.getElementById("postSteps");
-  var labels=["","第 1 步 · 创作方向","第 1 步 · 选一种主题","第 2 步 · 选择照片"];
+  var labels=["","第 1 步 · 方向主题","第 1 步 · 选一种主题","第 2 步 · 选择与确认"];
   var flowOfPanel=[0,1,1,2];
   var step=1,finished=false;
   function themeName(){try{return currentTheme().name}catch(e){return ""}}
@@ -13793,18 +13990,18 @@ initModelLazy();
     finished=true;
     panels.forEach(function(p){if(p)p.hidden=true});
     railItems.forEach(function(li){
-      var k=+li.getAttribute("data-rail"),cur=again?5:3;
+      var k=+li.getAttribute("data-rail"),cur=again?4:2;
       li.classList.toggle("on",k===cur);
       li.classList.toggle("done",k<cur);
     });
-    ["st1","st2","stDup","stOrder","st3","stOutput"].forEach(function(id,i){
+    ["st1","st2","stOrder","st3","stOutput"].forEach(function(id,i){
       var el=document.getElementById(id);
-      if(el)el.classList.toggle("on",i<(again?5:3));
+      if(el)el.classList.toggle("on",i<(again?4:2));
     });
     doneText.innerHTML=(function(){try{return currentLine().name}catch(e){return "宝宝"}})()+" · "+themeName()+
       "<span>"+(again?("同一批 "+count+" 张照片，分组留着。"):failed?("已收到 "+count+" 张照片，这次没分出组——下面可以重试，或不用分组直接做。"):(count?("已收到 "+count+" 张照片，人物分好组了——先确认谁是谁，再挑重复、排顺序和场景。"):"照片收到，人物分好组了——先确认谁是谁，再挑重复、排顺序和场景。"))+"</span>";
     doneBar.hidden=false;postSteps.hidden=false;
-    if(topStep)topStep.textContent=again?"第 5 步 · 成品展示":"第 3 步 · 确认谁是谁";
+    if(topStep)topStep.textContent=again?"第 4 步 · 成品展示":"第 2 步 · 选择与确认";
   }
   document.addEventListener("click",function(e){
     var ab=e.target.closest?e.target.closest("[data-audience]"):null;
