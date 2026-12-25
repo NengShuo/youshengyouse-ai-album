@@ -2782,6 +2782,8 @@ summary{min-height:44px;display:flex;align-items:center;justify-content:center}
 .feature-points li{border:1.5px solid var(--line);background:var(--card);border-radius:999px;
   padding:8px 15px;font-size:14.5px;font-weight:600;letter-spacing:.03em;color:var(--ink)}
 .feature-points li b{color:var(--accent);font-weight:700}
+.feature-points li.main-point{background:var(--accent-soft);border-color:var(--accent)}
+.intro-kicker{color:var(--ink);font-weight:600}
 .photo-tips{list-style:none;margin:0 2px 16px;padding:0;display:grid;
   grid-template-columns:1fr 1fr;gap:10px 22px}
 .photo-tips li{position:relative;padding-left:22px;color:var(--sub);font-size:14.5px;line-height:1.75}
@@ -2848,7 +2850,7 @@ button,input,select,textarea{font-family:inherit;letter-spacing:inherit}
 <header class="topbar">
   <div class="topbar-in">
     <a class="brand" href="#" aria-label="有声有色AI相册">
-      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 40 40" width="34" height="34"><rect x="1" y="1" width="38" height="38" rx="10" fill="#1b1712"/><path d="M11 15v10M16.5 11v18M22 14v12M27.5 17v6" stroke="#f6f1e7" stroke-width="3" stroke-linecap="round"/><circle cx="31" cy="11" r="3.4" fill="#c8402a"/></svg></span>
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 40 40" width="34" height="34"><rect x="1" y="1" width="38" height="38" rx="10" fill="#1b1712"/><rect x="9" y="9" width="13" height="15" rx="2" fill="none" stroke="#f6f1e7" stroke-width="2.6"/><rect x="25" y="9" width="7" height="7" rx="1.6" fill="#f6f1e7"/><path d="M25 21h7M9 29h23" stroke="#f6f1e7" stroke-width="2.6" stroke-linecap="round"/><circle cx="32" cy="29" r="3.2" fill="#c8402a"/></svg></span>
       <span class="brand-name">有声有色<em>AI相册</em></span>
     </a>
     <span class="top-step" id="topStep">第 1 步 · 创作方向</span>
@@ -2857,11 +2859,12 @@ button,input,select,textarea{font-family:inherit;letter-spacing:inherit}
 <main class="wrap">
   <section id="secUpload">
     <div class="intro">
-      <p class="intro-kicker"><span class="seal" aria-hidden="true">声</span>一本会说话的相册</p>
+      <p class="intro-kicker"><span class="seal" aria-hidden="true">排</span>一本能智能排版的相册</p>
       <h1 class="brand-hero">有声有色<em>AI相册</em></h1>
       <ul class="feature-points" aria-label="特色功能">
+        <li class="main-point"><b>智能排版</b>自动成册</li>
         <li><b>自动认人</b>分组</li>
-        <li><b>自动排版</b>写文案</li>
+        <li><b>自动写</b>文案</li>
         <li>大人<b>美颜调色</b></li>
         <li>宝宝<b>互动小游戏</b></li>
         <li>照片<b>自动排重</b></li>
@@ -2913,15 +2916,15 @@ button,input,select,textarea{font-family:inherit;letter-spacing:inherit}
       <div class="panel" id="panel3" hidden>
         <h2 class="panel-q" tabindex="-1">选择照片</h2>
         <ul class="photo-tips">
-          <li><b>按拍摄先后顺序选</b>，故事线更顺；有拍摄日期的会自动按日期排好。</li>
-          <li><b>一次选 30–40 张</b>正好配 40 页（最多 48 张），正脸清楚的认人更准。</li>
-          <li>选完<b>自动认人分组</b>，还会<b>排查重复、太像的照片</b>——不会直接删，最后由你挑去留。</li>
-          <li>分组后只需<b>确认谁是谁</b>（点一下叫法），就能生成相册。</li>
+          <li><b>建议按拍摄先后顺序选</b>：排版会顺着时间讲故事，前后不跳；带拍摄日期的会自动按日期排好。</li>
+          <li><b>建议一次选 30–40 张</b>，正好配 40 页左右；<b>最少 10 张起，最多 70 张</b>——照片多时会自动多用一页两张的版式排，不会太挤。</li>
+          <li><b>正脸清楚的认人更准</b>：侧脸、背影、太小太糊的可能认不出来，可以多放几张正脸照帮它认。</li>
+          <li>选完<b>自动认人分组</b>、<b>排查重复太像的照片</b>（不会直接删，由你挑去留）；确认谁是谁后，<b>自动排版成册</b>。</li>
         </ul>
         <div class="drop" id="drop" role="button" tabindex="0" aria-label="选择本机照片">
           <span class="plus" aria-hidden="true"><svg viewBox="0 0 24 24" width="34" height="34" fill="none"><path d="M12 4v16M4 12h16" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span>
           <div class="big" id="dropBig">选择照片</div>
-          <p id="dropSub">点这里一次选很多张（最多 48 张，建议 30–40 张），或把照片拖进来</p>
+          <p id="dropSub">点这里一次选很多张（建议 30–40 张，最少 10 张，最多 70 张），或把照片拖进来</p>
         </div>
         <p class="cache-line" id="cacheLine" role="status"></p>
         <div class="meta">
@@ -4618,7 +4621,7 @@ var qrcode = function() {
 var ROLES=["宝宝","爸爸","妈妈","爷爷","奶奶","外公","外婆","其他家人","路人"];
 var SCENES=["日常","吃饭","睡觉","玩耍","出门","洗澡","生日","第一次","全家福"];
  
-var MAX_PHOTOS=48;
+var MAX_PHOTOS=70;
 var photos=[];   
 var persons=[];  
 var pages=[], cur=0, gameSpecs=[], messageText="";
@@ -10828,7 +10831,7 @@ function buildPages(forExport){
     var remaining=inner.length-i;
      
     var duoCap=inner.length>30?inner.length-30:Math.max(1,Math.round(inner.length/10));
-    var duoGap=inner.length>36?2:(inner.length>30?3:6);
+    var duoGap=inner.length>48?1:(inner.length>36?2:(inner.length>30?3:6));
      
     var pNext=remaining>=2?photos[inner[i+1]]:null;
     var busyHere=pixelBusy(p),busyNext=pNext?pixelBusy(pNext):null;
@@ -10838,7 +10841,7 @@ function buildPages(forExport){
     var bothCalm=busyHere!==null&&busyNext!==null&&busyHere<=0.38&&busyNext<=0.38;
     var wantDuo=remaining>=2&&inner.length>=6&&(used.duo||0)<duoCap&&!busyBlock&&
       photoPages>=(inner.length>30||bothCalm?2:3)&&
-      photoPages-lastDuoAt>=(bothCalm?Math.max(2,duoGap-3):duoGap)&&prev!=="duo"&&
+      photoPages-lastDuoAt>=(bothCalm?Math.max(2,duoGap-3):duoGap)&&(inner.length>48||prev!=="duo")&&
       cropFits(p,4/3.4)&&cropFits(photos[inner[i+1]],4/3.4);
     if(wantDuo){layout="duo";idx2=inner[i+1];lastDuoAt=photoPages}
     else layout=chooseLayout(p,prev,used,layoutHist);
@@ -12610,7 +12613,7 @@ function applyLineUI(){
   var line=currentLine();
   var sub=$("panel2Sub");if(sub)sub.textContent=line.panelSub2;
   var at=$("albumTitle");if(at)at.placeholder=line.titlePh;
-  var ds=$("dropSub");if(ds)ds.textContent=line.uploadSub+"（一本最多 "+MAX_PHOTOS+" 张）";
+  var ds=$("dropSub");if(ds)ds.textContent=line.uploadSub+"（建议 30–40 张，最少 10 张，最多 "+MAX_PHOTOS+" 张）";
 }
 function setAudience(id){
   var a=AUDIENCES.filter(function(x){return x.id===id})[0];
