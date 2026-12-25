@@ -762,6 +762,39 @@ section{margin-top:26px}
   font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif}
 .gr-timeline .gr-tl-item i{display:block;border-bottom:1.5px solid color-mix(in srgb,var(--th-accent,#c96f4a) 26%,#ffffff);height:26px}
 
+/* 生日方向:祝福留言墙/许愿页/往年对比(浅色底、装订侧留边、格线浅淡供打印手写;长辈大字同步放大) */
+.bd-write{position:relative}
+.bd-write .gr-sub{max-width:82%}
+.bd-elder h2{font-size:clamp(28px,7.4vw,38px)}
+.bd-elder .gr-sub{font-size:15px;line-height:1.85}
+.bd-elder .gr-starter{font-size:16.5px}
+.bd-elder .gr-signline{font-size:15px}
+.bd-elder .gr-box{padding:10px 16px 9px}
+.bd-wish .bd-guide{margin-top:10px;font-size:15.5px;line-height:1.85;color:var(--th-ink,#5a3d2c);max-width:86%}
+.bd-wish .bd-q{margin-top:20px}
+.bd-wish .bd-q p{font-size:16px;line-height:1.7;color:var(--th-ink,#5a3d2c)}
+.bd-wish .bd-q i{display:block;border-bottom:1.5px solid color-mix(in srgb,var(--th-accent,#c96f4a) 40%,#ffffff);height:42px}
+.bd-wish .bd-blank{flex:1;min-height:36px;position:relative}
+.bd-elder.bd-wish .bd-guide{font-size:18px}
+.bd-elder.bd-wish .bd-q p{font-size:19.5px}
+.bd-elder.bd-wish .bd-q i{height:52px}
+.bd-compare .bd-pair{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.bd-compare figure{margin:0;min-width:0}
+.bd-compare .bd-ph{aspect-ratio:3/3.4;background:#f7efe2;border:5px solid #fff;border-radius:12px;
+  box-shadow:0 8px 20px rgba(120,70,30,.22);overflow:hidden}
+.bd-compare .bd-ph img{width:100%;height:100%;object-fit:contain;display:block}
+.bd-compare figcaption{margin-top:8px;text-align:center;font-size:13.5px;letter-spacing:.05em;
+  color:var(--th-ink,#5a3d2c);font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif}
+.bd-compare .bd-span{align-self:center;margin-top:16px;padding:6px 18px;border:1.5px solid var(--th-accent,#c96f4a);
+  border-radius:999px;color:var(--th-accent,#c96f4a);font-size:14px;font-weight:700;letter-spacing:.06em;
+  background:rgba(255,255,255,.6);font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif}
+.bd-compare .bd-story{margin-top:18px;font-size:15px;color:var(--th-ink,#5a3d2c)}
+.bd-compare .bd-story i{display:block;border-bottom:1.5px solid color-mix(in srgb,var(--th-accent,#c96f4a) 30%,#ffffff);height:34px}
+.bd-elder.bd-compare figcaption{font-size:16.5px}
+.bd-elder.bd-compare .bd-span{font-size:17px;padding:8px 22px}
+.bd-elder.bd-compare .bd-story{font-size:18px}
+@media print{.bd-write,.bd-compare{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+
 .nav{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:18px}
 .nav .arrow{width:56px;height:56px;min-height:56px;border-radius:50%;background:var(--card);border:2px solid var(--line);font-size:22px;display:grid;place-items:center;box-shadow:var(--shadow)}
 .nav .arrow:disabled{opacity:.35}
@@ -4639,7 +4672,7 @@ var NEW_THEMES={
 "bd-shine":{name:"闪闪发光的你",desc:"派对金粉 · 今天你最大",sw:"linear-gradient(160deg,#fff3d6 40%,#e8a13d)",cover:2,
  fonts:["huangyou","kuaile","mashan"],bodyFont:"f-wenkai",
  titleStyles:["comic","extrude","ribbon","pop","sunrise","stagger","pill","halo"],patterns:[5,9,18,12,7,1],tints:[4,1,0,7],
- stickers:[["cake","#e86a92"],["crown","#ffc94d"],["star","#f2a93b"],["balloon","#ff7a59"],["gift","#e86a92"],["hat","#e8a13d"],["firework","#e86a92"],["heart","#ff7a59"]],
+ stickers:[["bdribbon","#e8a13d"],["bdpopper","#e86a92"],["bdballoons","#ff7a59"],["bdbox","#e8a13d"],["bdhat","#ffc94d"],["bdwishjar","#f2a93b"],["bdslice","#e86a92"],["bdcandle","#e8a13d"]],
  layoutBias:{full:0.9,duo:0.7,polar:0.6,split:0.4},art:["cake","#fff3d6","#e86a92","#e8a13d","#7db8dd",3],
  dividers:["今天你最大","闪闪发光","愿望说出来","派对开始啦","新的一岁","继续发光"],
  albumTitle:"闪闪发光的{name}",
@@ -4655,7 +4688,7 @@ var NEW_THEMES={
 "bd-years":{name:"岁岁年年",desc:"奶油复古 · 年年有今日",sw:"linear-gradient(160deg,#f6efdd 50%,#b9975b)",cover:3,
  fonts:["mashan","xiaowei","wenkai"],bodyFont:"f-notoserif",
  titleStyles:["brush","chapter","ink","double","tag","retro","note","frame2"],patterns:[3,10,12,8,17,0],tints:[0,4,2,6],
- stickers:[["cake","#c96f4a"],["flower","#e8a5c8"],["leaf","#6fc79a"],["book","#b9975b"],["camera","#8a5a3b"],["heart","#c96f4a"],["star","#e8a13d"],["gift","#c96f4a"]],
+ stickers:[["bdbox","#b9975b"],["bdribbon","#c96f4a"],["bdwishjar","#b9975b"],["bdballoons","#c96f4a"],["bdhat","#d9a441"],["bdpopper","#7d9471"],["bdslice","#c96f4a"],["bdcandle","#e8a13d"]],
  layoutBias:{film:0.9,mat:0.8,edit:0.7,polar:0.4},art:["frame","#f6efdd","#b9975b","#c96f4a","#7d9471",2],
  dividers:["年年有今日","岁岁有今朝","又翻过一页","时光慢慢走","老朋友都在","下一岁见"],
  albumTitle:"{name} · 岁岁年年",
@@ -4663,7 +4696,7 @@ var NEW_THEMES={
 "bd-party":{name:"热热闹闹的派对",desc:"糖果彩带 · 朋友围着你",sw:"linear-gradient(160deg,#fdeef2 40%,#e86a92)",cover:1,
  fonts:["kuaile","huangyou","longcang"],bodyFont:"f-wenkai",
  titleStyles:["rainbow","pill","candy","sticker","pop","comic","arc","ribbon"],patterns:[5,7,1,18,14,9],tints:[1,7,4,0],
- stickers:[["balloon","#ff7a59"],["hat","#e8a13d"],["gift","#7db8dd"],["cake","#e86a92"],["note","#b39ddb"],["star","#ffc94d"],["firework","#7db8dd"],["heart","#ff8fab"]],
+ stickers:[["bdballoons","#ff7a59"],["bdhat","#e8a13d"],["bdpopper","#7db8dd"],["bdribbon","#e86a92"],["bdbox","#b39ddb"],["bdwishjar","#f2a93b"],["bdslice","#e86a92"],["bdcandle","#f2a93b"]],
  layoutBias:{duo:0.9,polar:0.8,full:0.6,split:0.4},art:["confetti","#fdeef2","#e86a92","#f2a93b","#7db8dd",4],
  dividers:["朋友都来啦","热热闹闹","笑声停不下来","派对进行时","干杯时刻","快乐存档"],
  albumTitle:"{name}的生日派对",
@@ -4671,7 +4704,7 @@ var NEW_THEMES={
 "bd-wonder":{name:"小小寿星的愿望",desc:"薄荷彩带 · 吹蜡烛许愿",sw:"linear-gradient(160deg,#e9f7f2 40%,#2fb3a6)",cover:1,
  fonts:["kuaile","huangyou","wenkai"],bodyFont:"f-wenkai",
  titleStyles:["rainbow","pill","candy","sticker","pop","arc","cloud","ribbon"],patterns:[14,7,19,1,18,6],tints:[2,1,4,7],
- stickers:[["balloon","#2fb3a6"],["star","#ffc94d"],["cake","#e86a92"],["hat","#ff8a66"],["gift","#7db8dd"],["heart","#ff8fab"],["firework","#2fb3a6"],["note","#b39ddb"]],
+ stickers:[["bdwishjar","#2fb3a6"],["bdballoons","#ff8a66"],["bdhat","#ffc94d"],["bdribbon","#2fb3a6"],["bdpopper","#e86a92"],["bdbox","#7db8dd"],["bdcandle","#f2a93b"],["bdslice","#e86a92"]],
  layoutBias:{arch:1.0,polar:0.8,duo:0.6,full:0.4},art:["confetti","#e9f7f2","#2fb3a6","#e86a92","#ffc94d",2],
  dividers:["闭上眼睛许愿","小伙伴都来啦","蜡烛吹灭啦","愿望会实现","笑声停不下来","又长大一岁"],
  albumTitle:"小小寿星{name}的愿望",
@@ -4679,7 +4712,7 @@ var NEW_THEMES={
 "bd-night":{name:"今夜为你干杯",desc:"紫罗兰派对夜 · 朋友围着大笑",sw:"linear-gradient(160deg,#f1ecfb 40%,#7a5fd0)",cover:2,
  fonts:["huangyou","kuaile","mashan"],bodyFont:"f-wenkai",
  titleStyles:["comic","extrude","ribbon","pop","stagger","sunrise","pill","halo"],patterns:[18,9,16,5,12,7],tints:[5,1,4,7],
- stickers:[["firework","#e86a92"],["star","#ffc94d"],["glass","#7a5fd0"],["cake","#ff8fab"],["heart","#e86a92"],["note","#b39ddb"],["balloon","#7a5fd0"],["gift","#f2a93b"]],
+ stickers:[["bdpopper","#7a5fd0"],["bdwishjar","#b39ddb"],["bdribbon","#e86a92"],["bdballoons","#7a5fd0"],["bdbox","#f2a93b"],["bdhat","#ff8fab"],["bdcandle","#ffc94d"],["bdslice","#ff8fab"]],
  layoutBias:{polar:1.0,full:0.8,duo:0.6,split:0.4},art:["confetti","#f1ecfb","#7a5fd0","#e86a92","#ffc94d",4],
  dividers:["今夜为你干杯","朋友都来啦","笑到深夜","新一岁热辣开场","愿望说出来","青春正当燃"],
  albumTitle:"{name}的生日夜",
@@ -5063,7 +5096,7 @@ var AGE_THEME_PATCH={
   fonts:["mashan","xiaowei","wenkai"],bodyFont:"f-notoserif",
   titleStyles:["seal","stamp","brush","chapter","double","frame2","serifsp","ink"],
   patterns:[33,28,29,12,9,5],tints:[4,0,7,1],
-  stickers:[["peach","#e88ca5"],["lantern","#c0392b"],["cake","#e86a92"],["house","#c96f4a"],["heart","#c0392b"],["flower","#e86a92"],["sun","#f2a93b"],["gift","#c0392b"]],
+  stickers:[["bdbox","#c0392b"],["bdballoons","#e86a92"],["bdribbon","#c0392b"],["bdhat","#e8c268"],["bdpopper","#c0392b"],["bdwishjar","#e8c268"],["bdslice","#e86a92"],["bdcandle","#f2a93b"]],
   layoutBias:{mat:1.0,arch:0.7,polar:0.4,duo:0.2,full:-1,film:-1},
   art:["peachpine","#fdf0d8","#c0392b","#e8c268","#3d8a5a",1],
   dividers:["福星高照","儿孙绕膝","年年有今日","笑口常开","福气满屋","岁岁有今朝"],
@@ -5215,7 +5248,7 @@ baby:{id:"baby",name:"宝宝",roles:["宝宝","爸爸","妈妈","爷爷","奶奶
 birthday:{id:"birthday",name:"生日",roles:["寿星","家人","朋友","同事","同学","路人"],
  hero:"寿星",heroGuessLabel:"出镜最多，文案里先按「寿星」写",defaultName:"寿星",
  titlePh:"比如：生日派对",
- panelSub2:"为寿星选一种主题——按年龄分好了：儿童少年小伙伴派对、青年朋友庆生、中年老友聚餐、长辈儿孙围寿大字。每张卡就是封面样张，照片装进主题相框，配色、背景、贴纸、艺术字都在上面，生成后整本跟它统一，也能换。",
+ panelSub2:"为寿星选一种主题——按年龄分好了：儿童少年小伙伴派对、青年朋友庆生、中年老友聚餐、长辈儿孙围寿大字。每张卡就是封面样张，照片装进主题相框，配色、背景、贴纸、艺术字都在上面，生成后整本跟它统一，也能换。册尾还留了许愿页和祝福留言墙，打印出来可以手写；照片拍摄日期跨度够的话，还会有一页往年对比。",
  uploadSub:"点这里一次选很多张，蛋糕、合影、吹蜡烛的都放进来",
  scenes:["日常","生日","聚会","吃饭","出门","合影"],groupScene:"合影",
  beautyRoles:["寿星","家人","朋友","同事","同学"],beautyNote:"只修已确认的大面部，未确认和路人不动",
@@ -5647,6 +5680,122 @@ function gradTimelinePageHTML(pageNo){
     '<h2 class="f-wenkai">这一程的时间线</h2>'+
     '<p class="gr-sub">日期来自照片本身。横线留给你写下那天发生了什么，记不清的就空着。</p>'+
     '<div class="gr-rule"></div><div class="gr-tl">'+items+'</div>'+
+    '<div class="pnum">— '+pageNo+' —</div></div>';
+}
+
+/* 生日方向册尾三页(原创文案):祝福留言墙/许愿页不借照片、格线浅淡供打印手写;
+   往年对比证据门控,只用真实EXIF日期。句首提示只是开头,条件式,不预设关系/年龄/职业/地点 */
+function bdAgeGroup(){
+  var t=currentTheme();
+  if(t.readLarge||t.age==="长辈")return "elder";
+  if(t.age==="儿童少年")return "kid";
+  if(t.age==="中年")return "mid";
+  return "youth";
+}
+function bdStickerColor(kind,fallback){
+  var st=currentTheme().stickers||[];
+  for(var i=0;i<st.length;i++)if(st[i][0]===kind)return st[i][1];
+  return fallback;
+}
+var BD_WALL_STARTERS={
+ kid:["我记得有一次你……","你笑起来的时候……","最佩服你的一点是……","和你一起玩的时候……",
+  "有一次你帮了我……","下次一起……","希望你新的一岁……","想对你说的一句话是……"],
+ youth:["我记得有一次你……","最佩服你的一点是……","和你一起经历过……","有件事一直想谢谢你……",
+  "下次一起……","这一年里，你……","希望新的一岁，你……","想留给你的话是……"],
+ mid:["我记得有一次你……","最佩服你的一点是……","和你一起经历过……","有件事一直想谢谢你……",
+  "下次一起……","这些年里，你……","希望新的一岁，你……","想留给你的话是……"],
+ elder:["我记得有一次您……","最佩服您的一点是……","和您一起的时候……","有件事一直想谢谢您……",
+  "愿您往后……"]
+};
+function bdWallPageHTML(pageNo){
+  var g=bdAgeGroup(),elder=g==="elder";
+  var pool=BD_WALL_STARTERS[g]||BD_WALL_STARTERS.youth;
+  var off={"bd-party":0,"bd-wonder":2,"bd-shine":1,"bd-night":3,"bd-years":0,"bd-wish":0}[currentTheme().id]||0;
+  var n=elder?Math.min(5,pool.length):6;
+  var starters=[];
+  for(var i=0;i<n;i++)starters.push(pool[(off+i)%pool.length]);
+  var boxes=starters.map(function(t){
+    return '<div class="gr-box"><div class="gr-starter f-wenkai">'+esc(t)+'</div>'+
+      '<div class="gr-lines" aria-hidden="true"><i></i><i></i></div>'+
+      '<div class="gr-signline">署名 <i></i></div></div>';
+  }).join("");
+  var sub=elder
+    ?"把想说的话慢慢写在这里，签上名字。写一件具体的小事，比一句祝福更值得留下来。"
+    :g==="kid"
+    ?"把想说的话写在这里，签上你的名字。写一件具体的小事，比只说一句生日快乐更值得留下来。"
+    :"写一件具体的小事，比一句泛泛的祝福更值得留下来。顺着每一格的第一句往下写，签上名字。";
+  return '<div class="page gr-write bd-write bd-wall'+(elder?" bd-elder":"")+themeClass()+'">'+
+    sticker("bdslice",bdStickerColor("bdslice","#e86a92"),elder?52:46,"top:20px;right:22px;transform:rotate(8deg)")+
+    '<h2 class="f-wenkai">祝福留言墙</h2>'+
+    '<p class="gr-sub">'+esc(sub)+'</p>'+
+    '<div class="gr-rule"></div><div class="gr-boxes">'+boxes+'</div>'+
+    '<div class="pnum">— '+pageNo+' —</div></div>';
+}
+function bdWishPageHTML(pageNo){
+  var g=bdAgeGroup(),elder=g==="elder";
+  var title=g==="kid"?"许个愿":elder?"心愿":"新一岁的愿望";
+  var guide=g==="kid"
+    ?"闭上眼睛想一想，把愿望写下来。写下来的愿望，更容易被记住，也更容易实现。"
+    :elder
+    ?"把心愿慢慢写下来，不急。一笔一画写在这里，明年翻回来，看看实现了多少。"
+    :g==="mid"
+    ?"愿望不必说给所有人听。写在这一页，留给明年的自己对答案。"
+    :"新的一岁，先把愿望写下来。写在这里，明年翻回来看看实现了多少。";
+  var qs=g==="kid"
+    ?["今年最想实现的一个愿望是……","最想和谁一起去玩、去做什么……","想对明年的自己说……"]
+    :elder
+    ?["今年最想实现的心愿是……","想和谁一起慢慢过……","想留给明年的一句话是……"]
+    :["今年最想实现的是……","想和谁一起完成它……","想留给明年的自己一句话……"];
+  var blocks=qs.map(function(t){
+    return '<div class="bd-q"><p class="f-wenkai">'+esc(t)+'</p><i aria-hidden="true"></i></div>';
+  }).join("");
+  return '<div class="page gr-write bd-write bd-wish'+(elder?" bd-elder":"")+themeClass()+'">'+
+    sticker("bdcandle",bdStickerColor("bdcandle","#f2a93b"),elder?56:48,"top:20px;right:22px;transform:rotate(6deg)")+
+    '<h2 class="f-wenkai">'+esc(title)+'</h2>'+
+    '<p class="bd-guide f-wenkai">'+esc(guide)+'</p>'+
+    '<div class="gr-rule"></div>'+blocks+
+    '<div class="bd-blank" aria-hidden="true">'+
+      sticker("bdwishjar",bdStickerColor("bdwishjar","#f2a93b"),elder?64:54,"bottom:6px;right:4px;transform:rotate(-6deg)")+
+    '</div>'+
+    '<div class="pnum">— '+pageNo+' —</div></div>';
+}
+/* 往年对比(证据门控):仅当照片带真实EXIF日期、跨度>=300天、且最早与最近是两张不同照片时生成;
+   条件不够整页不出现。从全部照片里选真实最早/最近两张,对比页用这两张,封面与内页都不再重复用,全册不重复借图 */
+function bdComparePick(){
+  if(currentAudience!=="birthday"||photos.length<3)return null;
+  var ex=[];
+  photos.forEach(function(p,i){
+    if(p.date&&p.dateSrc==="exif")ex.push({i:i,date:p.date});
+  });
+  if(ex.length<2)return null;
+  var first=ex[0],last=ex[0];
+  ex.forEach(function(x){
+    if(x.date<first.date)first=x;
+    if(x.date>last.date)last=x;
+  });
+  if(first.i===last.i)return null;
+  var days=daysBetween(first.date,last.date);
+  if(days<300)return null;
+  return {a:first.i,b:last.i,days:days};
+}
+function bdComparePageHTML(pageNo,pick){
+  var elder=bdAgeGroup()==="elder";
+  var pa=photos[pick.a],pb=photos[pick.b];
+  var approx=pick.days>=550
+    ?"约 "+(Math.round(pick.days/365.25*10)/10).toString().replace(/\.0$/,"")+" 年"
+    :"约 "+Math.max(1,Math.round(pick.days/30.44))+" 个月";
+  function fig(p,idx){
+    return '<figure><div class="bd-ph"><img src="'+p.src+'" alt="" data-photo-idx="'+idx+'"></div>'+
+      '<figcaption>'+esc(fmtDate(p.date))+'</figcaption></figure>';
+  }
+  return '<div class="page gr-write bd-write bd-compare'+(elder?" bd-elder":"")+themeClass()+'">'+
+    sticker("bdribbon",bdStickerColor("bdribbon","#e86a92"),44,"top:20px;right:22px;transform:rotate(8deg)")+
+    '<h2 class="f-wenkai">那时与后来</h2>'+
+    '<p class="gr-sub">两张照片的拍摄日期来自照片本身，整图都在，没有裁掉谁。</p>'+
+    '<div class="gr-rule"></div>'+
+    '<div class="bd-pair">'+fig(pa,pick.a)+fig(pb,pick.b)+'</div>'+
+    '<div class="bd-span">相隔 '+pick.days+' 天 · '+approx+'</div>'+
+    '<div class="bd-story f-wenkai">这中间的故事，写在这里：<i aria-hidden="true"></i><i aria-hidden="true"></i></div>'+
     '<div class="pnum">— '+pageNo+' —</div></div>';
 }
 
@@ -6916,6 +7065,14 @@ function sticker(kind,color,size,style){
     grspark:'<path d="M24 3c1.8 11 5 16.5 17 19-12 2.5-15.2 8-17 19C22.2 30 19 24.5 7 22c12-2.5 15.2-8 17-19z"/><path d="M39 33c.8 4.6 2.2 7 7 8-4.8 1-6.2 3.4-7 8-.8-4.6-2.2-7-7-8 4.8-1 6.2-3.4 7-8z" fill="#f2a93b"/><circle cx="10" cy="38" r="2.6" fill="#ffc94d"/>',
     grmail:'<rect x="5" y="13" width="38" height="26" rx="4" fill="#fffaf0" stroke="'+color+'" stroke-width="3"/><path d="M7 16l17 13 17-13" fill="none" stroke="'+color+'" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M24 35c-3.6-2.9-5-4.8-4-7 .8-1.7 3-1.9 4-.4 1-1.5 3.2-1.3 4 .4 1 2.2-.4 4.1-4 7z" fill="#e86a92"/>',
     grpack:'<path d="M14 17a10 10 0 0 1 20 0v23a4 4 0 0 1-4 4H18a4 4 0 0 1-4-4z"/><path d="M19 17v-3a5 5 0 0 1 10 0v3" fill="none" stroke="'+color+'" stroke-width="3.6"/><rect x="18" y="27" width="12" height="11" rx="3" fill="#fffaf0" fill-opacity=".92"/><path d="M14 23h20" stroke="#ffffff" stroke-width="3" opacity=".75"/><path d="M24 32.8c-2.4-1.9-3.3-3.2-2.7-4.7.6-1.2 2-1.3 2.7-.3.7-1 2.1-.9 2.7.3.6 1.5-.3 2.8-2.7 4.7z" fill="#e86a92"/>',
+    bdcandle:'<ellipse cx="24" cy="44" rx="11" ry="3" fill-opacity=".5"/><rect x="19" y="20" width="10" height="23" rx="2.5"/><path d="M19 27l10-4v4.4l-10 4zM19 35l10-4v4.4l-10 4z" fill="#ffffff" fill-opacity=".8"/><path d="M24 20v-3" stroke="#8a5a3b" stroke-width="2.2" stroke-linecap="round"/><path d="M24 3c4.4 5.2 4.4 9.6 0 13.4-4.4-3.8-4.4-8.2 0-13.4z" fill="#f2a93b"/><path d="M24 8.6c1.9 2.4 1.9 4.5 0 6.6-1.9-2.1-1.9-4.2 0-6.6z" fill="#ffe9a8"/><circle cx="10" cy="12" r="2" fill="#ffc94d"/><circle cx="38" cy="10" r="1.7" fill="#ffc94d"/><circle cx="36" cy="24" r="1.5" fill="#ffc94d"/>',
+    bdballoons:'<path d="M13 27c2 6 6 9 10 13M35 27c-2 6-6 9-10 13M24 24v16" fill="none" stroke="#8a7a68" stroke-width="1.9" stroke-linecap="round"/><ellipse cx="13" cy="18" rx="8.6" ry="10.4" fill="#ff9fb2"/><ellipse cx="35" cy="18" rx="8.6" ry="10.4" fill="#7db8dd"/><ellipse cx="24" cy="14.5" rx="9.6" ry="11.6"/><path d="M20.5 7.5a6 8 0 0 1 3-3.4M10.5 11.5a5.4 7 0 0 1 2.6-3M32.5 11.5a5.4 7 0 0 1 2.6-3" fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" opacity=".85"/><path d="M21.4 41h5.2l-2.6 4z"/>',
+    bdribbon:'<path d="M10 4c9 5-3 10 5 15s-3 10 5 15" fill="none" stroke="'+color+'" stroke-width="5.2" stroke-linecap="round"/><path d="M30 4c9 5-3 10 5 15s-3 10 5 15" fill="none" stroke="#ffc94d" stroke-width="5.2" stroke-linecap="round" opacity=".9"/><path d="M20 36c6 3 2 6 6 9" fill="none" stroke="'+color+'" stroke-width="4.4" stroke-linecap="round" opacity=".65"/><circle cx="7" cy="30" r="2.2" fill="#7db8dd"/><circle cx="42" cy="8" r="2.2" fill="#e86a92"/><circle cx="40" cy="40" r="2" fill="#6fc79a"/><circle cx="12" cy="43" r="1.8" fill="#f2a93b"/>',
+    bdbox:'<rect x="8" y="21" width="32" height="22" rx="3"/><rect x="5.5" y="14.5" width="37" height="8" rx="3" fill-opacity=".78"/><rect x="21.2" y="14.5" width="5.6" height="28.5" fill="#fff3d6"/><path d="M8 32h32" stroke="#ffffff" stroke-width="2.6" opacity=".55"/><path d="M24 14.5c-6.4 0-10.4-2.4-10.4-5.8 0-3 2.8-4.9 5.7-3.9C21.9 5.8 24 9.6 24 14.5zm0 0c6.4 0 10.4-2.4 10.4-5.8 0-3-2.8-4.9-5.7-3.9C26.1 5.8 24 9.6 24 14.5z"/><circle cx="36.5" cy="37" r="4.6" fill="#fffaf0"/><path d="M36.5 39.6c-2-1.6-2.8-2.7-2.3-4 .5-1 1.7-1.1 2.3-.3.6-.8 1.8-.7 2.3.3.5 1.3-.3 2.4-2.3 4z" fill="#e86a92"/>',
+    bdhat:'<path d="M24 5l12.5 31h-25z"/><circle cx="24" cy="19" r="2.6" fill="#ffffff" fill-opacity=".85"/><circle cx="19.4" cy="27" r="2.2" fill="#ffffff" fill-opacity=".85"/><circle cx="28.6" cy="27" r="2.2" fill="#ffffff" fill-opacity=".85"/><circle cx="24" cy="33" r="2" fill="#ffc94d"/><circle cx="24" cy="5.5" r="4.8" fill="#ffc94d"/><path d="M8.5 38.5c5-3 10.5 3 15.5 0s10.5 3 15.5 0v4.6c-5 3-10.5-3-15.5 0s-10.5-3-15.5 0z" fill-opacity=".8"/>',
+    bdwishjar:'<rect x="17" y="5" width="14" height="6" rx="2.4" fill="#d9a066"/><path d="M15 13h18l2.6 5.4V38a6 6 0 0 1-6 6H18.4a6 6 0 0 1-6-6V18.4z" fill="#fffaf0" stroke="'+color+'" stroke-width="3" stroke-linejoin="round"/><path d="M24 21l2.5 5.4 5.9.7-4.4 4 1.2 5.8L24 34l-5.2 2.9L20 31.1l-4.4-4 5.9-.7z" fill="#ffc94d"/><circle cx="17.5" cy="24" r="1.6" fill="#ff9fb2"/><circle cx="31" cy="38" r="1.5" fill="#7db8dd"/><path d="M16.5 18v18" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round" opacity=".8"/>',
+    bdslice:'<ellipse cx="24" cy="42.5" rx="17" ry="3.2" fill-opacity=".45"/><path d="M7 15l34 8-4 17H11z"/><path d="M8.6 23.4l31.2 7.4-.9 4-29.4-7z" fill="#ffffff" fill-opacity=".8"/><path d="M7 15l34 8-1 4.4-32-7.6z" fill="#fff3d6"/><circle cx="15" cy="13" r="4.4" fill="#d94f6a"/><path d="M15 9.4c.8-2.6 3-4.2 5.6-4.6" fill="none" stroke="#5da97c" stroke-width="2.2" stroke-linecap="round"/><circle cx="13.4" cy="11.4" r="1.4" fill="#ffffff" fill-opacity=".85"/>',
+    bdpopper:'<path d="M14 44L26 24l10 6L24 46z"/><path d="M26 24l10 6-2.6 4.4-10-6z" fill="#ffffff" fill-opacity=".7"/><path d="M17.4 38.6l9.4 5.6" stroke="#ffffff" stroke-width="2.6" opacity=".6"/><g stroke="#f2a93b" stroke-width="3" stroke-linecap="round"><path d="M31 20L27 9M36 22l3-11M29 18L19 11"/></g><circle cx="25" cy="6" r="2.6" fill="#e86a92"/><circle cx="41" cy="8" r="2.4" fill="#7db8dd"/><circle cx="15" cy="9" r="2.2" fill="#6fc79a"/><path d="M37 14l1.4 3 3.2.4-2.4 2.2.7 3.1-2.9-1.6-2.8 1.6.6-3.1-2.4-2.2 3.2-.4z" fill="#ffc94d"/>',
   };
   var inner=paths[kind]||paths.star;
    
@@ -7057,12 +7214,13 @@ function layoutPhotoFrame(layout){
 function layoutAspect(layout){
   return{full:3/4.1,polar:4/3.8,split:1.2,arch:3/3.5,duo:4/3.4,edit:4/3.7,mat:4/3.6,film:4/3.1,breath:1.15}[layout]||1;
 }
-function stickersFor(p,layout,idx,p2){
+var BD_CAKE_KINDS={cake:1,candle:1,bdslice:1,bdcandle:1};
+function stickersFor(p,layout,idx,p2,seq){
   var ev=null;
   try{ev=photoEvidence(p,idx||0)}catch(e){}
   var set;
   var aud=currentAudience;
-  if(aud!=="baby"&&aud!=="pet"&&aud!=="graduation")return "";
+  if(aud!=="baby"&&aud!=="pet"&&aud!=="graduation"&&aud!=="birthday")return "";
   var pi=((idx||0)%8+8)%8;
   var sp=(ev&&ev.clsSet)?(ev.clsSet.cat?"cat":ev.clsSet.dog?"dog":null):null;
   function speciesOK(kind){
@@ -7071,7 +7229,20 @@ function stickersFor(p,layout,idx,p2){
     if(kind==="fish"&&aud==="pet")return sp==="cat";
     return true;
   }
-  if(aud==="graduation"){
+  if(aud==="birthday"){
+    /* 生日内页:每页至多2个;主贴纸按页序轮换,相邻不重复;
+       蛋糕/蜡烛类只在识别到蛋糕或食物证据时出现,不凭贴纸编造照片内容 */
+    var bpool=(currentTheme().stickers||[]).filter(function(k){return !BD_CAKE_KINDS[k[0]]});
+    if(!bpool.length)bpool=[["bdballoons","#ff7a59"],["bdribbon","#e86a92"]];
+    var bseq=(typeof seq==="number"?seq:(idx||0));
+    var bi0=((bseq%bpool.length)+bpool.length)%bpool.length;
+    if(ev&&(ev.cake||ev.food)){
+      var cakeSet=(currentTheme().stickers||[]).filter(function(k){return k[0]==="bdslice"||k[0]==="bdcandle"});
+      if(cakeSet.length<2)cakeSet=[["bdslice","#e86a92"],["bdcandle","#f2a93b"]];
+      cakeSet=cakeSet.slice().sort(function(a,b){return a[0]<b[0]?-1:1});
+      set=[cakeSet[((bseq%2)+2)%2],bpool[bi0]];
+    }else set=[bpool[bi0],bpool[(bi0+3)%bpool.length]];
+  } else if(aud==="graduation"){
     var gpool=(currentTheme().stickers||[]).slice();
     if(!gpool.length)return "";
     var gi0=((idx||0)%gpool.length+gpool.length)%gpool.length;
@@ -7170,7 +7341,7 @@ function stickersFor(p,layout,idx,p2){
     out+=sticker(set[1][0],set[1][1],pet?26:30,c2.css+";transform:rotate("+a2+"deg)");
     used.push(c2);
   }
-  if(!pet&&aud!=="graduation"){
+  if(!pet&&aud!=="graduation"&&aud!=="birthday"){
     var th2=(typeof currentTheme==="function")?currentTheme():null;
     var sig=null;
     if(th2&&th2.stickers)for(var si=0;si<th2.stickers.length;si++){
@@ -10218,9 +10389,10 @@ function babyCrop(){
   var hero=persons.filter(function(x){return x.role===heroRole()})[0];
   return hero?hero.crop:(photos[0]?photos[0].src:"");
 }
-function coverIndex(){
+function coverIndex(exclude){
   var best=-1e9,idx=0;
   photos.forEach(function(p,i){
+    if(exclude&&exclude[i])return;
     var faces=(p.faces||[]).filter(function(f){return !f.ignored&&!f.tiny});
     var smile=faces.length?Math.max.apply(null,faces.map(function(f){return smileRatio(p,f)})):0;
     var score=Math.min(faces.length,4)*0.5+(smile>=1.32?1.6:smile>=1.2?0.5:0);
@@ -10344,7 +10516,7 @@ function focalStyle(p,containerAspect,targetX,targetY,role,objCls){
 function photoPageHTML(p,idx,layout,p2,idx2,pageNo,oralQ,gradQ){
    
   if(layout==="full"&&!fullCaptionPos(p))layout="split";
-  var st=stickersFor(p,layout,idx,p2),num='<div class="pnum">— '+pageNo+' —</div>';
+  var st=stickersFor(p,layout,idx,p2,pageNo),num='<div class="pnum">— '+pageNo+' —</div>';
   var accent=accentForPage(p,idx,layout==="duo"?p2:null,idx2);
   var treat=photoTreatment(p,idx,layout==="full"||layout==="film");
   var thTints=currentTheme().tints||[0,1,2,3];
@@ -10570,7 +10742,9 @@ function buildPages(forExport){
   var dated=photos.filter(function(p){return p.date}).map(function(p){return p.date}).sort();
   var range=dated.length?(fmtDate(dated[0])+(dated.length>1?" — "+fmtDate(dated[dated.length-1]):"")):"按选择顺序记录";
   var year=dated.length?dated[0].slice(0,4):"";
-  var ci=coverIndex(),cover=photos[ci];
+  var bdCompare=bdComparePick();
+  var ci=bdCompare?coverIndex((function(){var e={};e[bdCompare.a]=1;e[bdCompare.b]=1;return e})()):coverIndex(),
+    cover=photos[ci];
   var out=[],pageNo=1;
    
   var cast={};photos.forEach(function(p){p.people.forEach(function(n){cast[n]=1})});
@@ -10582,6 +10756,7 @@ function buildPages(forExport){
   out.push({type:"spine",html:spineHTML(bookCtx)});
   lastTitleFont=coverStyle().font;lastTitleStyle=null;  
   var inner=photos.map(function(p,i){return i}).filter(function(i){return photos.length===1?false:i!==ci});
+  if(bdCompare)inner=inner.filter(function(i){return i!==bdCompare.a&&i!==bdCompare.b});
   var used={},prev=null,layoutHist=[],gamePos=0,photoPages=0,lastPhotoIdx=-1,lastDuoAt=-99;
   var gamesInserted=0,lastGameFamily="";  
   var specs=gamesEnabled()?gameSpecs.slice():[];  
@@ -10614,6 +10789,8 @@ function buildPages(forExport){
       dividerAts.splice(dividerAts.indexOf(photoPages),1);
       var dFont=pickTitleFont(dividerN%2?"poetic":"chapter",null,dividerN+2);lastTitleStyle=null;
       var dSt=currentTheme().stickers;
+      if(currentAudience==="birthday")
+        dSt=dSt.filter(function(k){return !BD_CAKE_KINDS[k[0]]});
       var dStickers=currentTheme().img?"":  
         sticker(dSt[dividerN%dSt.length][0],dSt[dividerN%dSt.length][1],46,"top:24px;left:26px;transform:rotate(-6deg)")+
         sticker(dSt[(dividerN+3)%dSt.length][0],dSt[(dividerN+3)%dSt.length][1],42,"top:28px;right:28px;transform:rotate(8deg)");
@@ -10720,6 +10897,17 @@ function buildPages(forExport){
     out.push({type:"slowtalk",pageNo:++pageNo,oralQs:slowQs,
       html:slowTalkPageHTML(pageNo,forExport,slowQs)});
    
+  if(currentAudience==="birthday"){
+    if(bdCompare)out.push({type:"bdcompare",pageNo:++pageNo,
+      text:"那时与后来。"+fmtDate(photos[bdCompare.a].date)+"，和"+fmtDate(photos[bdCompare.b].date)+"，相隔 "+bdCompare.days+" 天。",
+      html:bdComparePageHTML(pageNo,bdCompare)});
+    out.push({type:"bdwish",pageNo:++pageNo,
+      text:"许愿页。今年最想实现的是什么，想和谁一起，想留给明年的自己一句话，写在横线上。",
+      html:bdWishPageHTML(pageNo)});
+    out.push({type:"bdwall",pageNo:++pageNo,
+      text:"祝福留言墙。把想说的话写在每一格里，签上名字。",
+      html:bdWallPageHTML(pageNo)});
+  }
   var msg=messageText||defaultMessage();
   out.push({type:"message",pageNo:++pageNo,html:'<div class="page msgpage pat'+patternFor(3)+themeClass()+'">'+
     (currentTheme().img?"":sticker(currentTheme().stickers[0][0],currentTheme().stickers[0][1],40,"bottom:52px;right:24px;transform:rotate(10deg)"))+
@@ -11705,7 +11893,8 @@ function renderPrintCheck(force){
     sum+="另有 "+n.unknown+" 张没查到尺寸，没算进上面。";
   var typeNames=[["cover","封面"],["spine","书脊页"],["photo","照片页"],["divider","章节页"],
     ["game","游戏页"],["stars","星星页"],["speak","说话页"],["slowtalk","口述页"],
-    ["message","寄语页"],["gradtimeline","时间线页"],["gradsign","签名页"],["gradfuture","未来页"],["back","封底"]];
+    ["message","寄语页"],["gradtimeline","时间线页"],["gradsign","签名页"],["gradfuture","未来页"],
+    ["bdcompare","往年对比页"],["bdwish","许愿页"],["bdwall","留言墙页"],["back","封底"]];
   var typeCount={};
   pages.forEach(function(pg){typeCount[pg.type]=(typeCount[pg.type]||0)+1});
   var parts=[];
@@ -11871,7 +12060,7 @@ function showPage(){
   $("shuffleBtn").style.display=t==="photo"?"":"none";
   $("editBtn").style.display=(t==="photo"||t==="message")?"":"none";
   $("editBtn").textContent=t==="message"?"写寄语":"改文案";
-  $("readBtn").style.display=(t==="photo"||t==="back"||t==="message"||t==="divider"||t==="speak"||t==="stars"||t==="slowtalk")?"":"none";
+  $("readBtn").style.display=(t==="photo"||t==="back"||t==="message"||t==="divider"||t==="speak"||t==="stars"||t==="slowtalk"||t==="bdcompare"||t==="bdwish"||t==="bdwall")?"":"none";
   if(t==="game")wireGame(pages[cur]);
   if(t==="stars")wireStars(pages[cur]);
   if(t==="speak")wireSpeakPage();
@@ -12025,6 +12214,7 @@ $("readBtn").addEventListener("click",function(){
   else if(t==="divider")text=(pages[cur].text||"")+(userBlessText()?"。"+userBlessText():"");
   else if(t==="speak")text=currentPrompt||speakPrompts()[0];
   else if(t==="stars")text="星星收集。宝宝每找到一个答案，就涂一颗星星。";
+  else if(t==="bdcompare"||t==="bdwish"||t==="bdwall")text=pages[cur].text||"";
   else text=currentLine().backH.replace(/<br>/g,"")+"。"+currentLine().backP.replace(/<br>/g,"").split("{name}").join(babyName());
   speakText(text);
 });
@@ -12132,9 +12322,9 @@ var THEME_CARD_SPEC={
  warm:["polar",0,"2,4,5",5],tender:["arch",0,"0,1,3",4],
 growth:["edit",0,"6,2,0",3],manyue:["circle",0,"4,1,2",12],
 baitian:["duo",1,"3,4,6",1],zhousui:["full",0,"2,4,5",9],
- "bd-party":["duo",0,"0,1,4",7],"bd-wonder":["arch",0,"2,0,3",14],
-"bd-shine":["full",0,"1,6,4",18],"bd-night":["polar",0,"0,1,3",9],
-"bd-years":["film",0,"4,3,1",12],"bd-wish":["mat",1,"0,1,2",33],
+ "bd-party":["duo",0,"0,1,2",7],"bd-wonder":["arch",0,"0,1,2",14],
+"bd-shine":["full",0,"0,1,2",18],"bd-night":["polar",0,"0,1,2",9],
+"bd-years":["film",0,"0,1,2",12],"bd-wish":["mat",1,"0,1,3",33],
  "cp-crush":["circle",0,"2,0,5",6],"cp-stars":["full",0,"1,0,2",16],
 "cp-laugh":["duo",0,"0,1,5",7],"cp-daily":["polar",0,"0,6,2",0],
 "cp-cozy":["edit",0,"1,0,2",10],"cp-slow":["mat",0,"3,0,5",30],
