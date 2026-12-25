@@ -1407,7 +1407,7 @@ section{margin-top:56px}
 }
 
  
-#linePicker,#themeGridUpload,#drop,#secPeople,#secDup,#book{scroll-margin-top:84px}
+#linePicker,#themeGridUpload,#drop,#secPeople,#secDup,#secOrder,#book{scroll-margin-top:84px}
 button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 @media (prefers-color-scheme:dark){
   .brand-mark svg rect{stroke:#4a4036}
@@ -2877,6 +2877,71 @@ button,input,select,textarea{font-family:inherit;letter-spacing:inherit}
 @media(max-width:640px){.drop-progress{min-height:178px}.drop-progress .dp-title{font-size:21px}}
 @media (prefers-reduced-motion:reduce){.drop-progress .face,.drop-progress .face::before,.drop-progress .face::after{animation:none}}
 
+/* ===== 第4步：照片顺序和场景 / 相似照片选项 / 挤入式拖动 / 删除动画 ===== */
+.dup-opts{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:2px 0 14px;
+  padding:12px 14px;border:1.5px dashed var(--line);border-radius:16px;background:var(--card)}
+.dup-opts .dup-opts-lab{font-size:13.5px;font-weight:700;color:var(--ink);margin-right:2px}
+.dup-opt{position:relative;border:2px solid var(--line);background:var(--bg);color:var(--ink);
+  border-radius:999px;padding:9px 18px;font-size:15px;font-weight:700;min-height:46px;
+  transition:transform .18s var(--spring),border-color .15s,background .15s,color .15s}
+.dup-opt:hover{border-color:var(--ink);transform:translateY(-1px)}
+.dup-opt:active{transform:scale(.96)}
+.dup-opt em{font-style:normal;font-size:11.5px;font-weight:700;background:var(--accent);color:#fff;
+  border-radius:999px;padding:2px 8px;margin-left:8px;vertical-align:2px}
+.dup-opt.rec{border-color:var(--accent)}
+.dup-opt.on{background:var(--accent);border-color:var(--accent);color:#fff;
+  box-shadow:0 8px 20px rgba(200,64,42,.28)}
+.dup-opt.on em{background:#fff;color:var(--accent)}
+.step-nav{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;
+  margin-top:26px;padding-top:20px;border-top:1px solid var(--line)}
+.step-nav p{color:var(--sub);font-size:14px;line-height:1.8;flex:1;min-width:220px}
+.step-nav p b{color:var(--ink)}
+.step-nav .btn{flex:none}
+.strip{grid-template-columns:repeat(auto-fill,minmax(152px,1fr));gap:14px}
+@media(max-width:560px){.strip{grid-template-columns:1fr 1fr;gap:11px}}
+.thumb-imgwrap{position:relative}
+.thumb img{touch-action:pan-y;-webkit-user-drag:none;user-select:none;-webkit-user-select:none}
+.drag-handle{position:absolute;left:6px;bottom:6px;z-index:2;background:rgba(17,17,17,.62);color:#fff;
+  border-radius:999px;padding:5px 11px;font-size:12px;font-weight:700;letter-spacing:.04em;
+  cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;backdrop-filter:blur(2px)}
+.drag-handle:active{cursor:grabbing}
+.thumb.shift{transition:transform .28s var(--ease)}
+.thumb.drag-src{opacity:.32;border-style:dashed;border-color:var(--accent)}
+.thumb.drag-src .drag-handle{display:none}
+.drag-clone{position:fixed;z-index:999;pointer-events:none;margin:0;
+  box-shadow:0 22px 44px rgba(0,0,0,.38);transform:rotate(-2deg) scale(1.03);border-color:var(--accent)}
+.thumb:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+@keyframes delWiggle{0%,100%{transform:rotate(0) scale(1)}25%{transform:rotate(-14deg) scale(1.12)}
+  55%{transform:rotate(12deg) scale(1.12)}80%{transform:rotate(-6deg) scale(1.06)}}
+.thumb .del:hover,.thumb .del:focus-visible,.pm-del:hover,.pm-del:focus-visible{
+  animation:delWiggle .45s var(--ease);background:var(--accent)}
+@keyframes thumbOut{0%{transform:scale(1) rotate(0);opacity:1}
+  35%{transform:scale(1.04) rotate(1.6deg);opacity:1}
+  100%{transform:scale(.55) rotate(-4deg);opacity:0}}
+.thumb.deleting{animation:thumbOut .36s var(--ease) forwards;pointer-events:none}
+.scene-custom{display:flex;gap:6px}
+.scene-custom input{flex:1;min-width:0;border:1px dashed var(--line);background:var(--bg);color:var(--ink);
+  border-radius:999px;padding:8px 12px;font-size:13px;min-height:42px;outline:none;font-family:inherit}
+.scene-custom input:focus{border-color:var(--accent);border-style:solid}
+.scene-custom button{flex:none;border:1px solid var(--line);background:var(--card);color:var(--ink);
+  border-radius:999px;padding:8px 13px;font-size:13px;font-weight:700;min-height:42px}
+.scene-custom button:active{transform:scale(.95)}
+.thumb select{font-size:13.5px;color:var(--ink);font-weight:600}
+.add-tile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;
+  border:2px dashed var(--line);border-radius:16px;background:var(--card);color:var(--sub);
+  min-height:190px;font-size:15px;font-weight:700;padding:18px 10px;text-align:center;line-height:1.6;
+  transition:border-color .15s,color .15s,transform .18s var(--spring)}
+.add-tile:hover{border-color:var(--accent);color:var(--accent)}
+.add-tile:active{transform:scale(.97)}
+.add-tile .add-plus{font-size:34px;line-height:1;color:var(--accent);font-weight:400}
+.add-tile small{font-weight:400;font-size:12.5px}
+@media (prefers-reduced-motion:reduce){
+  .thumb .del:hover,.thumb .del:focus-visible,.pm-del:hover,.pm-del:focus-visible{animation:none}
+  .thumb.deleting{animation:none;opacity:.35}
+  .thumb.shift{transition:none}
+  .dup-opt:hover{transform:none}
+}
+
 </style>
 </head>
 <body>
@@ -2919,9 +2984,10 @@ button,input,select,textarea{font-family:inherit;letter-spacing:inherit}
       </div>
       <div class="steps post-steps" id="postSteps" hidden>
         <div class="step on" id="st1"><b>1</b>选择照片</div>
-        <div class="step" id="st2"><b>2</b>确认分组</div>
+        <div class="step" id="st2"><b>2</b>确认谁是谁</div>
         <div class="step" id="stDup"><b>3</b>挑重复照片</div>
-        <div class="step" id="st3"><b>4</b>成册下载</div>
+        <div class="step" id="stOrder"><b>4</b>照片顺序和场景</div>
+        <div class="step" id="st3"><b>5</b>成册下载</div>
       </div>
 
       <div class="again-bar" id="againBar" hidden>
@@ -2952,7 +3018,7 @@ button,input,select,textarea{font-family:inherit;letter-spacing:inherit}
           <li><b>建议按拍摄先后顺序选</b>：排版会顺着时间讲故事，前后不跳；带拍摄日期的会自动按日期排好。</li>
           <li><b>建议一次选 40–50 张</b>，正好配 40 页左右；<b>最少 30 张起，最多 70 张</b>——太少撑不起一本 40 页的册子，照片多时会自动多用一页两张的版式排，不会太挤。选完还能继续添加、也能删掉不想要的。</li>
           <li><b>正脸清楚的认人更准</b>：侧脸、背影、太小太糊的可能认不出来，可以多放几张正脸照帮它认。</li>
-          <li>选完<b>自动认人分组</b>、<b>排查重复太像的照片</b>（不会直接删，由你挑去留）；确认谁是谁后，<b>自动排版成册</b>。</li>
+          <li>选完<b>自动认人分组</b>：先确认谁是谁，再<b>挑重复太像的照片</b>（不会直接删，由你挑去留），然后排照片顺序、定场景，最后<b>自动排版成册</b>。</li>
         </ul>
         <div class="drop" id="drop" role="button" tabindex="0" aria-label="选择本机照片">
           <div class="drop-idle" id="dropIdle">
@@ -2982,14 +3048,19 @@ button,input,select,textarea{font-family:inherit;letter-spacing:inherit}
 
   </section>
   <section id="secPeople" style="display:none">
-    <div class="sec-head"><h2>确认谁是谁</h2><span>点一下每组的叫法，猜对不用点</span></div>
+    <div class="sec-head"><h2>确认谁是谁</h2><span>这一步只确认人物，点一下每组的叫法，猜对不用点；照片顺序和场景下一步再排</span></div>
     <div id="analyzeBox"></div>
-    <div id="dupRemovedBox"></div>
     <div id="peopleBox"></div>
   </section>
   <section id="secDup" style="display:none">
-    <div class="sec-head"><h2>最后挑一下重复照片</h2><span>分组确认完了，选好去留就成册，不用重新分组</span></div>
+    <div class="sec-head"><h2>挑一下重复照片</h2><span>每组上方先选去留，推荐的排在第一个；选好再排顺序，不用重新分组</span></div>
     <div id="dupBox"></div>
+  </section>
+  <section id="secOrder" style="display:none">
+    <div class="sec-head"><h2>照片顺序和场景</h2><span>拖动照片挤到想要的位置，场景会写进文案；增删照片也在这一步</span></div>
+    <div id="analyzeBoxOrder"></div>
+    <div id="dupRemovedBox"></div>
+    <div id="orderBox"></div>
   </section>
   <section id="book">
     <div class="sec-head"><h2>你的相册做好了</h2><span>左右翻页，点照片有惊喜</span></div>
@@ -4661,7 +4732,7 @@ var qrcode = function() {
 <script>
 "use strict";
 var ROLES=["宝宝","爸爸","妈妈","爷爷","奶奶","姥姥","姥爷","其他亲戚","路人"];
-var SCENES=["日常","吃饭","睡觉","玩耍","出门","洗澡","生日","第一次","全家福"];
+var SCENES=["日常","吃饭","出门玩","玩耍","洗漱","洗澡","睡觉","串门","开心大笑","哭闹委屈","穿新衣服","生日","第一次","全家福"];
  
 var MAX_PHOTOS=70; var MIN_PHOTOS=30; /* 最少30张起做成册，建议40-50张正好配40页左右，最多70张 */
 var photos=[];   
@@ -4669,7 +4740,9 @@ var persons=[];
 var pages=[], cur=0, gameSpecs=[], messageText="";
 var userBlessing="";  
 var customRoles=[];  
-var manualOrder=false;  
+var manualOrder=false;
+var albumStep="people"; /* people=确认谁是谁 / dup=挑重复 / order=顺序和场景 / book=成册 */
+var dupReturnTo="order"; /* 挑完重复去哪：order=排顺序 / book=直接生成 */
 var analyzing=false, modelState="idle", orderSeq=0, recognitionBlocked=false;
 var importing=false, downloaded=false;
 var dupReview=null, removedDups=[], photoUidSeq=0;
@@ -5306,7 +5379,7 @@ baby:{id:"baby",name:"宝宝",roles:["宝宝","爸爸","妈妈","爷爷","奶奶
  titlePh:"比如：宝宝的第一个春天",
  panelSub2:"为宝宝选一种主题：每张卡就是这套主题的封面样张，可爱宝宝照片装进主题相框，配色、背景、贴纸、艺术字都在上面，生成后整本跟它统一，也能换。",
  uploadSub:"点这里一次选很多张，或把照片拖进来",
- scenes:["日常","吃饭","睡觉","玩耍","出门","洗澡","生日","第一次","全家福"],groupScene:"全家福",
+ scenes:["日常","吃饭","出门玩","玩耍","洗漱","洗澡","睡觉","串门","开心大笑","哭闹委屈","穿新衣服","生日","第一次","全家福"],groupScene:"全家福",
  beautyRoles:["爸爸","妈妈","爷爷","奶奶","姥姥","姥爷","外公","外婆"],beautyNote:"只修爸爸妈妈爷爷奶奶等大面部，宝宝不动",
  whoFallback:"家人",signShort:"爸爸妈妈谨记",blessCardTitle:"我们写的话",
  msgTitle:"写给{name}的话",msgFrom:"爸爸妈妈的寄语",
@@ -5331,7 +5404,7 @@ birthday:{id:"birthday",name:"生日",roles:["寿星","家人","朋友","同学"
  titlePh:"比如：生日派对",
  panelSub2:"为寿星选一种主题——按年龄分好了：儿童少年小伙伴派对、青年朋友庆生、中年老友聚餐、长辈儿孙围寿大字。每张卡就是封面样张，照片装进主题相框，配色、背景、贴纸、艺术字都在上面，生成后整本跟它统一，也能换。册尾还留了许愿页和祝福留言墙，打印出来可以手写；照片拍摄日期跨度够的话，还会有一页往年对比。",
  uploadSub:"点这里一次选很多张，蛋糕、合影、吹蜡烛的都放进来",
- scenes:["日常","生日","聚会","吃饭","出门","合影"],groupScene:"合影",
+ scenes:["日常","生日","吹蜡烛","切蛋糕","收礼物","聚会","吃饭","出门","开心大笑","合影"],groupScene:"合影",
  beautyRoles:["寿星","家人","朋友","同事","同学"],beautyNote:"只修已确认的大面部，未确认和路人不动",
  whoFallback:"大家",signShort:"家人朋友谨记",blessCardTitle:"我们写的话",
  msgTitle:"写给{name}的话",msgFrom:"家人朋友的寄语",
@@ -5350,7 +5423,7 @@ couple:{id:"couple",name:"爱情·情侣",roles:["他","她","家人","朋友","
  titlePh:"比如：我们的一百天",
  panelSub2:"为你们选一种主题——按年龄分好了：青年心动与星河、中年一起下厨、长辈执子之手大字。每张卡就是封面样张，照片装进主题相框，配色、背景、贴纸、艺术字都在上面，生成后整本跟它统一，也能换。",
  uploadSub:"点这里一次选很多张，合影、日常、旅行照都放进来",
- scenes:["日常","约会","出门","吃饭","旅行","合影"],groupScene:"合影",
+ scenes:["日常","约会","出门","吃饭","旅行","在家","开心大笑","纪念日","合影"],groupScene:"合影",
  beautyRoles:["他","她","朋友","家人"],beautyNote:"只修已确认的大面部，未确认和路人不动",
  whoFallback:"彼此",signShort:"我们俩谨记",blessCardTitle:"我们写的话",
  msgTitle:"写给我们的话",msgFrom:"我们俩的寄语",
@@ -5369,7 +5442,7 @@ travel:{id:"travel",name:"旅游",roles:["主角","同行伙伴","家人","朋�
  titlePh:"比如：去看海的那几天",
  panelSub2:"为这趟旅行选一种主题——按年龄分好了：青年在路上、青中年山海、中年带家人、长辈慢慢看世界大字。每张卡就是封面样张，人物与风景照片装进主题相框，配色、背景、贴纸、艺术字都在上面，生成后整本跟它统一，也能换。",
  uploadSub:"点这里一次选很多张，风景照、合影、美食都放进来",
- scenes:["日常","出门","风景","吃饭","合影","在路上"],groupScene:"合影",
+ scenes:["日常","在路上","风景","出门","吃饭","住宿","购物","开心大笑","合影"],groupScene:"合影",
  beautyRoles:["主角","同行伙伴","家人","朋友"],beautyNote:"只修已确认的大面部，未确认和路人不动",
  whoFallback:"同行的人",signShort:"同行的人谨记",blessCardTitle:"我们写的话",
  msgTitle:"写给这趟旅行的话",msgFrom:"同行的人的寄语",
@@ -5388,7 +5461,7 @@ graduation:{id:"graduation",name:"毕业",roles:["毕业生","同学","老师","
  titlePh:"比如：毕业季",
  panelSub2:"为毕业生选一种主题：每张卡就是这套主题的封面样张，真实照片装进主题相框，配色、背景、贴纸、艺术字都在上面，生成后整本跟它统一，也能换。册尾还留了「同窗寄语」和「给未来的自己」两页，打印出来可以手写签名。",
  uploadSub:"点这里一次选很多张，毕业照、校园、同学合影都放进来",
- scenes:["日常","毕业典礼","合影","聚会","出门","吃饭"],groupScene:"合影",
+ scenes:["日常","毕业典礼","校园","穿学位服","合影","聚会","吃饭","出门","开心大笑"],groupScene:"合影",
  beautyRoles:["毕业生","同学","老师","家人","朋友"],beautyNote:"只修已确认的大面部，未确认和路人不动",
  whoFallback:"同学老师",signShort:"同学老师谨记",blessCardTitle:"我们写的话",
  msgTitle:"写给{name}的话",msgFrom:"同学和老师的寄语",
@@ -5407,7 +5480,7 @@ longevity:{id:"longevity",name:"贺寿",roles:["寿星","儿孙","家人","其�
  titlePh:"比如：八十大寿",
  panelSub2:"为寿星选一种主题：每张卡就是这套主题的封面样张，真实照片装进主题相框，配色、背景、贴纸、艺术字都在上面，生成后整本跟它统一，也能换。",
  uploadSub:"点这里一次选很多张，寿宴、合影、切蛋糕的都放进来",
- scenes:["日常","贺寿宴","合影","吃饭","出门","全家福"],groupScene:"全家福",
+ scenes:["日常","贺寿宴","切蛋糕","合影","吃饭","在家","出门","开心大笑","全家福"],groupScene:"全家福",
  beautyRoles:["寿星","儿孙","家人","朋友"],beautyNote:"只修已确认的大面部，轻度提亮不磨掉岁月痕迹，未确认和路人不动",
  whoFallback:"儿孙",signShort:"儿孙谨记",blessCardTitle:"我们写的话",
  msgTitle:"写给{name}的话",msgFrom:"儿孙的寄语",
@@ -5426,7 +5499,7 @@ weddingday:{id:"weddingday",name:"婚礼",roles:["新郎","新娘","家人","伴
  titlePh:"比如：我们的婚礼",
  panelSub2:"为结婚那一天选一种主题：每张卡就是这套主题的封面样张，真实照片装进主题相框，配色、背景、贴纸、艺术字都在上面，生成后整本跟它统一，也能换。",
  uploadSub:"点这里一次选很多张，婚纱照、仪式、敬酒、亲友合影都放进来",
- scenes:["日常","婚礼","迎亲","敬酒","合影","出门","吃饭"],groupScene:"合影",
+ scenes:["日常","婚礼","迎亲","敬酒","切蛋糕","合影","出门","吃饭","开心大笑"],groupScene:"合影",
  beautyRoles:["新郎","新娘","伴郎","伴娘","家人","朋友"],beautyNote:"只修已确认的大面部，未确认和路人不动",
  whoFallback:"亲友",signShort:"我们谨记",blessCardTitle:"我们写的话",
  msgTitle:"写给我们的话",msgFrom:"我们俩的寄语",
@@ -5446,7 +5519,7 @@ wedding:{id:"wedding",name:"纪念日",roles:["主角","另一位主角","家人
  titlePh:"比如：我们的纪念日",
  panelSub2:"为这个纪念日选一种主题——结婚纪念、恋爱纪念、相识、入职等都行，按年龄分好了：青年烛光晚餐、青中年玫瑰、中年烟火日常、长辈金婚银婚大字。每张卡就是封面样张，生成后整本跟它统一，也能换。",
  uploadSub:"点这里一次选很多张，从起点那天到今天的照片、合影都放进来",
- scenes:["日常","纪念日","聚会","合影","出门","吃饭"],groupScene:"合影",
+ scenes:["日常","纪念日","聚会","合影","吃饭","在家","出门","旅行","开心大笑"],groupScene:"合影",
  beautyRoles:["主角","另一位主角","家人","朋友","同事"],beautyNote:"只修已确认的大面部，未确认和路人不动",
  whoFallback:"身边的人",signShort:"我们谨记",blessCardTitle:"我们写的话",
  msgTitle:"写给这个纪念日的话",msgFrom:"我们的寄语",
@@ -5465,7 +5538,7 @@ pet:{id:"pet",name:"宠物",roles:["主人","家人","朋友","其他亲戚","�
  titlePh:"比如：毛孩子的日常",
  panelSub2:"为毛孩子选一种主题：每张卡就是这套主题的封面样张，真实照片装进主题相框，配色、背景、贴纸、艺术字都在上面，生成后整本跟它统一，也能换。",
  uploadSub:"点这里一次选很多张，猫狗特写、和主人的合影都放进来",
- scenes:["日常","玩耍","出门","吃饭","睡觉","合影"],groupScene:"合影",
+ scenes:["日常","玩耍","出门","吃饭","睡觉","洗澡","调皮捣蛋","开心大笑","合影"],groupScene:"合影",
  beautyRoles:["主人","家人","朋友"],beautyNote:"只修已确认的大面部，毛孩子的脸一点不动，未确认和路人也不动",
  whoFallback:"主人",signShort:"主人谨记",blessCardTitle:"我们写的话",
  msgTitle:"写给{name}的话",msgFrom:"主人的寄语",
@@ -5484,7 +5557,7 @@ family:{id:"family",name:"回忆录",roles:["主角","家人","儿孙","其他�
  titlePh:"比如：我的人生故事",
  panelSub2:"为这本回忆录选一种主题——按年龄分好了：青年青春纪念册、中年人生半程、中老年时光里的我们、长辈口述人生大字，还带「慢慢说」口述提问。每张卡就是封面样张，照片装进主题相框，配色、背景、贴纸、艺术字都在上面，生成后整本跟它统一，也能换。",
  uploadSub:"点这里一次选很多张，老照片、合影、生活照都放进来",
- scenes:["日常","老照片","合影","聚会","出门","吃饭"],groupScene:"合影",
+ scenes:["日常","老照片","合影","聚会","吃饭","在家","工作","出门","开心大笑"],groupScene:"合影",
  beautyRoles:["主角","家人","儿孙","其他亲戚","朋友","同事","同学"],beautyNote:"只修已确认的大面部，孩子的脸一点不动，未确认和路人也不动",
  whoFallback:"家人朋友",signShort:"家人谨记",blessCardTitle:"我们写的话",
  msgTitle:"写给{name}的话",msgFrom:"家人的寄语",
@@ -6503,7 +6576,7 @@ function photoEvidence(p,idx){
   });
   var st=p.stats||null;
   var roles=Array.from(p.people||[]);
-  var manual=p.sceneManual?p.scene:null;
+  var manual=p.sceneManual?p.scene:((p.sceneConf==="high"||p.sceneConf==="mid")?p.scene:null);
   var ev={
     faces:faces,faceN:faces.length,objs:objs,clsSet:clsSet,babyFace:babyFace,
     maxFaceW:maxFaceW,smileMax:smileMax,smileN:smileN,roles:roles,manual:manual,
@@ -6523,13 +6596,14 @@ function photoEvidence(p,idx){
   };
   ev.eating=manual==="吃饭"||ev.food;
   ev.sleeping=manual==="睡觉"||(ev.bed&&ev.dim&&faces.length<=2);
-  ev.bathing=manual==="洗澡";
-  ev.birthday=["生日","贺寿宴","婚礼","纪念日"].indexOf(manual)>=0||ev.cake;
+  ev.bathing=manual==="洗澡"||manual==="洗漱";
+  ev.birthday=["生日","贺寿宴","婚礼","纪念日","吹蜡烛","切蛋糕","收礼物"].indexOf(manual)>=0||ev.cake;
   ev.first=manual==="第一次";
-  ev.special=["第一次","毕业典礼","婚礼","纪念日","贺寿宴","生日"].indexOf(manual)>=0;
-  ev.groupManual=["聚会","合影","全家福","毕业典礼","贺寿宴","婚礼"].indexOf(manual)>=0;
-  if(["出门","旅行","风景","在路上"].indexOf(manual)>=0)ev.outdoor=true;
-  ev.playing=manual==="玩耍"||ev.playObj;
+  ev.special=["第一次","毕业典礼","婚礼","纪念日","贺寿宴","生日","穿新衣服","穿学位服","收礼物","吹蜡烛"].indexOf(manual)>=0;
+  ev.groupManual=["聚会","合影","全家福","毕业典礼","贺寿宴","婚礼","串门"].indexOf(manual)>=0;
+  if(["出门","出门玩","旅行","风景","在路上","校园"].indexOf(manual)>=0)ev.outdoor=true;
+  ev.playing=manual==="玩耍"||manual==="调皮捣蛋"||ev.playObj;
+  ev.smileManual=manual==="开心大笑";
    
   var cats=[];
   function add(c,score){if(score>0)cats.push({c:c,score:score})}
@@ -6545,7 +6619,7 @@ function photoEvidence(p,idx){
   add("group",(ev.group||ev.groupManual)?76:0);
   add("pair",ev.pair?78:0);
   add("heroWith",ev.heroWith&&!ev.pair?72:0);
-  add("smile",smileN>=1&&smileMax>=1.36?74:0);
+  add("smile",ev.smileManual?86:(smileN>=1&&smileMax>=1.36?74:0));
   add("play",ev.playing?70:0);
   add("outdoor",ev.outdoor?66:0);
   add("closeup",ev.closeup?62:0);
@@ -6570,10 +6644,11 @@ var usedTitles={},usedSentences={},usedBodies={},catUseCount={},lastCat="";
  
 function claimOk(t,p,ev){
   if(!t||!ev||!p)return true;
+  if(ev.manual&&t.indexOf("「"+ev.manual+"」")>=0)return true;
   var people=p.people||new Set();
   var bless=/愿您|愿你|愿我们|愿一家人|愿老人|愿孩子|祝您|祝你|笑口常开/.test(t);
   if(/蛋糕|蜡烛|烛光|吹蜡烛|闭上眼睛许愿|许个愿|许愿时间|寿桃/.test(t)&&!ev.birthday)return false;
-  if(/笑得|笑容|一笑|笑声|一起笑|合不拢嘴|笑出声|笑脸|眼睛弯弯/.test(t)&&ev.smileN<1&&!bless)return false;
+  if(/笑得|笑容|一笑|笑声|一起笑|合不拢嘴|笑出声|笑脸|眼睛弯弯/.test(t)&&ev.smileN<1&&!ev.smileManual&&!bless)return false;
    
   if(/朋友/.test(t)&&!people.has("朋友")&&!bless)return false;
   if(/同事/.test(t)&&!people.has("同事")&&!bless)return false;
@@ -6660,6 +6735,18 @@ function timeLine(p,idx,ev){
   return null;
 }
 function observeLine(p,idx,ev){
+  if(ev.manual&&ev.manual!=="日常"){
+    var sceneLines=[
+      "这一页记的是「"+ev.manual+"」：那一刻的样子，就这样留下来了。",
+      "翻到这一页，又想起「"+ev.manual+"」那会儿，心里软软的。",
+      "「"+ev.manual+"」这一幕，值得单独占一页，慢慢看。",
+      "这一张是「"+ev.manual+"」的时候拍的，往后翻回来，还是会多看两眼。"
+    ];
+    for(var si2=0;si2<sceneLines.length;si2++){
+      var cand=sceneLines[((idx||0)+si2)%sceneLines.length];
+      if(!usedSentences[cand]){usedSentences[cand]=1;return cand}
+    }
+  }
   var lines=[];
   if(ev.objNames.length)
     lines.push("画面里还有"+ev.objNames.slice(0,2).join("和")+"，都是这一天的真实细节。");
@@ -6895,11 +6982,11 @@ function moodForPhoto(p){
   if(["smile","play","animal","closeup","alone"].indexOf(cat)>=0)return "play";
   var sc=(p&&p.scene)||"";
   if(sc==="吃饭")return "food";
-  if(["生日","第一次","毕业典礼","婚礼","纪念日","贺寿宴"].indexOf(sc)>=0)return "milestone";
-  if(["睡觉","出门","旅行","风景","在路上"].indexOf(sc)>=0)return "poetic";
-  if(sc==="洗澡")return "elegant";
-  if(["全家福","合影","聚会","约会"].indexOf(sc)>=0)return "family";
-  if(sc==="玩耍")return "play";
+  if(["生日","第一次","毕业典礼","婚礼","纪念日","贺寿宴","穿新衣服","穿学位服","吹蜡烛","切蛋糕","收礼物"].indexOf(sc)>=0)return "milestone";
+  if(["睡觉","出门","出门玩","旅行","风景","在路上","校园"].indexOf(sc)>=0)return "poetic";
+  if(sc==="洗澡"||sc==="洗漱")return "elegant";
+  if(["全家福","合影","聚会","约会","串门","在家"].indexOf(sc)>=0)return "family";
+  if(sc==="玩耍"||sc==="调皮捣蛋"||sc==="开心大笑")return "play";
   return "quiet";
 }
  
@@ -7525,6 +7612,7 @@ function hideDropProgress(){
 }
 function finishWizardAfterPhotos(failed){
   hideDropProgress();
+  albumStep="people";
   if(window.__wizardFinish)window.__wizardFinish(photos.length,false,!!failed);
 }
 drop.addEventListener("click",function(){if(importing||analyzing)return;startModelOnIntent();fileIn.click()});
@@ -7534,7 +7622,13 @@ drop.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.p
 drop.addEventListener("drop",function(e){addFiles(e.dataTransfer.files)});
 fileIn.addEventListener("change",function(){addFiles(fileIn.files);fileIn.value=""});
 function loadImg(src){return new Promise(function(res,rej){var img=new Image();img.onload=function(){res(img)};img.onerror=rej;img.src=src})}
-function setBar(text){$("barInfo").textContent=text;$("makeBtn").disabled=analyzing||importing||!!dupReview||photos.length===0||recognitionBlocked;var b=$("bar");if(b)b.classList.toggle("show",photos.length>0)}
+function setBar(text){
+  $("barInfo").textContent=text;
+  var mb=$("makeBtn");
+  mb.disabled=analyzing||importing||!!dupReview||photos.length===0||recognitionBlocked;
+  mb.textContent=dupReview?"先挑重复照片":(albumStep==="people"?"下一步 →":"生成相册");
+  var b=$("bar");if(b)b.classList.toggle("show",photos.length>0);
+}
 function isHeic(f){return /heic|heif/i.test(f.type)||/\.(heic|heif)$/i.test(f.name||"")}
 
 function fileContentHash(buf){
@@ -7751,18 +7845,22 @@ function pendingDupGroups(){
   var uids=pending.reduce(function(s,p){s[p.uid]=1;return s},{});
   return buildDupGroups(photos,uids);
 }
-function startDupReview(groups){
+function startDupReview(groups,returnTo){
+  dupReturnTo=returnTo||"order";
+  albumStep="dup";
   dupReview={pool:photos.slice(),groups:groups||pendingDupGroups(),
     prevPeopleVisible:$("secPeople").style.display==="block",
     prevBookVisible:$("book").style.display==="block"};
-   
+
   $("secPeople").style.display="none";
+  $("secOrder").style.display="none";
   $("book").style.display="none";
   $("secDup").style.display="block";
   $("stDup").classList.add("on");
+  var ts=$("topStep");if(ts)ts.textContent="第 3 步 · 挑重复照片";
   var c=dupCounts();
-  setBar("分组完成，最后挑重复：发现 "+dupReview.groups.length+" 组重复/高度类似照片（涉及 "+c.involved+
-    " 张），选好去留就生成相册，不选就按推荐只留更清晰/更大的那张");
+  setBar("发现 "+dupReview.groups.length+" 组重复/高度类似照片（涉及 "+c.involved+
+    " 张）：每组上方选去留，推荐的排在第一个；选好"+(dupReturnTo==="order"?"就去排顺序和场景":"就生成相册"));
   renderDupReview();
   try{$("secDup").scrollIntoView({behavior:"smooth"})}catch(e){}
 }
@@ -7778,11 +7876,11 @@ function renderDupReview(){
     (c.maybe?'<b>'+c.maybe+' 组</b>只是有点像（比如连拍时表情、动作变了），我拿不准，默认全部保留':'')+
     '。留哪张你说了算。</div>';
   html+='<p class="dup-note">剔除只是<b>不进相册</b>，不会删你手机里的原文件，选完之后也能恢复。'+
-    '每组至少留一张；点照片或下面的按钮就能改去留。不想逐组选，点「按推荐剔除重复」再点生成相册就行，不用重新分组。</p>';
+    '<b>每组上方先选</b>：两张都要、要第一张、要第二张，<b>我推荐的排在第一个</b>，不改就按推荐走；也可以点单张照片下面的按钮细调。每组至少留一张。</p>';
   html+='<div class="dup-actions">'+
     '<button class="btn btn-butter" id="dupRecBtn">按推荐剔除重复</button>'+
     '<button class="btn btn-ghost" id="dupKeepAllBtn">全部保留，不剔除</button>'+
-    '<button class="btn btn-ghost" id="dupCancelBtn">先回去看分组</button></div>';
+    '<button class="btn btn-ghost" id="dupCancelBtn">'+(dupReturnTo==="order"?"先回去确认谁是谁":"先回去排顺序")+'</button></div>';
   groups.forEach(function(g,gi){
     var keepN=dupGroupKeepCount(g);
     var maxSharp=Math.max.apply(null,g.members.map(function(p){return p.sharp||0}).concat([0]));
@@ -7793,6 +7891,29 @@ function renderDupReview(){
       '（'+g.members.length+' 张）</h3>';
     html+='<p class="g-sub">'+esc(dupRecReason(g))+
       (g.tier==="maybe"?'。这组默认全部保留，你觉得是重复的再手动剔除。':'。')+'</p>';
+    /* 选项放在照片上方，推荐的排第一个，一眼先看到 */
+    var recIsAll=g.tier==="maybe";
+    var optList=[];
+    function onlyLabel(mi){
+      return g.members.length===2?(mi===0?"要第一张":"要第二张"):("只留第 "+(mi+1)+" 张");
+    }
+    var allOpt={key:"all",label:g.members.length===2?"两张都要":("全部都要（"+g.members.length+" 张）"),
+      rec:recIsAll,on:keepN===g.members.length};
+    var onlyOpts=g.members.map(function(p,mi){
+      return{key:String(p.uid),label:onlyLabel(mi),rec:!recIsAll&&p===g.recommended,
+        on:keepN===1&&!!g.keep[p.uid]};
+    });
+    if(recIsAll)optList=[allOpt].concat(onlyOpts);
+    else{
+      var recOpt=onlyOpts.filter(function(o){return o.rec})[0];
+      optList=[recOpt,allOpt].concat(onlyOpts.filter(function(o){return o!==recOpt}));
+    }
+    html+='<div class="dup-opts" role="group" aria-label="这一组留哪张"><span class="dup-opts-lab">这一组：</span>'+
+      optList.map(function(o){
+        return '<button type="button" class="dup-opt'+(o.rec?" rec":"")+(o.on?" on":"")+
+          '" data-dup-opt="'+gi+":"+o.key+'" aria-pressed="'+o.on+'">'+o.label+
+          (o.rec?'<em>推荐</em>':"")+(o.on?" ✓":"")+'</button>';
+      }).join("")+'</div>';
     html+='<div class="dup-thumbs">';
     g.members.forEach(function(p){
       var keep=!!g.keep[p.uid],isRec=p===g.recommended;
@@ -7812,21 +7933,18 @@ function renderDupReview(){
         '<div class="d-meta">'+(isRec?'<b>我推荐留这张</b><br>':"")+
         meta.join(" · ")+'</div>'+
         '<div class="d-btns">'+
-        '<button data-dup-only="'+gi+':'+p.uid+'"'+(keep&&keepN===1?' class="on"':"")+'>只留这张</button>'+
         '<button data-dup-toggle="'+gi+':'+p.uid+'" aria-pressed="'+keep+'" class="'+(keep?"on":"off-on")+'">'+
         (keep?"保留 ✓":"不进相册")+'</button></div></div>';
     });
     html+='</div>';
     html+='<div class="g-foot"><span class="g-status">本组保留 '+keepN+' / '+g.members.length+' 张'+
-      (keepN===1?'（每组至少留一张，都不想要可以生成后在照片列表里删）':"")+'</span>'+
-      '<button class="mini-btn" data-dup-group-rec="'+gi+'">只留推荐这张</button>'+
-      '<button class="mini-btn" data-dup-group-all="'+gi+'">本组全部保留</button></div>';
+      (keepN===1?'（每组至少留一张，都不想要的，下一步排顺序时再删）':"")+'</span></div>';
     html+='</div>';
   });
   html+='<div class="dup-apply"><button class="btn btn-main" id="dupApplyBtn">'+
-    (c.removed?"选好了，生成相册（保留 "+c.kept+" 张，剔除 "+c.removed+" 张）"
-      :"选好了，生成相册（全部保留，共 "+c.kept+" 张）")+'</button>'+
-    '<p class="dup-note">不选直接点这个按钮，就按上面的推荐走。</p></div>';
+    (dupReturnTo==="order"?"选好了，下一步：照片顺序和场景":"选好了，生成相册")+
+    (c.removed?"（保留 "+c.kept+" 张，剔除 "+c.removed+" 张）":"（全部保留，共 "+c.kept+" 张）")+'</button>'+
+    '<p class="dup-note">不选直接点这个按钮，就按每组第一个推荐选项走。</p></div>';
   html+='</div>';
   if(prevH>0)box.style.minHeight=prevH+"px";
   box.innerHTML=html;
@@ -7850,7 +7968,7 @@ function renderDupReview(){
     gm.g.keep[gm.p.uid]=!gm.g.keep[gm.p.uid];
     renderDupReview();
     var cc=dupCounts();
-    setBar("已按你的选择调整：保留 "+cc.kept+" 张，剔除 "+cc.removed+" 张，选好点「生成相册」");
+    setBar("已按你的选择调整：保留 "+cc.kept+" 张，剔除 "+cc.removed+" 张，选完点下面按钮继续");
   }
   box.querySelectorAll("[data-dup-toggle]").forEach(function(b){
     b.addEventListener("click",function(){toggleKeep(b.dataset.dupToggle)});
@@ -7858,34 +7976,25 @@ function renderDupReview(){
   box.querySelectorAll("[data-dup-img]").forEach(function(im){
     im.addEventListener("click",function(){toggleKeep(im.dataset.dupImg)});
   });
-  box.querySelectorAll("[data-dup-only]").forEach(function(b){
+  box.querySelectorAll("[data-dup-opt]").forEach(function(b){
     b.addEventListener("click",function(){
-      var gm=groupMember(b.dataset.dupOnly);if(!gm)return;
-      gm.g.members.forEach(function(p){gm.g.keep[p.uid]=p===gm.p});
+      var parts=b.dataset.dupOpt.split(":"),g=groups[+parts[0]];
+      if(!g)return;
+      if(parts[1]==="all"){
+        g.members.forEach(function(p){g.keep[p.uid]=true});
+      }else{
+        g.members.forEach(function(p){g.keep[p.uid]=p.uid===+parts[1]});
+      }
       renderDupReview();
       var cc=dupCounts();
-      setBar("这组只留你选的那张：共保留 "+cc.kept+" 张，剔除 "+cc.removed+" 张");
-    });
-  });
-  box.querySelectorAll("[data-dup-group-rec]").forEach(function(b){
-    b.addEventListener("click",function(){
-      var g=groups[+b.dataset.dupGroupRec];if(!g)return;
-      g.members.forEach(function(p){g.keep[p.uid]=p===g.recommended});
-      renderDupReview();
-    });
-  });
-  box.querySelectorAll("[data-dup-group-all]").forEach(function(b){
-    b.addEventListener("click",function(){
-      var g=groups[+b.dataset.dupGroupAll];if(!g)return;
-      g.members.forEach(function(p){g.keep[p.uid]=true});
-      renderDupReview();
+      setBar("这一组选好了：共保留 "+cc.kept+" 张，剔除 "+cc.removed+" 张，选完点下面按钮继续");
     });
   });
   $("dupRecBtn").addEventListener("click",function(){
     groups.forEach(function(g){g.keep=Object.assign({},g.defaultKeep)});
     renderDupReview();
     var cc=dupCounts();
-    setBar("已按推荐：保留 "+cc.kept+" 张，剔除 "+cc.removed+" 张重复照片，点「生成相册」继续");
+    setBar("已按推荐：保留 "+cc.kept+" 张，剔除 "+cc.removed+" 张重复照片，点下面按钮继续");
   });
   $("dupKeepAllBtn").addEventListener("click",function(){
     groups.forEach(function(g){
@@ -7899,14 +8008,13 @@ function renderDupReview(){
 }
 function cancelDupReview(){
   if(!dupReview)return;
-  var prevPeople=dupReview.prevPeopleVisible,prevBook=dupReview.prevBookVisible;
-  dupReview=null;  
+  dupReview=null;
   $("secDup").style.display="none";
-  $("stDup").classList.remove("on");
-  if(prevPeople)$("secPeople").style.display="block";
-  if(prevBook)$("book").style.display="block";
-  setBar("先看分组，选好示例叫法点「生成相册」，我再让你挑重复照片");
-  try{$("secPeople").scrollIntoView({behavior:"smooth"})}catch(e){}
+  if(dupReturnTo==="order")showPeopleStep(true);
+  else showOrderStep(true);
+  setBar(dupReturnTo==="order"
+    ?"先确认谁是谁，确认完点「下一步」，我再让你挑重复照片"
+    :"先排顺序，点「生成相册」时我再让你挑重复照片");
 }
 function applyDupReview(){
   if(!dupReview||analyzing)return;
@@ -7921,17 +8029,16 @@ function applyDupReview(){
   removedDups=removedDups.concat(removed);
   photos=kept;
   dupReview=null;
-  dupPendingUids={};  
+  dupPendingUids={};
   $("secDup").style.display="none";
   downloaded=false;
   sortPhotos();
-   
+
   buildPersons();
-  $("secPeople").style.display="block";
-  renderPeople();
   if(removed.length)
-    showNotice("已按你的选择剔除 "+removed.length+" 张重复/高度类似照片，它们不进相册，你手机里的原文件没动；想恢复的话在分组区「已剔除的重复照片」里点恢复。");
-  makeBook(false);
+    showNotice("已按你的选择剔除 "+removed.length+" 张重复/高度类似照片，它们不进相册，你手机里的原文件没动；想恢复的话在第 4 步「已剔除的重复照片」里点恢复。");
+  if(dupReturnTo==="order")showOrderStep(true);
+  else makeBook(false);
 }
 function renderDupRemoved(){
   var box=$("dupRemovedBox");if(!box)return;
@@ -7972,17 +8079,18 @@ function restoreDups(uids){
   photos=photos.concat(back);
   downloaded=false;
   $("book").style.display="none";$("st3").classList.remove("on");
+  if(albumStep==="book")albumStep="order";
   sortPhotos();
    
   back.forEach(function(p){delete dupPendingUids[p.uid]});
   var overNote=overflow?(" 还有 "+overflow+" 张没恢复：一本最多 "+MAX_PHOTOS+" 张，先删掉几张再恢复。"):"";
   if(back.some(function(p){return p.faces===null})){
-    showNotice("已恢复 "+back.length+" 张照片进相册，正在分组，确认好再重新生成相册。"+overNote);
+    showNotice("已恢复 "+back.length+" 张照片进相册，正在认人，认完继续排顺序。"+overNote);
     analyze();return;
   }
-  buildPersons();renderPeople();
-  showNotice("已恢复 "+back.length+" 张照片进相册，不用重新分组，确认好点「生成相册」就行。"+overNote);
-  setBar("已恢复 "+back.length+" 张，共 "+photos.length+" 张，确认好就可以生成");
+  buildPersons();renderOrder();
+  showNotice("已恢复 "+back.length+" 张照片进相册，不用重新分组，排好顺序点「生成相册」就行。"+overNote);
+  setBar("已恢复 "+back.length+" 张，共 "+photos.length+" 张，排好顺序就可以生成");
 }
 function addFiles(files){
   if(dupReview){
@@ -9310,18 +9418,41 @@ function guessScene(p,idx){
    
   p.scene="日常";p.sceneConf="low";
   var line=currentLine(),scenes=line.scenes;
-  function sceneOr(name){return scenes.indexOf(name)>=0?name:"日常"}
+  function sceneOr(name){
+    if(scenes.indexOf(name)>=0)return name;
+    if(name==="出门"&&scenes.indexOf("出门玩")>=0)return "出门玩";
+    if(name==="生日"&&scenes.indexOf("切蛋糕")>=0)return "切蛋糕";
+    return "日常";
+  }
+  var faceList=(p.faces||[]).filter(function(f){return !f.ignored&&!f.tiny});
+  var smileMax=0;
+  faceList.forEach(function(f){
+    try{smileMax=Math.max(smileMax,smileRatio(p,f))}catch(e){}
+  });
   if(clsSet.cake){p.scene=sceneOr(currentAudience==="longevity"?"贺寿宴":
     currentAudience==="weddingday"?"婚礼":currentAudience==="wedding"?"纪念日":"生日");p.sceneConf="high"}
+  else if(has(["toothbrush","sink"])&&scenes.indexOf("洗漱")>=0){
+    p.scene="洗漱";p.sceneConf="high";
+  }
   else if(has(["bowl","cup","bottle","apple","banana","orange","donut","pizza"])){
     p.scene=sceneOr("吃饭");p.sceneConf="high";
   }
   else if(faces>=4){p.scene=line.groupScene;p.sceneConf="high"}
+  else if(has(["suitcase","backpack"])&&scenes.indexOf("在路上")>=0){
+    p.scene="在路上";p.sceneConf="mid";
+  }
   else if(st&&((st.green>0.16&&st.sky>0.12)||st.green>0.28)){
     p.scene=sceneOr(currentAudience==="travel"?"风景":"出门");p.sceneConf="high"}
+  else if(smileMax>=1.40&&scenes.indexOf("开心大笑")>=0){
+    p.scene="开心大笑";p.sceneConf="mid";
+  }
   else if(clsSet.bed&&scenes.indexOf("睡觉")>=0){p.scene="睡觉";p.sceneConf="mid"}
   else if(has(["sports ball","kite","frisbee","teddy bear","cat","dog"])&&scenes.indexOf("玩耍")>=0){
     p.scene="玩耍";p.sceneConf="mid"}
+  else if(clsSet.umbrella){p.scene=sceneOr("出门");p.sceneConf="mid"}
+  else if(has(["couch","tv","chair"])&&scenes.indexOf("在家")>=0){
+    p.scene="在家";p.sceneConf="low";
+  }
   else if(st&&st.green>0.12&&st.sky>0.08){p.scene=sceneOr("出门");p.sceneConf="mid"}
   p.sceneInferred=true;
   return p.scene;
@@ -9699,7 +9830,7 @@ function continueWithoutRecognition(){
   if(dupReview)return;
   recognitionBlocked=false;
   photos.forEach(function(p,i){if(!p.faces)p.faces=[];try{guessScene(p,i)}catch(e){}});
-  buildPersons();renderPeople();detectObjectsInBackground();enhanceAll();
+  buildPersons();renderCurrentStep();detectObjectsInBackground();enhanceAll();
   setBar("你选择了不用分组直接做：文案会写得通用，叫法也不会乱编。想分组随时点重试分组");
 }
 function recognitionError(title,msg){
@@ -9707,9 +9838,16 @@ function recognitionError(title,msg){
   persons=[];syncPeople();
   /* 识别是在选照片框里跑的：出错时才收起选照片面板，把重试按钮落到人物区 */
   if(dropPanelVisible())finishWizardAfterPhotos(true);
-  $("secPeople").style.display="block";
-  $("analyzeBox").innerHTML="";
-  $("peopleBox").innerHTML='<div class="report"><b>'+esc(title)+'</b><br>'+esc(msg)+'</div>'+
+  var inOrder=albumStep==="order";
+  if(inOrder){
+    $("secPeople").style.display="none";
+    $("secOrder").style.display="block";
+    $("analyzeBoxOrder").innerHTML="";
+  }else{
+    $("secPeople").style.display="block";
+    $("analyzeBox").innerHTML="";
+  }
+  $(inOrder?"orderBox":"peopleBox").innerHTML='<div class="report"><b>'+esc(title)+'</b><br>'+esc(msg)+'</div>'+
     '<div class="row-btns"><button class="btn btn-main" id="retryRecBtn">重试分组</button>'+
     '<button class="btn btn-ghost" id="moreRecBtn">再加几张照片</button>'+
     '<button class="btn btn-ghost" id="continueNoRecBtn">不用分组，直接做相册</button></div>';
@@ -9719,7 +9857,7 @@ function recognitionError(title,msg){
   });
   $("continueNoRecBtn").addEventListener("click",continueWithoutRecognition);
   setBar("分组没跑成：点重试分组，或不用分组直接做");
-  try{$("secPeople").scrollIntoView({behavior:"smooth"})}catch(e){}
+  try{$(inOrder?"secOrder":"secPeople").scrollIntoView({behavior:"smooth"})}catch(e){}
 }
 async function analyze(autoMake){
   if(dupReview)return;
@@ -9727,23 +9865,27 @@ async function analyze(autoMake){
   /* 还在选照片这一步：识别进度就放在选照片框里，不下滑、不先露出人物区；
      已经在人物区（再加照片/重试分组）则照旧在人物区显示。 */
   var inDrop=dropPanelVisible();
-  if(!inDrop)$("secPeople").style.display="block";
+  var inOrder=!inDrop&&albumStep==="order";
+  if(!inDrop&&!inOrder)$("secPeople").style.display="block";
+  if(inOrder){$("secPeople").style.display="none";$("secOrder").style.display="block"}
   $("st2").classList.add("on");
-  $("peopleBox").innerHTML="";setBar("正在识别人物…");
-  var box=$("analyzeBox");
+  if(!inOrder)$("peopleBox").innerHTML="";
+  else $("orderBox").innerHTML="";
+  setBar("正在识别人物…");
+  var box=$(inOrder?"analyzeBoxOrder":"analyzeBox");
   if(inDrop){
     box.innerHTML="";
     showDropProgress("正在识别人物","准备中…",12);
   }else{
     box.innerHTML='<div class="analyze"><div class="face"><svg width="38" height="38" viewBox="0 0 48 48" aria-hidden="true"><circle cx="16" cy="19" r="3.4" fill="#6b4a00"/><circle cx="32" cy="19" r="3.4" fill="#6b4a00"/><path d="M14 30c3 5 17 5 20 0" stroke="#6b4a00" stroke-width="3.6" fill="none" stroke-linecap="round"/></svg></div>'+
-      '<h3>正在识别人物</h3><p id="anStatus">准备中…</p><div class="pbar"><i id="anBar"></i></div></div>';
+      '<h3>正在识别人物</h3><p class="an-status">准备中…</p><div class="pbar"><i class="an-bar"></i></div></div>';
   }
   function status(t,pct){
-    var el=$("anStatus"),b=$("anBar");
+    var el=box.querySelector(".an-status"),b=box.querySelector(".an-bar");
     if(el)el.textContent=t;if(b)b.style.width=Math.min(100,pct)+"%";
     if(inDrop)showDropProgress(null,t,pct);
   }
-  if(!autoMake&&!inDrop){try{$("secPeople").scrollIntoView({behavior:"smooth"})}catch(e){}}
+  if(!autoMake&&!inDrop&&!inOrder){try{$("secPeople").scrollIntoView({behavior:"smooth"})}catch(e){}}
   var stage="准备";
   try{
     var todo=photos.map(function(p,i){return{i:i,p:p}}).filter(function(x){return x.p.faces===null});
@@ -9855,6 +9997,8 @@ async function analyze(autoMake){
         setTimeout(function(){
           try{$("secPeople").scrollIntoView({behavior:"smooth"})}catch(e){}
         },140);
+      }else if(inOrder){
+        renderOrder();
       }else{
         renderPeople();
       }
@@ -9868,10 +10012,13 @@ async function analyze(autoMake){
     var pendingN=persons.filter(function(x){return x.pendingIdentity&&!x.confirmed}).length;
     var pendFaceN=pendingFaces().length;
     var dupLater=pendingDupGroups().length;
-    setBar(photos.length+" 张照片看完了，分出 "+persons.length+" 个人"+
-      (pendingN?"，"+pendingN+" 组等你确认谁是谁":"")+
-      (pendFaceN?"，还有 "+pendFaceN+" 张脸在待确认里":"")+
-      (dupLater?"。确认完点生成相册，重复照片生成前再挑":"。确认没问题就生成相册"));
+    setBar(inOrder
+      ?(photos.length+" 张照片认完了，新照片已按拍摄日期排进来"+
+        (pendingN?"；有 "+pendingN+" 组新人，回上一步确认叫法，不确认也能生成":"；继续排顺序，好了点「生成相册」"))
+      :(photos.length+" 张照片看完了，分出 "+persons.length+" 个人"+
+        (pendingN?"，"+pendingN+" 组等你确认谁是谁":"")+
+        (pendFaceN?"，还有 "+pendFaceN+" 张脸在待确认里":"")+
+        (dupLater?"。确认完点「下一步」，先挑重复照片，再排顺序和场景":"。确认完点「下一步」，去排照片顺序和场景")));
     var silentFaces=silentSuspectFaceCount();
     if(silentFaces)try{console.info("[album] 太小/太糊的脸静默忽略 "+silentFaces+
       " 张，界面不提示；静默排除的照片累计 "+silentExcludedPhotos+" 张")}catch(e){}
@@ -10169,8 +10316,8 @@ function reportHTML(){
   else if(failedIdx.length)
     html+="有 <b>"+failedIdx.length+" 张</b>没认出来，其余已分好；点「重试分组」可以补上。";
   if(removedDups.length)
-    html+="另外有 <b>"+removedDups.length+" 张</b>重复照片按你的选择没进相册，上面随时能恢复。";
-  html+="<br><b>接下来确认谁是谁</b>：点一下每组的叫法，猜对不用点。确认完点生成相册，重复照片生成前再挑。";
+    html+="另外有 <b>"+removedDups.length+" 张</b>重复照片按你的选择没进相册，第 4 步随时能恢复。";
+  html+="<br><b>接下来确认谁是谁</b>：点一下每组的叫法，猜对不用点。这一步只确认人物，确认完点「下一步」，先挑重复照片，再排照片顺序和场景。";
   return '<div class="report">'+html+'</div>';
 }
 function pendingReason(e){
@@ -10200,13 +10347,13 @@ function movePhoto(from,to){
     (per.members||[]).forEach(function(m){m.photo=pos[before[m.photo]]});
   });
   syncPeople();
-  renderPeople("thumb:"+moved.uid);
-  setBar("这张挪到第 "+(to+1)+" 张了，生成相册就按现在的顺序排");
+  renderOrder("thumb:"+moved.uid);
+  setBar("这张挤到第 "+(to+1)+" 张了，生成相册就按现在的顺序翻页");
 }
  
 function blessStepHTML(){
   var bless=userBlessText();
-  return '<div class="bless-step"><h3>最后一步：写一句放在相册里的话（选填）</h3>'+
+  return '<div class="bless-step"><h3>写一句放在相册里的话（选填）</h3>'+
     '<p class="bs-sub">写一句话放进相册的二维码里，扫码就能看到、点喇叭能听朗读。<b>不写也行</b>，那就不放二维码。也可以试录一段声音，下载存好。</p>'+
     '<textarea id="blessInput" maxlength="120" aria-label="写一句放在相册里的话，本机演示" placeholder="比如一句祝福、一句心里话（只写进你下载的文件）">'+esc(userBlessing)+'</textarea>'+
     '<div class="bs-status" id="blessStatus">'+(bless
@@ -10218,7 +10365,6 @@ function blessStepHTML(){
     '<p class="rec-note" id="blessRecNote">试录刷新页面就没了，想留住记得下载存好。</p>';
 }
 function renderPeople(anchor){
-  renderDupRemoved();
   var box=$("peopleBox");
   var prevY=window.scrollY||document.documentElement.scrollTop||0;
   var prevH=box.offsetHeight;
@@ -10231,21 +10377,6 @@ function renderPeople(anchor){
   var needRetry=modelState==="failed"||totalFaceCount()===0||photos.some(function(p){return p.detectFailed});
   if(needRetry)
     html+='<div class="row-btns" style="margin:0 0 14px"><button class="btn btn-butter" id="retryModelBtn">重试分组</button></div>';
-  if(photos.length){
-    var pmHint=photos.length<MIN_PHOTOS
-      ?"还差 "+(MIN_PHOTOS-photos.length)+" 张到最少 "+MIN_PHOTOS+" 张，建议点右边继续添加"
-      :photos.length<40?"已够最少 "+MIN_PHOTOS+" 张，再加到 40–50 张正好配 40 页左右"
-      :photos.length<=50?"40–50 张正好配 40 页左右，这个数量刚好"
-      :"照片比较多，会自动多用一页两张的版式排，不会太挤";
-    html+='<div class="photo-manage"><div class="pm-head"><div><h3>照片管理</h3>'+
-      '<div class="pm-count">已选 <b>'+photos.length+'</b> 张 · 最少 '+MIN_PHOTOS+' 张 · 建议 40–50 张配 40 页左右 · 最多 '+MAX_PHOTOS+' 张<br>'+pmHint+'</div></div>'+
-      '<button type="button" class="btn btn-main pm-add" id="moreBtnTop">＋ 继续添加照片</button></div>'+
-      '<div class="pm-grid">'+photos.map(function(p,i){
-        return '<div class="pm-item"><img src="'+p.src+'" alt="第'+(i+1)+'张照片"><span class="pm-ord">'+(i+1)+'</span>'+
-          '<button type="button" class="pm-del" data-del="'+i+'" aria-label="删除第'+(i+1)+'张照片" title="删除这张照片">✕</button></div>';
-      }).join("")+'</div>'+
-      '<p class="pm-help">删照片：点照片右上角<b>黑圈里的白 ×</b>，只从这本相册移除，不删手机里的原图。照片之间留了空隙、× 做得够大，不容易点错；删完下面的人物分组会自动更新。</p></div>';
-  }
   persons.forEach(function(per){
     var chips=allRoles(per.role).map(function(r){
       return '<button class="chip'+(per.role===r&&!per.pendingIdentity?" on":"")+'" data-person="'+per.id+'" data-role="'+r+'">'+r+'</button>';
@@ -10292,30 +10423,9 @@ function renderPeople(anchor){
     html+='<div class="row-btns" style="margin:0 0 14px">'+
       '<button class="btn btn-ghost" id="ignoreAllPendBtn">待确认的全部忽略</button></div>';
   }
-  html+='<div class="strip-head"><h3 class="art">照片顺序和场景</h3></div>';
-  html+='<p class="strip-help">用「← 前移 / 后移 →」或拖动照片调顺序，相册就按这个顺序翻页。<b>场景</b>是我猜的，只影响文案，猜错点标签改一下，不改也行。</p>';
-  html+='<div class="strip">'+photos.map(function(p,i){
-    var sceneList=currentScenes().slice();
-    if(sceneList.indexOf(p.scene)<0)sceneList.push(p.scene);
-    var opts=sceneList.map(function(s){return '<option value="'+s+'"'+(p.scene===s?" selected":"")+'>'+s+'</option>'}).join("");
-    var faceInfo=p.detectFailed?"这张没认出来":(p.faces&&p.faces.length
-      ?(p.faces.some(function(f){return f.backAssigned})?"背影已归宝宝":(p.faces.some(function(f){return f.backCandidate&&f.pending})&&currentAudience==="baby"?"疑似宝宝背影":""))
-      :currentLine().noFaceNote);
-    return '<div class="thumb" draggable="true" data-thumb="'+i+'" data-anchor="thumb:'+p.uid+'">'+
-      '<span class="ord-badge">第 '+(i+1)+' 张</span>'+
-      '<img src="'+p.src+'" alt="第'+(i+1)+'张照片"'+focalStyle(p,3/3.6,0.5,0.42)+'>'+
-      '<button class="del" data-del="'+i+'" aria-label="删除第'+(i+1)+'张照片" title="删除这张照片">✕</button>'+
-      '<div class="meta2">'+
-      '<div class="move-row"><button type="button" data-move="'+i+':-1" '+(i===0?"disabled":"")+' aria-label="把第'+(i+1)+'张往前挪">← 前移</button>'+
-      '<button type="button" data-move="'+i+':1" '+(i===photos.length-1?"disabled":"")+' aria-label="把第'+(i+1)+'张往后挪">后移 →</button></div>'+
-      '<div class="scene-lab">我猜这张是（猜错点下面改）</div>'+
-      '<select data-scene="'+i+'" aria-label="这张照片是什么场景，我猜的，猜错点这里改" title="场景是我猜的，只影响这张的文案，猜错再改">'+opts+'</select>'+
-      '<div class="who2">'+(faceInfo?faceInfo+' · ':'')+esc(Array.from(p.people).join(" · "))+'</div>'+
-      '<div class="when">'+(p.date?fmtShort(p.date)+(p.dateSrc==="exif"?" · 拍摄日":""):"第 "+(i+1)+" 张 · 无拍摄日期")+'</div></div></div>';
-  }).join("")+'</div>';
-  html+=blessStepHTML();
-  html+='<div class="row-btns"><button class="btn btn-ghost" id="moreBtn">＋ 继续添加照片</button>'+
-    '<button class="btn btn-ghost" id="clearBtn">清空重选</button></div>';
+  html+='<div class="step-nav"><p>这一步<b>只确认谁是谁</b>，猜对不用点。下一步先挑重复照片，再到第 4 步排<b>照片顺序和场景</b>（增删照片也在那一步），最后生成相册。</p>'+
+    '<button type="button" class="btn btn-main" id="peopleNextBtn"'+
+    ((analyzing||importing||recognitionBlocked||!photos.length)?" disabled":"")+'>下一步 →</button></div>';
   if(prevH>0)box.style.minHeight=prevH+"px";  
   box.innerHTML=html;
   function restoreScroll(){
@@ -10369,45 +10479,6 @@ function renderPeople(anchor){
       if(per)applyCustom(per,input);
     });
   });
-  box.querySelectorAll("[data-move]").forEach(function(b){
-    b.addEventListener("click",function(){
-      var parts=b.dataset.move.split(":");
-      movePhoto(+parts[0],+parts[0]+(+parts[1]));
-    });
-  });
-  var dragIdx=null;
-  box.querySelectorAll("[data-thumb]").forEach(function(th){
-    th.addEventListener("dragstart",function(e){
-      dragIdx=+th.dataset.thumb;th.classList.add("dragging");
-      if(e.dataTransfer){e.dataTransfer.effectAllowed="move";
-        try{e.dataTransfer.setData("text/plain",String(dragIdx))}catch(err){}}
-    });
-    th.addEventListener("dragover",function(e){
-      if(dragIdx===null)return;
-      e.preventDefault();th.classList.add("drag-over");
-    });
-    th.addEventListener("dragleave",function(){th.classList.remove("drag-over")});
-    th.addEventListener("drop",function(e){
-      e.preventDefault();th.classList.remove("drag-over");
-      if(dragIdx!==null)movePhoto(dragIdx,+th.dataset.thumb);
-      dragIdx=null;
-    });
-    th.addEventListener("dragend",function(){
-      dragIdx=null;
-      box.querySelectorAll(".thumb").forEach(function(x){
-        x.classList.remove("dragging");x.classList.remove("drag-over")});
-    });
-  });
-  var blessInput=$("blessInput");
-  if(blessInput)blessInput.addEventListener("input",function(){
-    userBlessing=blessInput.value;
-    var st=$("blessStatus");
-    if(st)st.innerHTML=userBlessText()
-      ?"<b>写好了。</b>生成后二维码里装的就是这句示例文字，只在你下载的文件里。"
-      :"还没写。不写也行，生成后就不放二维码，我不会替你编一句。";
-  });
-  wireRecorder($("blessRecBtn"),$("blessRecAudio"),$("blessRecDl"),$("blessRecNote"),
-    function(){return userBlessText()||"对翻这本相册的人说一句话"});
   box.querySelectorAll("[data-merge]").forEach(function(sel){
     sel.addEventListener("change",function(){
       if(!sel.value)return;
@@ -10459,43 +10530,346 @@ function renderPeople(anchor){
       if(f){freezeClustering();f.ignored=true;buildPersons();renderPeople("face:"+f.uid)}
     });
   });
+  var retryBtn=$("retryModelBtn");
+  if(retryBtn)retryBtn.addEventListener("click",retryRecognition);
+  var nextBtn=$("peopleNextBtn");
+  if(nextBtn)nextBtn.addEventListener("click",goNextFromPeople);
+}
+
+/* ===== 第 4 步：照片顺序和场景（增删也在这一步） =====
+   第 2 步只确认谁是谁；顺序、场景、加照片、删照片都在这里。 */
+function setTopStep(text){var ts=$("topStep");if(ts)ts.textContent=text}
+function showPeopleStep(scroll){
+  albumStep="people";
+  $("secOrder").style.display="none";
+  $("secDup").style.display="none";
+  $("book").style.display="none";
+  $("secPeople").style.display="block";
+  $("st2").classList.add("on");
+  setTopStep("第 2 步 · 确认谁是谁");
+  renderPeople();
+  if(scroll)try{$("secPeople").scrollIntoView({behavior:"smooth"})}catch(e){}
+}
+function showOrderStep(scroll){
+  albumStep="order";
+  $("secPeople").style.display="none";
+  $("secDup").style.display="none";
+  $("book").style.display="none";
+  $("secOrder").style.display="block";
+  $("stDup").classList.add("on");
+  $("stOrder").classList.add("on");
+  setTopStep("第 4 步 · 照片顺序和场景");
+  renderOrder();
+  setBar("第 4 步：拖动照片排顺序、看看场景对不对，好了点「生成相册」");
+  if(scroll)try{$("secOrder").scrollIntoView({behavior:"smooth"})}catch(e){}
+}
+function goNextFromPeople(){
+  if(analyzing||importing||recognitionBlocked||dupReview||!photos.length)return;
+  if(Object.keys(dupPendingUids).length){
+    var groups=pendingDupGroups();
+    if(groups.length){startDupReview(groups,"order");return}
+    dupPendingUids={};
+  }
+  showOrderStep(true);
+}
+function renderCurrentStep(anchor){
+  if(albumStep==="order")renderOrder(anchor);
+  else renderPeople(anchor);
+}
+function sceneLabelOf(p){
+  if(p.sceneManual)return "你定的场景 · 文案按这个写";
+  if(p.sceneConf==="high")return "我猜这张是 · 文案先按这个写";
+  if(p.sceneConf==="mid")return "我大概猜是 · 猜错点下面改";
+  return "没猜准，先按日常 · 点下面改";
+}
+function renderOrder(anchor){
+  renderDupRemoved();
+  var box=$("orderBox");
+  var prevY=window.scrollY||document.documentElement.scrollTop||0;
+  var prevH=box.offsetHeight;
+  var anchorTop=null;
+  if(anchor){
+    var oldEl=box.querySelector('[data-anchor="'+anchor+'"]');
+    if(oldEl)anchorTop=oldEl.getBoundingClientRect().top;
+  }
+  var pmHint=photos.length<MIN_PHOTOS
+    ?"还差 "+(MIN_PHOTOS-photos.length)+" 张到最少 "+MIN_PHOTOS+" 张，点右边继续添加"
+    :photos.length<40?"已够最少 "+MIN_PHOTOS+" 张，再加到 40–50 张正好配 40 页左右"
+    :photos.length<=50?"40–50 张正好配 40 页左右，这个数量刚好"
+    :"照片比较多，会自动多用一页两张的版式排，不会太挤";
+  var html='<div class="photo-manage"><div class="pm-head"><div><h3>照片管理</h3>'+
+    '<div class="pm-count">已选 <b>'+photos.length+'</b> 张 · 最少 '+MIN_PHOTOS+' 张 · 建议 40–50 张配 40 页左右 · 最多 '+MAX_PHOTOS+' 张<br>'+pmHint+'</div></div>'+
+    '<button type="button" class="btn btn-main pm-add" id="moreBtnTop">＋ 继续添加照片</button></div>'+
+    '<p class="pm-help">新加的照片会自动认人、按拍摄日期排进来；删照片点照片右上角<b>黑圈里的白 ×</b>，只从这本相册移除，不删手机里的原图。</p></div>';
+  html+='<p class="strip-help"><b>顺序</b>已经尽量按拍摄时间排好了。想调整就<b>按住照片拖动</b>，把它<b>挤进</b>两张照片之间松手——中间的照片会自动让位，不是两张互换位置。'+
+    '<br><b>场景是干什么用的？</b>生成相册时，每张的文案会按场景写（比如「吃饭」写干饭、「开心大笑」写笑声）。场景我先按照片内容和「'+esc(currentLine().name)+'」这个方向猜好了，'+
+    '猜错了点下拉换一个，或者自己填一句（比如「去奶奶家」），文案就会用你填的。</p>';
+  html+='<div class="strip">'+photos.map(function(p,i){
+    var sceneList=currentScenes().slice();
+    if(sceneList.indexOf(p.scene)<0)sceneList.push(p.scene);
+    var opts=sceneList.map(function(sc){
+      return '<option value="'+esc(sc)+'"'+(p.scene===sc?" selected":"")+'>'+esc(sc)+'</option>';
+    }).join("");
+    var faceInfo=p.detectFailed?"这张没认出来":(p.faces&&p.faces.length
+      ?(p.faces.some(function(f){return f.backAssigned})?"背影已归宝宝":(p.faces.some(function(f){return f.backCandidate&&f.pending})&&currentAudience==="baby"?"疑似宝宝背影":""))
+      :currentLine().noFaceNote);
+    return '<div class="thumb" data-thumb="'+i+'" data-anchor="thumb:'+p.uid+'" tabindex="0" '+
+      'aria-label="第 '+(i+1)+' 张照片，按住拖动调顺序，也可以用左右方向键移动">'+
+      '<div class="thumb-imgwrap">'+
+      '<span class="ord-badge">第 '+(i+1)+' 张</span>'+
+      '<img src="'+p.src+'" alt="第'+(i+1)+'张照片" draggable="false"'+focalStyle(p,3/3.6,0.5,0.42)+'>'+
+      '<button type="button" class="del" data-del="'+i+'" aria-label="删除第'+(i+1)+'张照片" title="删除这张照片">✕</button>'+
+      '<span class="drag-handle" data-drag-handle aria-hidden="true">⠿ 按住拖动</span>'+
+      '</div>'+
+      '<div class="meta2">'+
+      '<div class="scene-lab">'+sceneLabelOf(p)+'</div>'+
+      '<select data-scene="'+i+'" aria-label="第'+(i+1)+'张是什么场景，我猜的，猜错点这里改" title="场景会写进这张的文案，猜错再改">'+opts+'</select>'+
+      '<div class="scene-custom"><input data-scene-custom="'+i+'" maxlength="12" '+
+      'placeholder="都不是？自己填" aria-label="自己填第'+(i+1)+'张的场景，比如去奶奶家">'+
+      '<button type="button" data-scene-custom-btn="'+i+'">用这个</button></div>'+
+      '<div class="who2">'+(faceInfo?faceInfo+' · ':'')+esc(Array.from(p.people).join(" · "))+'</div>'+
+      '<div class="when">'+(p.date?fmtShort(p.date)+(p.dateSrc==="exif"?" · 拍摄日":""):"第 "+(i+1)+" 张 · 无拍摄日期")+'</div></div></div>';
+  }).join("")+
+    '<button type="button" class="add-tile" id="addTileBtn"><span class="add-plus" aria-hidden="true">＋</span>添加照片'+
+    '<small>新照片自动认人<br>按拍摄日期排进来</small></button></div>';
+  html+=blessStepHTML();
+  html+='<div class="step-nav"><button type="button" class="btn btn-ghost" id="orderBackBtn">← 上一步：确认谁是谁</button>'+
+    '<p>顺序和场景都好了，就生成相册；生成后还能回来改。</p>'+
+    '<button type="button" class="btn btn-ghost" id="clearBtn">清空重选</button>'+
+    '<button type="button" class="btn btn-main" id="orderMakeBtn">生成相册 →</button></div>';
+  if(prevH>0)box.style.minHeight=prevH+"px";
+  box.innerHTML=html;
+  function restoreScroll(){
+    if(anchor&&anchorTop!==null){
+      var el=box.querySelector('[data-anchor="'+anchor+'"]');
+      if(el){
+        jumpScrollTo((window.scrollY||0)+el.getBoundingClientRect().top-anchorTop);
+        return;
+      }
+    }
+    if(prevY>0)jumpScrollTo(prevY);
+  }
+  restoreScroll();
+  requestAnimationFrame(function(){
+    restoreScroll();
+    box.style.minHeight="";
+    requestAnimationFrame(restoreScroll);
+  });
+  function applyScene(i,value){
+    var p=photos[i];if(!p||!value)return;
+    p.scene=value;p.sceneManual=true;p.sceneInferred=false;p.sceneConf="high";
+    if(!p.manual)p.title="";
+    renderOrder("thumb:"+p.uid);
+    setBar("第 "+(i+1)+" 张的场景定成「"+value+"」了，生成相册时这张的文案会按这个场景写");
+  }
   box.querySelectorAll("[data-scene]").forEach(function(sel){
-    sel.addEventListener("change",function(){
-      var p=photos[+sel.dataset.scene];
-      p.scene=sel.value;p.sceneManual=true;p.sceneInferred=false;p.sceneConf="high";
-      if(!p.manual)p.title="";  
-      setBar("第 "+(+sel.dataset.scene+1)+" 张改成「"+sel.value+"」了，生成相册时这张的文案会按这个场景写");
+    sel.addEventListener("change",function(){applyScene(+sel.dataset.scene,sel.value)});
+  });
+  box.querySelectorAll("[data-scene-custom-btn]").forEach(function(b){
+    b.addEventListener("click",function(){
+      var input=box.querySelector('[data-scene-custom="'+b.dataset.sceneCustomBtn+'"]');
+      var v=input?(input.value||"").trim().slice(0,12):"";
+      if(!v){if(input)input.focus();return}
+      applyScene(+b.dataset.sceneCustomBtn,v);
+    });
+  });
+  box.querySelectorAll("[data-scene-custom]").forEach(function(input){
+    input.addEventListener("keydown",function(e){
+      if(e.key!=="Enter")return;
+      e.preventDefault();
+      var v=(input.value||"").trim().slice(0,12);
+      if(v)applyScene(+input.dataset.sceneCustom,v);
     });
   });
   box.querySelectorAll("[data-del]").forEach(function(b){
-    b.addEventListener("click",function(){
-      downloaded=false;
-      var delP=photos[+b.dataset.del];
-      if(delP)delete dupPendingUids[delP.uid];
-      photos.splice(+b.dataset.del,1);
-      if(!photos.length){persons=[];$("secPeople").style.display="none";$("st2").classList.remove("on");setBar("还没有照片，先选择几张吧");return}
-      photos.forEach(function(p,i){guessScene(p,i)});
-      buildPersons();renderPeople();
-      if(totalFaceCount()===0){recognitionBlocked=true;setBar("剩下的照片里一张脸都没检出：点重试分组，或明确选择不用分组直接做")}
-      else setBar("还剩 "+photos.length+" 张"+(photos.length<MIN_PHOTOS?"，还差 "+(MIN_PHOTOS-photos.length)+" 张到最少 "+MIN_PHOTOS+" 张，点上面「继续添加照片」再加几张":"，确认好就可以生成"));
-    });
+    b.addEventListener("click",function(){deletePhotoAt(+b.dataset.del,b)});
   });
-  var retryBtn=$("retryModelBtn");
-  if(retryBtn)retryBtn.addEventListener("click",retryRecognition);
-  $("moreBtn").addEventListener("click",function(){fileIn.click()});
-  var moreBtnTop=$("moreBtnTop");
-  if(moreBtnTop)moreBtnTop.addEventListener("click",function(){fileIn.click()});
+  var blessInput=$("blessInput");
+  if(blessInput)blessInput.addEventListener("input",function(){
+    userBlessing=blessInput.value;
+    var st=$("blessStatus");
+    if(st)st.innerHTML=userBlessText()
+      ?"<b>写好了。</b>生成后二维码里装的就是这句示例文字，只在你下载的文件里。"
+      :"还没写。不写也行，生成后就不放二维码，我不会替你编一句。";
+  });
+  wireRecorder($("blessRecBtn"),$("blessRecAudio"),$("blessRecDl"),$("blessRecNote"),
+    function(){return userBlessText()||"对翻这本相册的人说一句话"});
+  $("moreBtnTop").addEventListener("click",function(){fileIn.click()});
+  $("addTileBtn").addEventListener("click",function(){fileIn.click()});
+  $("orderBackBtn").addEventListener("click",function(){showPeopleStep(true)});
+  $("orderMakeBtn").addEventListener("click",function(){makeBook(false)});
   $("clearBtn").addEventListener("click",function(){
-    objGen++;  
+    objGen++;
     photos=[];persons=[];messageText="";userBlessing="";manualOrder=false;gameSpecs=[];downloaded=false;recognitionBlocked=false;
     removedDups=[];dupReview=null;dupPendingUids={};silentExcludedPhotos=0;againAdultUids=null;againSig="";
-    $("secDup").style.display="none";$("stDup").classList.remove("on");renderDupRemoved();
+    albumStep="people";
+    $("secDup").style.display="none";$("secOrder").style.display="none";
+    $("stDup").classList.remove("on");$("stOrder").classList.remove("on");renderDupRemoved();
     $("afterDl").innerHTML="";$("sizeLine").innerHTML="";
     var pc=$("printCheck");if(pc){pc.hidden=true;pc.innerHTML=""}printCheckSig="";
     $("secPeople").style.display="none";$("book").style.display="none";
     $("st2").classList.remove("on");$("st3").classList.remove("on");
     setBar("还没有照片，先选择几张吧");$("secUpload").scrollIntoView({behavior:"smooth"});
   });
+  wireStripDrag(box);
+}
+function deletePhotoAt(i,btn){
+  if(analyzing||importing)return;
+  var th=btn&&btn.closest?btn.closest("[data-thumb]"):null;
+  if(btn)btn.disabled=true;
+  if(navigator.vibrate)try{navigator.vibrate(30)}catch(e){}
+  var reduced=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function doDelete(){
+    downloaded=false;
+    var delP=photos[i];
+    if(delP)delete dupPendingUids[delP.uid];
+    photos.splice(i,1);
+    if(!photos.length){
+      persons=[];albumStep="people";
+      $("secOrder").style.display="none";
+      $("st2").classList.remove("on");$("stDup").classList.remove("on");$("stOrder").classList.remove("on");
+      setBar("还没有照片，先选择几张吧");
+      $("secUpload").scrollIntoView({behavior:"smooth"});
+      return;
+    }
+    photos.forEach(function(p,pi){guessScene(p,pi)});
+    buildPersons();
+    var anchorP=photos[Math.min(i,photos.length-1)];
+    renderOrder(anchorP?"thumb:"+anchorP.uid:null);
+    if(totalFaceCount()===0){recognitionBlocked=true;setBar("剩下的照片里一张脸都没检出：回上一步点重试分组，或明确选择不用分组直接做")}
+    else setBar("删好了，还剩 "+photos.length+" 张"+(photos.length<MIN_PHOTOS?"，还差 "+(MIN_PHOTOS-photos.length)+" 张到最少 "+MIN_PHOTOS+" 张，点上面「继续添加照片」再加几张":"，排好顺序就可以生成"));
+  }
+  if(th&&!reduced){
+    th.classList.add("deleting");
+    setTimeout(doDelete,370);
+  }else doDelete();
+}
+/* 挤入式拖动：按住照片拖，中间的照片自动让位，松手挤进两张之间。
+   不是交换位置。鼠标直接拖照片；触屏拖「按住拖动」把手，或长按照片。 */
+function wireStripDrag(box){
+  var strip=box.querySelector(".strip");
+  if(!strip)return;
+  box.querySelectorAll("[data-thumb]").forEach(function(th){
+    th.addEventListener("keydown",function(e){
+      var i=+th.dataset.thumb;
+      if(e.key==="ArrowLeft"&&i>0){e.preventDefault();movePhoto(i,i-1)}
+      else if(e.key==="ArrowRight"&&i<photos.length-1){e.preventDefault();movePhoto(i,i+1)}
+    });
+    th.addEventListener("pointerdown",function(e){
+      if(e.button!==undefined&&e.button!==0)return;
+      if(e.target.closest&&e.target.closest("button,select,input,textarea,a"))return;
+      var isHandle=!!(e.target.closest&&e.target.closest("[data-drag-handle]"));
+      var sx=e.clientX,sy=e.clientY;
+      if(e.pointerType==="touch"&&!isHandle){
+        /* 长按照片才开始拖，普通滑动照常滚页面 */
+        var timer=setTimeout(function(){cleanup();beginDrag(e,th)},380);
+        function mv(ev){
+          if(Math.hypot(ev.clientX-sx,ev.clientY-sy)>12){clearTimeout(timer);cleanup()}
+        }
+        function up(){clearTimeout(timer);cleanup()}
+        function cleanup(){
+          document.removeEventListener("pointermove",mv);
+          document.removeEventListener("pointerup",up);
+          document.removeEventListener("pointercancel",up);
+        }
+        document.addEventListener("pointermove",mv);
+        document.addEventListener("pointerup",up);
+        document.addEventListener("pointercancel",up);
+        return;
+      }
+      function mv2(ev){
+        if(Math.hypot(ev.clientX-sx,ev.clientY-sy)>6){cleanup2();beginDrag(ev,th)}
+      }
+      function up2(){cleanup2()}
+      function cleanup2(){
+        document.removeEventListener("pointermove",mv2);
+        document.removeEventListener("pointerup",up2);
+        document.removeEventListener("pointercancel",up2);
+      }
+      document.addEventListener("pointermove",mv2);
+      document.addEventListener("pointerup",up2);
+      document.addEventListener("pointercancel",up2);
+    });
+  });
+  function beginDrag(e,th){
+    if(e.preventDefault)e.preventDefault();
+    var from=+th.dataset.thumb;
+    var items=Array.prototype.slice.call(strip.querySelectorAll("[data-thumb]"));
+    if(items.length<2)return;
+    var scrollX=window.scrollX||0,scrollY=window.scrollY||0;
+    var rects=items.map(function(el){
+      var r=el.getBoundingClientRect();
+      return{left:r.left+scrollX,top:r.top+scrollY,right:r.right+scrollX,
+        bottom:r.bottom+scrollY,width:r.width,height:r.height,
+        cx:r.left+scrollX+r.width/2};
+    });
+    var srcRect=th.getBoundingClientRect();
+    var clone=th.cloneNode(true);
+    clone.classList.add("drag-clone");
+    clone.removeAttribute("data-thumb");
+    clone.removeAttribute("data-anchor");
+    clone.style.width=srcRect.width+"px";
+    clone.style.height=srcRect.height+"px";
+    clone.style.left=srcRect.left+"px";
+    clone.style.top=srcRect.top+"px";
+    document.body.appendChild(clone);
+    th.classList.add("drag-src");
+    items.forEach(function(el){el.classList.add("shift")});
+    if(navigator.vibrate)try{navigator.vibrate(15)}catch(err){}
+    var offX=e.clientX-srcRect.left,offY=e.clientY-srcRect.top;
+    var insert=from;
+    function preventTouch(ev){ev.preventDefault()}
+    document.addEventListener("touchmove",preventTouch,{passive:false});
+    function applyShift(){
+      /* 预览顺序：抽走被拖的，再挤进 insert 处；其余照片滑到新位置让位 */
+      var order=items.filter(function(el,i){return i!==from});
+      order.splice(insert,0,items[from]);
+      var slotOf={};
+      order.forEach(function(el,slot){slotOf[items.indexOf(el)]=slot});
+      items.forEach(function(el,i){
+        if(i===from){el.style.transform="";return}
+        var slot=slotOf[i];
+        var dx=rects[slot].left-rects[i].left;
+        var dy=rects[slot].top-rects[i].top;
+        el.style.transform=(dx||dy)?("translate("+dx+"px,"+dy+"px)"):"";
+      });
+    }
+    function move(ev){
+      clone.style.left=(ev.clientX-offX)+"px";
+      clone.style.top=(ev.clientY-offY)+"px";
+      if(ev.clientY<90)window.scrollBy(0,-16);
+      else if(ev.clientY>window.innerHeight-120)window.scrollBy(0,16);
+      var px=ev.clientX+(window.scrollX||0);
+      var py=ev.clientY+(window.scrollY||0);
+      var idx=0;
+      items.forEach(function(el,i){
+        if(i===from)return;
+        var r=rects[i];
+        if(py>r.bottom||(py>=r.top&&py<=r.bottom&&px>r.cx))idx++;
+      });
+      if(idx!==insert){insert=idx;applyShift()}
+    }
+    function finish(commit){
+      document.removeEventListener("pointermove",move);
+      document.removeEventListener("pointerup",up);
+      document.removeEventListener("pointercancel",cancel);
+      document.removeEventListener("touchmove",preventTouch);
+      clone.remove();
+      items.forEach(function(el){
+        el.classList.remove("shift");
+        el.style.transform="";
+      });
+      th.classList.remove("drag-src");
+      if(commit&&insert!==from)movePhoto(from,insert);
+      else if(commit)setBar("还是第 "+(from+1)+" 张：把照片拖到两张之间松手，就能挤进去");
+    }
+    function up(){finish(true)}
+    function cancel(){finish(false)}
+    document.addEventListener("pointermove",move);
+    document.addEventListener("pointerup",up);
+    document.addEventListener("pointercancel",cancel);
+    move(e);
+  }
 }
 
 function albumTitle(){return $("albumTitle").value.trim()||currentTheme().albumTitle(babyName())}
@@ -10709,7 +11083,7 @@ function chooseLayout(p,prev,used,history){
   }else if(!(busy!==null&&busy>=0.62)){
     score.breath-=1.6;  
   }
-  if(p.scene==="出门")score.full+=0.8;
+  if(p.scene==="出门"||p.scene==="出门玩")score.full+=0.8;
   if(p.scene==="睡觉")score.arch+=0.8;
    
   if(readLargeTheme()){score.full=-99;score.film=-99;score.breath=-99}
@@ -11311,7 +11685,7 @@ function makeGameSpecs(){
       function(p){return countFacesIn(p)===1&&p.people.has(heroRole())&&p.people.size===1},
       "里只有一个人"),
     makeFindSceneSpec("outdoor","找一找，哪张照片是在外面拍的？",
-      function(p){return p.sceneConf==="high"&&["出门","风景","旅行","在路上"].indexOf(p.scene)>=0},"是在外面拍的")
+      function(p){return p.sceneConf==="high"&&["出门","出门玩","风景","旅行","在路上"].indexOf(p.scene)>=0},"是在外面拍的")
   ].forEach(function(s){if(s)groups.find.push(s)});
    
   var counts=photos.map(function(p,i){return{i:i,n:countFacesIn(p)}})
@@ -12088,6 +12462,7 @@ function againSnapshotState(){
     dupPendingUids:Object.assign({},dupPendingUids),
     adultUids:againAdultUids?Object.assign({},againAdultUids):null,
     peopleDisplay:$("secPeople").style.display,
+    orderDisplay:$("secOrder").style.display,
     title:$("albumTitle")?$("albumTitle").value:"",
     photos:photos.map(function(p){return{p:p,title:p.title,body:p.body,manual:p.manual,
       scene:p.scene,sceneManual:p.sceneManual,sceneConf:p.sceneConf,src:p.src,
@@ -12104,6 +12479,7 @@ function startAgainBook(){
   var wasBaby=currentAudience==="baby";
   $("book").style.display="none";
   $("secPeople").style.display="none";
+  $("secOrder").style.display="none";
   $("againBar").hidden=false;
   if(wasBaby){
     setAudience("family");
@@ -12143,7 +12519,9 @@ function cancelAgainBook(){
   $("againBar").hidden=true;
   applyLineUI();renderPickers();
   $("secPeople").style.display=s.peopleDisplay;
+  $("secOrder").style.display=s.orderDisplay||"none";
   if(s.peopleDisplay==="block"&&persons.length)renderPeople();
+  if(s.orderDisplay==="block")renderOrder();
   if(window.__wizardFinish)window.__wizardFinish(photos.length,true);
   $("book").style.display="block";$("st3").classList.add("on");
   showPage();
@@ -12153,10 +12531,12 @@ function cancelAgainBook(){
 function confirmAgainBook(){
   if(!againMode)return;
   var peopleDisplay=againSnapshot?againSnapshot.peopleDisplay:"block";
+  var orderDisplay=againSnapshot?againSnapshot.orderDisplay:"none";
   againMode=false;againSnapshot=null;againSig="";
   downloaded=false;
   $("againBar").hidden=true;
   $("secPeople").style.display=peopleDisplay;
+  $("secOrder").style.display=orderDisplay||"none";
   if(window.__wizardFinish)window.__wizardFinish(photos.length,true);
   setBar("正在用同一批照片再做一本：分组、称呼和挑好的重复照片都留着");
   makeBook(false);
@@ -12216,24 +12596,30 @@ function makeBook(instant){
    
   if(Object.keys(dupPendingUids).length){
     var dupGroups=pendingDupGroups();
-    if(dupGroups.length){startDupReview(dupGroups);return}
+    if(dupGroups.length){startDupReview(dupGroups,"book");return}
     dupPendingUids={};
   }
-  $("stDup").classList.add("on");  
-   
+  $("stDup").classList.add("on");
+  $("stOrder").classList.add("on");
+
   enhanceAll().then(function(){finishMakeBook(instant)});
 }
 function finishMakeBook(instant){
-  regenerateCaptions();           
+  regenerateCaptions();
   makeGameSpecs();
   pages=buildPages(false);cur=0;
+  albumStep="book";
+  setTopStep("第 5 步 · 成册下载");
   $("book").style.display="block";$("st3").classList.add("on");
   $("sizeLine").innerHTML=sizeLineHTML();
   showPage();$("book").scrollIntoView({behavior:instant?"auto":"smooth"});
    
   setBar("相册做好啦：共 "+photos.length+" 张照片、"+pages.length+" 页，翻翻看，没问题就下载存好");
 }
-$("makeBtn").addEventListener("click",function(){makeBook(false)});
+$("makeBtn").addEventListener("click",function(){
+  if(albumStep==="people")goNextFromPeople();
+  else makeBook(false);
+});
 document.querySelectorAll("[data-cover-style]").forEach(function(b){
   b.addEventListener("click",function(){setCoverStyle(+b.getAttribute("data-cover-style"))});
 });
@@ -12334,8 +12720,8 @@ $("readBtn").addEventListener("click",function(){
   speakText(text);
 });
 $("backBtn").addEventListener("click",function(){
-  $("book").style.display="none";$("st3").classList.remove("on");
-  $("secPeople").scrollIntoView({behavior:"smooth"});
+  $("st3").classList.remove("on");
+  showOrderStep(true);
 });
 
 function toDataURL(src){
@@ -12751,6 +13137,8 @@ function setAudience(id){
     syncPeople();
     if($("secPeople").style.display!=="none")renderPeople();
   }
+  photos.forEach(function(ph,i){if(!ph.sceneManual){try{guessScene(ph,i)}catch(e){}}});
+  if($("secOrder").style.display==="block")renderOrder();
   photos.forEach(function(ph){delete ph._treat;if(!againMode&&!ph.manual){ph.title="";ph.body=""}});
   gameSpecs.forEach(function(g){delete g._treat});
   applyLineUI();renderPickers();
@@ -12888,7 +13276,7 @@ initModelLazy();
     var big0=big?big.textContent:"",sub0=sub?sub.innerHTML:"";
     ["dragenter","dragover"].forEach(function(ev){dropEl.addEventListener(ev,function(){
       if(big)big.textContent="松手，就开始做";
-      if(sub)sub.innerHTML="照片放进来，我先分组<br>你确认分组，最后再挑重复照片";})});
+      if(sub)sub.innerHTML="照片放进来，我先认人分组<br>你确认谁是谁，再挑重复、排顺序";})});
     ["dragleave","drop"].forEach(function(ev){dropEl.addEventListener(ev,function(){
       if(big)big.textContent=big0;if(sub)sub.innerHTML=sub0;})});
   }
@@ -12896,10 +13284,10 @@ initModelLazy();
   var steps=document.querySelector(".steps");
   function syncSteps(){
     if(!steps)return;
-    var ids=["st1","st2","stDup","st3"],done=0;
+    var ids=["st1","st2","stDup","stOrder","st3"],done=0;
     ids.forEach(function(id){var el=document.getElementById(id);
       if(el&&el.classList.contains("on"))done++});
-    steps.style.setProperty("--step-pct",(12+done/4*88)+"%");
+    steps.style.setProperty("--step-pct",(8+done/5*92)+"%");
   }
   if(steps&&"MutationObserver" in window){
     new MutationObserver(syncSteps).observe(steps,{attributes:true,subtree:true,attributeFilter:["class"]});
@@ -12977,9 +13365,9 @@ initModelLazy();
     panels.forEach(function(p){if(p)p.hidden=true});
     railItems.forEach(function(li){li.classList.remove("on");li.classList.add("done")});
     doneText.innerHTML=(function(){try{return currentLine().name}catch(e){return "宝宝"}})()+" · "+themeName()+
-      "<span>"+(again?("同一批 "+count+" 张照片，分组留着。"):failed?("已收到 "+count+" 张照片，这次没分出组——下面可以重试，或不用分组直接做。"):(count?("已收到 "+count+" 张照片，人物分好组了——确认谁是谁，就能成册。"):"照片收到，人物分好组了——确认谁是谁，就能成册。"))+"</span>";
+      "<span>"+(again?("同一批 "+count+" 张照片，分组留着。"):failed?("已收到 "+count+" 张照片，这次没分出组——下面可以重试，或不用分组直接做。"):(count?("已收到 "+count+" 张照片，人物分好组了——先确认谁是谁，再挑重复、排顺序和场景。"):"照片收到，人物分好组了——先确认谁是谁，再挑重复、排顺序和场景。"))+"</span>";
     doneBar.hidden=false;postSteps.hidden=false;
-    if(topStep)topStep.textContent=again?"成册下载":"选文案叫法";
+    if(topStep)topStep.textContent=again?"第 5 步 · 成册下载":"第 2 步 · 确认谁是谁";
   }
   document.addEventListener("click",function(e){
     var ab=e.target.closest?e.target.closest("[data-audience]"):null;
