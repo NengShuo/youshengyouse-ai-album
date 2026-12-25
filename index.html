@@ -2667,21 +2667,20 @@ summary{min-height:44px;display:flex;align-items:center;justify-content:center}
   .aud-chip .aud-name{font-size:13.5px;letter-spacing:.02em}
 }
 
-/* 优点前置 + 三步序列图 + 方向区紧凑（点方向直达选主题） */
-.intro{padding:44px 0 30px}
+/* 优点前置 + 方向区紧凑（点方向直达选主题）；三步只保留卡片顶部一条，带小箭头与说明小字 */
+.intro{padding:44px 0 26px}
 .intro-slogan{margin-top:18px}
 .intro-points{margin-top:16px;font-size:15.5px;font-weight:600;letter-spacing:.04em;color:var(--ink);line-height:1.7}
 .intro-points span{color:var(--gold);margin:0 9px;font-weight:400}
 .intro-honest{margin-top:7px;color:var(--sub);font-size:13.5px;line-height:1.75;max-width:600px}
-.seq{display:grid;grid-template-columns:1fr 26px 1fr 26px 1fr;align-items:start;list-style:none;
-  margin:24px 0 0;padding:20px 0 2px;border-top:1px solid var(--line);max-width:640px}
-.seq-step b{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;
-  border:1px solid var(--ink);font-family:var(--serif);font-size:16px;font-weight:700;margin-bottom:10px}
-.seq-step:first-child b{background:var(--accent);border-color:var(--accent);color:#fff}
-.seq-step span{display:block;font-size:16.5px;font-weight:700;letter-spacing:.05em;line-height:1.4}
-.seq-step small{display:block;margin-top:3px;color:var(--sub);font-size:12.5px;line-height:1.6}
-.seq-arrow{display:grid;place-items:center;height:34px;color:var(--gold)}
-.rail{margin-bottom:26px;padding-bottom:18px}
+.rail{display:grid;grid-template-columns:1fr 26px 1fr 26px 1fr;align-items:start;
+  margin-bottom:26px;padding-bottom:18px}
+.rail .rail-item{display:block;padding-right:0;min-width:0}
+.rail .rail-item b{width:34px;height:34px;font-size:16px;margin-bottom:10px}
+.rail .rail-item .rail-name{display:block;font-size:16px;font-weight:700;letter-spacing:.05em;line-height:1.4;color:var(--sub)}
+.rail .rail-item.on .rail-name,.rail .rail-item.done .rail-name{color:var(--ink)}
+.rail .rail-item small{display:block;margin-top:3px;color:var(--sub);font-size:12.5px;font-weight:400;line-height:1.6;letter-spacing:.02em}
+.rail-arrow{display:grid;place-items:center;height:34px;color:var(--gold);list-style:none}
 #panel1 .panel-q{margin-bottom:16px}
 .aud-chip{cursor:pointer}
 .aud-chip:active{transform:scale(.98)}
@@ -2689,15 +2688,46 @@ summary{min-height:44px;display:flex;align-items:center;justify-content:center}
   .intro{padding:30px 0 22px}
   .intro-points{font-size:14.5px}
   .intro-points span{margin:0 6px}
-  .seq{grid-template-columns:1fr 20px 1fr 20px 1fr;margin-top:18px;padding-top:16px}
-  .seq-step b{width:28px;height:28px;font-size:14px;margin-bottom:8px}
-  .seq-arrow{height:28px}
-  .seq-step span{font-size:14.5px}
-  .seq-step small{font-size:11.5px}
-  .rail{margin-bottom:20px;padding-bottom:14px}
+  .rail{grid-template-columns:1fr 20px 1fr 20px 1fr;margin-bottom:20px;padding-bottom:14px}
+  .rail .rail-item b{width:28px;height:28px;font-size:14px;margin-bottom:8px}
+  .rail-arrow{height:28px}
+  .rail .rail-item .rail-name{font-size:14.5px}
+  .rail .rail-item small{font-size:11.5px}
   #panel1 .panel-q{margin-bottom:12px}
 }
 @media (prefers-reduced-motion:reduce){.aud-chip:active{transform:none}}
+
+/* 印出来清不清楚：成册后按原图尺寸估算，只作参考 */
+.print-check{max-width:640px;margin:18px auto 0;background:var(--card);border:1px solid var(--line);
+  border-radius:20px;padding:18px 20px;box-shadow:var(--shadow);text-align:left}
+.print-check[hidden]{display:none}
+.pc-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.pc-head h3{font-family:var(--serif);font-size:18px;letter-spacing:.04em}
+.pc-sizes{display:flex;gap:7px}
+.pc-size{border:1.5px solid var(--line);background:transparent;border-radius:999px;
+  padding:7px 15px;font-size:13.5px;font-weight:600;color:var(--sub);min-height:40px;transition:.15s}
+.pc-size[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.pc-tiers{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.pc-tier{flex:1 1 150px;border:1px solid var(--line);border-radius:14px;padding:10px 13px;line-height:1.55}
+.pc-tier b{display:block;font-size:15px}
+.pc-tier span{color:var(--sub);font-size:12px}
+.pc-tier.clear b{color:#2e7d55}
+.pc-tier.soft b{color:#b07d10}
+.pc-tier.blur b{color:var(--accent)}
+@media (prefers-color-scheme:dark){
+  .pc-tier.clear b{color:#9fe0bb}
+  .pc-tier.soft b{color:#ffd98a}
+}
+.pc-sum{margin-top:13px;font-size:14.5px;line-height:1.8}
+.pc-sum b{color:var(--accent)}
+.pc-note{margin-top:6px;color:var(--sub);font-size:12.5px;line-height:1.75}
+.pc-pages{margin-top:13px;padding-top:13px;border-top:1px solid var(--line);
+  font-size:13.5px;line-height:1.8;color:var(--sub)}
+.pc-pages b{color:var(--ink)}
+@media(max-width:560px){
+  .print-check{padding:16px}
+  .pc-tier{flex-basis:calc(50% - 4px)}
+}
 
 </style>
 </head>
@@ -2719,20 +2749,15 @@ summary{min-height:44px;display:flex;align-items:center;justify-content:center}
       <p class="intro-slogan">照片不舍得删，就给它<em>找个家</em>。</p>
       <p class="intro-points">自动分组<span aria-hidden="true">·</span>排版写文案<span aria-hidden="true">·</span>大人美颜调色<span aria-hidden="true">·</span>宝宝小游戏</p>
       <p class="intro-honest">照片只在本机处理，不上传、不收集，打开就能用。录音是本机试录，能回放，刷新就没了，下载存好才留得住；二维码里装的是你写的那句话。</p>
-      <ol class="seq" aria-label="制作顺序：第一步选方向，第二步选主题，第三步选照片，自动成册">
-        <li class="seq-step"><b>1</b><span>选方向</span><small>点一下，直接下一步</small></li>
-        <li class="seq-arrow" aria-hidden="true"><svg width="22" height="10" viewBox="0 0 22 10" fill="none"><path d="M1 5h18M15.5 1.5 19 5l-3.5 3.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></li>
-        <li class="seq-step"><b>2</b><span>选主题</span><small>照着封面样张挑一套</small></li>
-        <li class="seq-arrow" aria-hidden="true"><svg width="22" height="10" viewBox="0 0 22 10" fill="none"><path d="M1 5h18M15.5 1.5 19 5l-3.5 3.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></li>
-        <li class="seq-step"><b>3</b><span>选照片</span><small>自动分组排版成册</small></li>
-      </ol>
     </div>
 
     <div class="wizard" id="wizard">
       <ol class="rail" id="rail" aria-label="制作步骤">
-        <li class="rail-item on" data-rail="1"><b>1</b><span>创作方向</span></li>
-        <li class="rail-item" data-rail="2"><b>2</b><span>选一种主题</span></li>
-        <li class="rail-item" data-rail="3"><b>3</b><span>选择照片</span></li>
+        <li class="rail-item on" data-rail="1"><b>1</b><span class="rail-name">创作方向</span><small>点一下，直接下一步</small></li>
+        <li class="rail-arrow" aria-hidden="true"><svg width="22" height="10" viewBox="0 0 22 10" fill="none"><path d="M1 5h18M15.5 1.5 19 5l-3.5 3.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></li>
+        <li class="rail-item" data-rail="2"><b>2</b><span class="rail-name">选一种主题</span><small>照着封面挑一套</small></li>
+        <li class="rail-arrow" aria-hidden="true"><svg width="22" height="10" viewBox="0 0 22 10" fill="none"><path d="M1 5h18M15.5 1.5 19 5l-3.5 3.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></li>
+        <li class="rail-item" data-rail="3"><b>3</b><span class="rail-name">选择照片</span><small>自动分组排版成册，识别人</small></li>
       </ol>
 
       <div class="done-bar" id="doneBar" hidden>
@@ -2868,6 +2893,7 @@ summary{min-height:44px;display:flex;align-items:center;justify-content:center}
     </div>
     <p class="grade-note" id="gradeNote" role="status"></p>
     <p class="size-line" id="sizeLine"></p>
+    <div class="print-check" id="printCheck" hidden></div>
     <div id="afterDl"></div>
     <p class="hint">下载的是一个 HTML 文件，寄语页和说话页都在里面（宝宝相册的游戏页答案折叠着，星星页可以打印出来涂），离线也能打开，自己保存好就能翻着看，不用装任何软件。<br>你手动改过的文案和选过的示例叫法，重新生成时不会被覆盖。做完记得下载存好。</p>
   </section>
@@ -10149,6 +10175,7 @@ function renderPeople(anchor){
     removedDups=[];dupReview=null;dupPendingUids={};silentExcludedPhotos=0;
     $("secDup").style.display="none";$("stDup").classList.remove("on");renderDupRemoved();
     $("afterDl").innerHTML="";$("sizeLine").innerHTML="";
+    var pc=$("printCheck");if(pc){pc.hidden=true;pc.innerHTML=""}printCheckSig="";
     $("secPeople").style.display="none";$("book").style.display="none";
     $("st2").classList.remove("on");$("st3").classList.remove("on");
     setBar("还没有照片，先选择几张吧");$("secUpload").scrollIntoView({behavior:"smooth"});
@@ -11616,6 +11643,72 @@ function refreshGrade(msg){
   });
 }
 
+/* 印出来清不清楚：用导入时记下的原图宽高（origW/origH，压缩前尺寸），
+   按整页方版估算有效分辨率 = 短边像素 ÷ (cm ÷ 2.54)，四舍五入后分三档。
+   只读尺寸元数据，不阻止下载。 */
+var printCheckCm=20,printCheckSig="";
+function printTier(p,cm){
+  if(!p.origW||!p.origH)return "unknown";
+  var dpi=Math.round(Math.min(p.origW,p.origH)/(cm/2.54));
+  return dpi>=240?"clear":dpi>=150?"soft":"blur";
+}
+function renderPrintCheck(force){
+  var box=$("printCheck");if(!box)return;
+  if(!photos.length||!pages.length){box.hidden=true;box.innerHTML="";printCheckSig="";return}
+  var sig=printCheckCm+"|"+photos.map(function(p){return p.uid+":"+(p.origW||0)+"x"+(p.origH||0)}).join(",")+
+    "|"+pages.map(function(pg){return pg.type}).join(",");
+  if(!force&&sig===printCheckSig&&!box.hidden)return;
+  printCheckSig=sig;
+  var n={clear:0,soft:0,blur:0,unknown:0};
+  photos.forEach(function(p){n[printTier(p,printCheckCm)]++});
+  var sum;
+  if(n.blur>0)
+    sum="有 <b>"+n.blur+" 张</b>按整页大小印会糊。建议换手机里的原图（别用微信压缩图或截图）"+
+      (printCheckCm===20?"，或改选 15×15cm":"")+"，或让这几张在版式里放小一点。";
+  else if(n.soft>0)
+    sum="没有会糊的，<b>"+n.soft+" 张</b>能印、细节偏软。想更清楚就换手机原图（别用微信压缩图或截图）"+
+      (printCheckCm===20?"，或改选 15×15cm":"")+"，或在版式里放小一点。";
+  else if(n.clear>0)
+    sum="查到的 <b>"+n.clear+" 张</b>都清晰，按整页大小印也没问题。";
+  else
+    sum="这批照片没查到原图尺寸，暂时估不了清不清楚。";
+  if(n.unknown>0&&(n.clear>0||n.soft>0||n.blur>0))
+    sum+="另有 "+n.unknown+" 张没查到尺寸，没算进上面。";
+  var typeNames=[["cover","封面"],["spine","书脊页"],["photo","照片页"],["divider","章节页"],
+    ["game","游戏页"],["stars","星星页"],["speak","说话页"],["slowtalk","口述页"],
+    ["message","寄语页"],["gradtimeline","时间线页"],["gradsign","签名页"],["gradfuture","未来页"],["back","封底"]];
+  var typeCount={};
+  pages.forEach(function(pg){typeCount[pg.type]=(typeCount[pg.type]||0)+1});
+  var parts=[];
+  typeNames.forEach(function(t){if(typeCount[t[0]])parts.push(t[1]+" "+typeCount[t[0]]+" 页")});
+  var known=typeNames.reduce(function(s,t){return s+(typeCount[t[0]]||0)},0);
+  if(pages.length-known>0)parts.push("其他 "+(pages.length-known)+" 页");
+  box.innerHTML=
+    '<div class="pc-head"><h3>印出来清不清楚</h3>'+
+    '<div class="pc-sizes" role="group" aria-label="选择印刷尺寸">'+
+    [15,20].map(function(cm){
+      return '<button type="button" class="pc-size" data-pc-cm="'+cm+'" aria-pressed="'+
+        String(cm===printCheckCm)+'">'+cm+'×'+cm+'cm</button>';
+    }).join("")+'</div></div>'+
+    '<div class="pc-tiers">'+
+    '<div class="pc-tier clear"><b>清晰 '+n.clear+' 张</b><span>≥240，细节够用</span></div>'+
+    '<div class="pc-tier soft"><b>能印 '+n.soft+' 张</b><span>150–239，细节偏软</span></div>'+
+    '<div class="pc-tier blur"><b>太小会糊 '+n.blur+' 张</b><span>&lt;150，建议换原图</span></div>'+
+    (n.unknown>0?'<div class="pc-tier"><b>没查到尺寸 '+n.unknown+' 张</b><span>不算清晰，也不算糊</span></div>':"")+
+    '</div>'+
+    '<p class="pc-sum">'+sum+'</p>'+
+    '<p class="pc-note">按整页大小估算，实际版式照片更小时更清晰。检查只作参考，不影响下载。</p>'+
+    '<p class="pc-pages">已用照片 <b>'+photos.length+' 张</b> · 本册实际 <b>'+pages.length+' 页</b>（'+
+    parts.join(" · ")+'）</p>';
+  box.hidden=false;
+  box.querySelectorAll("[data-pc-cm]").forEach(function(b){
+    b.addEventListener("click",function(){
+      printCheckCm=+b.getAttribute("data-pc-cm");
+      renderPrintCheck(true);
+    });
+  });
+}
+
 function showPage(){
   $("stage").innerHTML=pages[cur].html;
   ensureFontsForHTML(pages[cur].html);  
@@ -11647,6 +11740,7 @@ function showPage(){
     if(e.target.closest("button")||e.target.closest("textarea")||e.target.closest("details"))return;
     burstHearts(pageEl,e);
   });
+  renderPrintCheck(false);
 }
 function burstHearts(el,e){
   var r=el.getBoundingClientRect();
