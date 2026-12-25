@@ -2666,6 +2666,39 @@ summary{min-height:44px;display:flex;align-items:center;justify-content:center}
   .aud-chip .aud-icon svg{width:18px;height:18px}
   .aud-chip .aud-name{font-size:13.5px;letter-spacing:.02em}
 }
+
+/* 优点前置 + 三步序列图 + 方向区紧凑（点方向直达选主题） */
+.intro{padding:44px 0 30px}
+.intro-slogan{margin-top:18px}
+.intro-points{margin-top:16px;font-size:15.5px;font-weight:600;letter-spacing:.04em;color:var(--ink);line-height:1.7}
+.intro-points span{color:var(--gold);margin:0 9px;font-weight:400}
+.intro-honest{margin-top:7px;color:var(--sub);font-size:13.5px;line-height:1.75;max-width:600px}
+.seq{display:grid;grid-template-columns:1fr 26px 1fr 26px 1fr;align-items:start;list-style:none;
+  margin:24px 0 0;padding:20px 0 2px;border-top:1px solid var(--line);max-width:640px}
+.seq-step b{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;
+  border:1px solid var(--ink);font-family:var(--serif);font-size:16px;font-weight:700;margin-bottom:10px}
+.seq-step:first-child b{background:var(--accent);border-color:var(--accent);color:#fff}
+.seq-step span{display:block;font-size:16.5px;font-weight:700;letter-spacing:.05em;line-height:1.4}
+.seq-step small{display:block;margin-top:3px;color:var(--sub);font-size:12.5px;line-height:1.6}
+.seq-arrow{display:grid;place-items:center;height:34px;color:var(--gold)}
+.rail{margin-bottom:26px;padding-bottom:18px}
+#panel1 .panel-q{margin-bottom:16px}
+.aud-chip{cursor:pointer}
+.aud-chip:active{transform:scale(.98)}
+@media(max-width:760px){
+  .intro{padding:30px 0 22px}
+  .intro-points{font-size:14.5px}
+  .intro-points span{margin:0 6px}
+  .seq{grid-template-columns:1fr 20px 1fr 20px 1fr;margin-top:18px;padding-top:16px}
+  .seq-step b{width:28px;height:28px;font-size:14px;margin-bottom:8px}
+  .seq-arrow{height:28px}
+  .seq-step span{font-size:14.5px}
+  .seq-step small{font-size:11.5px}
+  .rail{margin-bottom:20px;padding-bottom:14px}
+  #panel1 .panel-q{margin-bottom:12px}
+}
+@media (prefers-reduced-motion:reduce){.aud-chip:active{transform:none}}
+
 </style>
 </head>
 <body>
@@ -2684,8 +2717,15 @@ summary{min-height:44px;display:flex;align-items:center;justify-content:center}
       <p class="intro-kicker"><span class="seal" aria-hidden="true">声</span>一本会说话的相册</p>
       <h1 class="brand-hero">有声有色<em>AI相册</em></h1>
       <p class="intro-slogan">照片不舍得删，就给它<em>找个家</em>。</p>
-      <p class="intro-lede">三步做完：把同类照片归到一起、排版、写文案、留声音，我来；宝宝相册还能玩躲猫猫、指一指、学声音、数一数。</p>
-      <p class="intro-lede"><b>照片只在本机浏览器里处理，不上传、不收集，打开就能用。</b>做完下载成一个文件，存在你自己手里。</p>
+      <p class="intro-points">自动分组<span aria-hidden="true">·</span>排版写文案<span aria-hidden="true">·</span>大人美颜调色<span aria-hidden="true">·</span>宝宝小游戏</p>
+      <p class="intro-honest">照片只在本机处理，不上传、不收集，打开就能用。录音是本机试录，能回放，刷新就没了，下载存好才留得住；二维码里装的是你写的那句话。</p>
+      <ol class="seq" aria-label="制作顺序：第一步选方向，第二步选主题，第三步选照片，自动成册">
+        <li class="seq-step"><b>1</b><span>选方向</span><small>点一下，直接下一步</small></li>
+        <li class="seq-arrow" aria-hidden="true"><svg width="22" height="10" viewBox="0 0 22 10" fill="none"><path d="M1 5h18M15.5 1.5 19 5l-3.5 3.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></li>
+        <li class="seq-step"><b>2</b><span>选主题</span><small>照着封面样张挑一套</small></li>
+        <li class="seq-arrow" aria-hidden="true"><svg width="22" height="10" viewBox="0 0 22 10" fill="none"><path d="M1 5h18M15.5 1.5 19 5l-3.5 3.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></li>
+        <li class="seq-step"><b>3</b><span>选照片</span><small>自动分组排版成册</small></li>
+      </ol>
     </div>
 
     <div class="wizard" id="wizard">
@@ -2708,15 +2748,10 @@ summary{min-height:44px;display:flex;align-items:center;justify-content:center}
 
       <div class="panel" id="panel1">
         <h2 class="panel-q" tabindex="-1">创作方向</h2>
-        <p class="panel-sub">宝宝、生日、爱情·情侣、婚礼、纪念日、旅游、毕业、贺寿、宠物、回忆录——先定方向，后面的主题和文案都跟着它走。生日、爱情·情侣、纪念日、旅游、回忆录跨年龄，下一步主题按青年/中年/长辈分档，长辈主题大字易读。婚礼是结婚那一天；纪念日是往后值得纪念的日子；回忆录把一辈子的照片讲成故事。</p>
         <div class="line-picker" id="linePicker">
-          <div class="aud-row" id="audienceRow" role="group" aria-label="选择创作方向"></div>
+          <div class="aud-row" id="audienceRow" role="group" aria-label="选择创作方向，点选后直接进入选主题"></div>
         </div>
         <div class="notice" id="notice" role="status"></div>
-        <div class="panel-foot">
-          <span class="foot-hint">选一个方向，往下走</span>
-          <button class="btn btn-main panel-next" id="next1" type="button">下一步：选主题&nbsp;→</button>
-        </div>
       </div>
 
       <div class="panel" id="panel2" hidden>
@@ -12178,7 +12213,7 @@ function setAudience(id){
     if(filterMode==="auto"&&photos.length)refreshGrade(null);else syncGradeBtns();
     setBar("换成「"+a.name+"」方向了：主题、文案、封面尾页整套换好"+(gamesEnabled()?"，宝宝游戏也跟着换":"，这个方向不做找一找游戏")+"，人物叫法请重新确认");
   }else{
-    setBar("选好「"+a.name+"」方向，下一步选一种主题");
+    setBar("选好「"+a.name+"」方向，来选一种主题");
   }
   var n=$("notice");if(n){n.classList.remove("show");n.textContent=""}
 }
@@ -12403,7 +12438,14 @@ initModelLazy();
     doneBar.hidden=false;postSteps.hidden=false;
     if(topStep)topStep.textContent="选文案叫法";
   }
-  document.getElementById("next1").addEventListener("click",function(){go(2,true)});
+  document.addEventListener("click",function(e){
+    var ab=e.target.closest?e.target.closest("[data-audience]"):null;
+    if(!ab||step!==1||finished)return;
+    go(2,false);
+    if(wizard.getBoundingClientRect().top<0)wizard.scrollIntoView({block:"start"});
+    var q=panels[2]&&panels[2].querySelector(".panel-q");
+    if(q)q.focus({preventScroll:true});
+  });
   document.getElementById("next2").addEventListener("click",function(){go(3,true)});
   wizard.querySelectorAll("[data-back]").forEach(function(b){
     b.addEventListener("click",function(){go(+b.getAttribute("data-back"),true)});
