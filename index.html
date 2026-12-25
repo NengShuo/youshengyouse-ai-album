@@ -2729,6 +2729,21 @@ summary{min-height:44px;display:flex;align-items:center;justify-content:center}
   .pc-tier{flex-basis:calc(50% - 4px)}
 }
 
+/* 再做一本：成册后紧邻印前检查的单个入口；向导内的取消条 */
+.again-book{max-width:640px;margin:18px auto 0;background:var(--card);border:1px solid var(--line);
+  border-radius:20px;padding:18px 20px;box-shadow:var(--shadow);text-align:left}
+.again-book[hidden]{display:none}
+.again-book h3{font-family:var(--serif);font-size:18px;letter-spacing:.04em;line-height:1.6}
+.again-book p{margin-top:6px;color:var(--sub);font-size:14px;line-height:1.8}
+.again-book .btn{margin-top:14px}
+.again-bar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;background:var(--accent-soft);
+  border:1px solid var(--line);border-radius:16px;padding:13px 16px;margin-bottom:16px;
+  font-size:14.5px;line-height:1.75;text-align:left}
+.again-bar[hidden]{display:none}
+.again-bar p{flex:1 1 260px}
+.again-bar .btn{flex:none;font-size:14px;padding:10px 18px}
+@media(max-width:560px){.again-book{padding:16px}.again-bar .btn{width:100%}}
+
 </style>
 </head>
 <body>
@@ -2757,7 +2772,7 @@ summary{min-height:44px;display:flex;align-items:center;justify-content:center}
         <li class="rail-arrow" aria-hidden="true"><svg width="22" height="10" viewBox="0 0 22 10" fill="none"><path d="M1 5h18M15.5 1.5 19 5l-3.5 3.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></li>
         <li class="rail-item" data-rail="2"><b>2</b><span class="rail-name">选一种主题</span><small>照着封面挑一套</small></li>
         <li class="rail-arrow" aria-hidden="true"><svg width="22" height="10" viewBox="0 0 22 10" fill="none"><path d="M1 5h18M15.5 1.5 19 5l-3.5 3.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></li>
-        <li class="rail-item" data-rail="3"><b>3</b><span class="rail-name">选择照片</span><small>自动分组排版成册，识别人</small></li>
+        <li class="rail-item" data-rail="3"><b>3</b><span class="rail-name">选择照片</span><small>自动分组、排版成册</small></li>
       </ol>
 
       <div class="done-bar" id="doneBar" hidden>
@@ -2769,6 +2784,11 @@ summary{min-height:44px;display:flex;align-items:center;justify-content:center}
         <div class="step" id="st2"><b>2</b>确认分组</div>
         <div class="step" id="stDup"><b>3</b>挑重复照片</div>
         <div class="step" id="st3"><b>4</b>成册下载</div>
+      </div>
+
+      <div class="again-bar" id="againBar" hidden>
+        <p><b>再做一本</b> · 照片和分组都留着，不用重新选择照片、不用重新分组。选好方向和主题，点「用这个主题，再做一本」，就用同一批照片成册。</p>
+        <button class="btn btn-ghost" id="againCancelBtn" type="button">取消，回到当前这本</button>
       </div>
 
       <div class="panel" id="panel1">
@@ -2894,6 +2914,7 @@ summary{min-height:44px;display:flex;align-items:center;justify-content:center}
     <p class="grade-note" id="gradeNote" role="status"></p>
     <p class="size-line" id="sizeLine"></p>
     <div class="print-check" id="printCheck" hidden></div>
+    <div class="again-book" id="againBook" hidden></div>
     <div id="afterDl"></div>
     <p class="hint">下载的是一个 HTML 文件，寄语页和说话页都在里面（宝宝相册的游戏页答案折叠着，星星页可以打印出来涂），离线也能打开，自己保存好就能翻着看，不用装任何软件。<br>你手动改过的文案和选过的示例叫法，重新生成时不会被覆盖。做完记得下载存好。</p>
   </section>
@@ -4537,7 +4558,8 @@ var customRoles=[];
 var manualOrder=false;  
 var analyzing=false, modelState="idle", orderSeq=0, recognitionBlocked=false;
 var importing=false, downloaded=false;
-var dupReview=null, removedDups=[], photoUidSeq=0;  
+var dupReview=null, removedDups=[], photoUidSeq=0;
+var againMode=false, againSnapshot=null, againAdultUids=null, againSig="";  
 var dupPendingUids={};  
 var silentExcludedPhotos=0;  
 
@@ -7461,7 +7483,7 @@ function startDupReview(groups){
   $("secDup").style.display="block";
   $("stDup").classList.add("on");
   var c=dupCounts();
-  setBar("人认完了，最后挑重复：发现 "+dupReview.groups.length+" 组重复/高度类似照片（涉及 "+c.involved+
+  setBar("分组完成，最后挑重复：发现 "+dupReview.groups.length+" 组重复/高度类似照片（涉及 "+c.involved+
     " 张），选好去留就生成相册，不选就按推荐只留更清晰/更大的那张");
   renderDupReview();
   try{$("secDup").scrollIntoView({behavior:"smooth"})}catch(e){}
@@ -7478,7 +7500,7 @@ function renderDupReview(){
     (c.maybe?'<b>'+c.maybe+' 组</b>只是有点像（比如连拍时表情、动作变了），我拿不准，默认全部保留':'')+
     '。留哪张你说了算。</div>';
   html+='<p class="dup-note">剔除只是<b>不进相册</b>，不会删你手机里的原文件，选完之后也能恢复。'+
-    '每组至少留一张；点照片或下面的按钮就能改去留。不想逐组选，点「按推荐剔除重复」再点生成相册就行，人物不用重新认。</p>';
+    '每组至少留一张；点照片或下面的按钮就能改去留。不想逐组选，点「按推荐剔除重复」再点生成相册就行，不用重新分组。</p>';
   html+='<div class="dup-actions">'+
     '<button class="btn btn-butter" id="dupRecBtn">按推荐剔除重复</button>'+
     '<button class="btn btn-ghost" id="dupKeepAllBtn">全部保留，不剔除</button>'+
@@ -7637,7 +7659,7 @@ function renderDupRemoved(){
   var box=$("dupRemovedBox");if(!box)return;
   if(!removedDups.length){box.innerHTML="";return}
   var html='<div class="dup-removed"><h3 class="art">已剔除的重复照片（'+removedDups.length+' 张）</h3>'+
-    '<p>这些照片按你的选择不进相册，你手机里的原文件没有动。改主意了点恢复，它们会重新进相册（已经认过人了，不用重新认）；刷新页面后这个恢复入口就没了（照片本身还在你手机里）。</p>'+
+    '<p>这些照片按你的选择不进相册，你手机里的原文件没有动。改主意了点恢复，它们会重新进相册（分组结果还在，不用重新分组）；刷新页面后这个恢复入口就没了（照片本身还在你手机里）。</p>'+
     '<div class="r-thumbs">'+removedDups.map(function(p){
       return '<div class="r-item"><img src="'+p.src+'" alt="已剔除的重复照片">'+
         '<button data-restore-dup="'+p.uid+'">恢复这张</button></div>';
@@ -7681,7 +7703,7 @@ function restoreDups(uids){
     analyze();return;
   }
   buildPersons();renderPeople();
-  showNotice("已恢复 "+back.length+" 张照片进相册，人物不用重新认，确认好点「生成相册」就行。"+overNote);
+  showNotice("已恢复 "+back.length+" 张照片进相册，不用重新分组，确认好点「生成相册」就行。"+overNote);
   setBar("已恢复 "+back.length+" 张，共 "+photos.length+" 张，确认好就可以生成");
 }
 function addFiles(files){
@@ -9418,7 +9440,7 @@ function recognitionError(title,msg,detail){
     fileIn.click();
   });
   $("continueNoRecBtn").addEventListener("click",continueWithoutRecognition);
-  setBar("分析没跑成：先点重试分组，我不会假装认成功就生成");
+  setBar("分析没跑成：先点重试分组，我不会假装分组成功就生成");
   try{$("secPeople").scrollIntoView({behavior:"smooth"})}catch(e){}
 }
 async function analyze(autoMake){
@@ -9527,7 +9549,7 @@ async function analyze(autoMake){
       return;
     }
     try{
-      buildPersons();status("认完啦",96);await enhanceAll();
+      buildPersons();status("分组完成",96);await enhanceAll();
       analyzing=false;box.innerHTML="";renderPeople();
     }catch(err){
       console.error("buildPersons/renderPeople failed",err);
@@ -9855,7 +9877,7 @@ function reportHTML(){
   else if(totalFaces===0)
     html+="<b>一张脸都没检出，分组没跑成</b>，下面没有编造的人物。点「重试分组」再跑一遍，或加几张正脸清楚的照片。";
   else if(failedIdx.length)
-    html+="<b>第 "+failedIdx.join("、")+" 张分组失败</b>，其余照片已认完。点「重试分组」可以把失败的也补上。";
+    html+="<b>第 "+failedIdx.join("、")+" 张分组失败</b>，其余照片已分好组。点「重试分组」可以把失败的也补上。";
    
   var clusterStr=persons.map(function(per,i){
     return "簇"+(i+1)+" "+personLabel(per)+" "+per.count+"张照片/"+per.members.length+"张脸"+(per.solo?"（只出现一次）":"");
@@ -10172,7 +10194,7 @@ function renderPeople(anchor){
   $("clearBtn").addEventListener("click",function(){
     objGen++;  
     photos=[];persons=[];messageText="";userBlessing="";manualOrder=false;gameSpecs=[];downloaded=false;recognitionBlocked=false;
-    removedDups=[];dupReview=null;dupPendingUids={};silentExcludedPhotos=0;
+    removedDups=[];dupReview=null;dupPendingUids={};silentExcludedPhotos=0;againAdultUids=null;againSig="";
     $("secDup").style.display="none";$("stDup").classList.remove("on");renderDupRemoved();
     $("afterDl").innerHTML="";$("sizeLine").innerHTML="";
     var pc=$("printCheck");if(pc){pc.hidden=true;pc.innerHTML=""}printCheckSig="";
@@ -11580,6 +11602,13 @@ function adultFacesOf(p){
     if(!per.pendingIdentity&&isAdult)
       (per.memberUids||[]).forEach(function(u){adultUids[u]=1});
   });
+  if(againAdultUids){
+    var pendingUids={};
+    persons.forEach(function(per){
+      if(per.pendingIdentity)(per.memberUids||[]).forEach(function(u){pendingUids[u]=1});
+    });
+    Object.keys(againAdultUids).forEach(function(u){if(!pendingUids[u])adultUids[u]=1});
+  }
   return (p.faces||[]).filter(function(f){
     return !f.ignored&&!f.tiny&&f.box.w>0.045&&adultUids[f.uid];
   });
@@ -11709,6 +11738,126 @@ function renderPrintCheck(force){
   });
 }
 
+
+/* 再做一本：成册后单个入口。保留已选照片、已确认分组、自定义称呼与重复挑选结果，
+   只回选方向/选主题步换方向或主题，再用同一批照片重新成册；
+   不重新选择照片、不重新跑分组。取消时按快照恢复当前册。 */
+function renderAgainBook(){
+  var box=$("againBook");if(!box)return;
+  if(againMode||!photos.length||!pages.length){box.hidden=true;box.innerHTML="";againSig="";return}
+  var sig=currentAudience+"|"+currentThemeId+"|"+photos.length+"|"+pages.length;
+  if(sig===againSig&&!box.hidden)return;
+  againSig=sig;
+  var baby=currentAudience==="baby";
+  box.innerHTML=
+    '<h3>'+(baby?"同一批照片，再做一本大字版给爷爷奶奶看":"同一批照片，换个主题再做一本")+'</h3>'+
+    '<p>'+(baby
+      ?"不用重新选择照片、不用重新分组：切到回忆录方向，用大字易读的内页和口述提问，爷爷奶奶翻着看、慢慢讲。分组、称呼和挑好的重复照片都留着，选好主题就能成册；不想做可以取消，当前这本不动。"
+      :"不用重新选择照片、不用重新分组：分组、称呼和挑好的重复照片都留着，换个方向或主题，用同一批照片再成一本；不想做可以取消，当前这本不动。")+'</p>'+
+    '<button type="button" class="btn btn-main" id="againBtn">'+(baby?"再做一本大字版":"再做一本")+'</button>';
+  box.hidden=false;
+  $("againBtn").addEventListener("click",startAgainBook);
+}
+function collectAgainAdultUids(){
+  var uids=againAdultUids?Object.assign({},againAdultUids):{};
+  photos.forEach(function(p){
+    adultFacesOf(p).forEach(function(f){uids[f.uid]=1});
+  });
+  return uids;
+}
+function againSnapshotState(){
+  return {
+    audience:currentAudience,themeId:currentThemeId,
+    themeByAudience:Object.assign({},themeByAudience),
+    coverStyleIdx:coverStyleIdx,coverManual:coverManual,
+    messageText:messageText,userBlessing:userBlessing,downloaded:downloaded,
+    cur:cur,pages:pages,gameSpecs:gameSpecs,
+    customRoles:customRoles.slice(),removedDups:removedDups.slice(),
+    dupPendingUids:Object.assign({},dupPendingUids),
+    adultUids:againAdultUids?Object.assign({},againAdultUids):null,
+    peopleDisplay:$("secPeople").style.display,
+    title:$("albumTitle")?$("albumTitle").value:"",
+    photos:photos.map(function(p){return{p:p,title:p.title,body:p.body,manual:p.manual,
+      scene:p.scene,sceneManual:p.sceneManual,sceneConf:p.sceneConf,src:p.src,
+      people:p.people?Array.from(p.people):null}}),
+    persons:persons.map(function(per){return{per:per,role:per.role,guess:per.guess,
+      confirmed:per.confirmed,pendingIdentity:per.pendingIdentity,guessLabel:per.guessLabel}})
+  };
+}
+function startAgainBook(){
+  if(againMode||!photos.length||!pages.length||analyzing||importing||dupReview)return;
+  againSnapshot=againSnapshotState();
+  againAdultUids=collectAgainAdultUids();
+  againMode=true;againSig="";
+  var wasBaby=currentAudience==="baby";
+  $("book").style.display="none";
+  $("secPeople").style.display="none";
+  $("againBar").hidden=false;
+  if(wasBaby){
+    setAudience("family");
+    if(currentThemeId!=="fm-reunion")setTheme("fm-reunion");else renderPickers();
+  }else{
+    renderPickers();
+  }
+  if(window.__wizardGo)window.__wizardGo(2,true);
+  setBar(wasBaby
+    ?"已切到回忆录大字主题：同一批照片，分组和称呼都留着，选好主题点「用这个主题，再做一本」"
+    :"同一批照片再做一本：分组和称呼都留着，换个主题，或点「上一步」换方向");
+}
+function cancelAgainBook(){
+  if(!againMode||!againSnapshot)return;
+  var s=againSnapshot;
+  againMode=false;againSnapshot=null;againSig="";
+  currentAudience=s.audience;currentThemeId=s.themeId;themeByAudience=s.themeByAudience;
+  coverStyleIdx=s.coverStyleIdx;coverManual=s.coverManual;
+  messageText=s.messageText;userBlessing=s.userBlessing;downloaded=s.downloaded;
+  customRoles=s.customRoles;removedDups=s.removedDups;dupPendingUids=s.dupPendingUids;
+  againAdultUids=s.adultUids;
+  s.photos.forEach(function(x){
+    x.p.title=x.title;x.p.body=x.body;x.p.manual=x.manual;x.p.scene=x.scene;
+    x.p.sceneManual=x.sceneManual;x.p.sceneConf=x.sceneConf;x.p.src=x.src;
+    if(x.people)x.p.people=new Set(x.people);
+    delete x.p._treat;
+  });
+  s.persons.forEach(function(x){
+    x.per.role=x.role;x.per.guess=x.guess;x.per.confirmed=x.confirmed;
+    x.per.pendingIdentity=x.pendingIdentity;x.per.guessLabel=x.guessLabel;
+  });
+  gameSpecs=s.gameSpecs;pages=s.pages;cur=Math.min(s.cur,pages.length-1);
+  if($("albumTitle"))$("albumTitle").value=s.title;
+  document.querySelectorAll("[data-cover-style]").forEach(function(b){
+    b.setAttribute("aria-pressed",String(+b.getAttribute("data-cover-style")===coverStyleIdx));
+  });
+  $("againBar").hidden=true;
+  applyLineUI();renderPickers();
+  $("secPeople").style.display=s.peopleDisplay;
+  if(s.peopleDisplay==="block"&&persons.length)renderPeople();
+  if(window.__wizardFinish)window.__wizardFinish(photos.length,true);
+  $("book").style.display="block";$("st3").classList.add("on");
+  showPage();
+  try{$("book").scrollIntoView({behavior:"smooth"})}catch(e){}
+  setBar("已回到当前这本，刚才没有改动它");
+}
+function confirmAgainBook(){
+  if(!againMode)return;
+  var peopleDisplay=againSnapshot?againSnapshot.peopleDisplay:"block";
+  againMode=false;againSnapshot=null;againSig="";
+  downloaded=false;
+  $("againBar").hidden=true;
+  $("secPeople").style.display=peopleDisplay;
+  if(window.__wizardFinish)window.__wizardFinish(photos.length,true);
+  setBar("正在用同一批照片再做一本：分组、称呼和挑好的重复照片都留着");
+  makeBook(false);
+}
+$("againCancelBtn").addEventListener("click",cancelAgainBook);
+document.addEventListener("click",function(e){
+  if(!againMode)return;
+  var b=e.target.closest?e.target.closest("#next2"):null;
+  if(!b)return;
+  e.preventDefault();e.stopPropagation();
+  confirmAgainBook();
+},true);
+
 function showPage(){
   $("stage").innerHTML=pages[cur].html;
   ensureFontsForHTML(pages[cur].html);  
@@ -11741,6 +11890,7 @@ function showPage(){
     burstHearts(pageEl,e);
   });
   renderPrintCheck(false);
+  renderAgainBook();
 }
 function burstHearts(el,e){
   var r=el.getBoundingClientRect();
@@ -12254,7 +12404,7 @@ function setTheme(id){
   document.querySelectorAll("[data-cover-style]").forEach(function(b){
     b.setAttribute("aria-pressed",String(+b.getAttribute("data-cover-style")===coverStyleIdx));
   });
-  if(pages.length&&$("book").style.display==="block"){
+  if(!againMode&&pages.length&&$("book").style.display==="block"){
      
     photos.forEach(function(ph){delete ph._treat});
     gameSpecs.forEach(function(g){delete g._treat});
@@ -12288,8 +12438,8 @@ function setAudience(id){
   document.querySelectorAll("[data-cover-style]").forEach(function(b){
     b.setAttribute("aria-pressed",String(+b.getAttribute("data-cover-style")===coverStyleIdx));
   });
-  messageText="";userBlessing="";
-  if(persons.length){
+  if(!againMode){messageText="";userBlessing=""}
+  if(persons.length&&!againMode){
     persons.forEach(function(per){
       per.confirmed=false;per.pendingIdentity=true;per.guess="";
       per.role=currentRoles().indexOf("其他家人")>=0?"其他家人":heroRole();
@@ -12298,10 +12448,10 @@ function setAudience(id){
     syncPeople();
     if($("secPeople").style.display!=="none")renderPeople();
   }
-  photos.forEach(function(ph){delete ph._treat;if(!ph.manual){ph.title="";ph.body=""}});
+  photos.forEach(function(ph){delete ph._treat;if(!againMode&&!ph.manual){ph.title="";ph.body=""}});
   gameSpecs.forEach(function(g){delete g._treat});
   applyLineUI();renderPickers();
-  if(pages.length&&$("book").style.display==="block"&&photos.length){
+  if(!againMode&&pages.length&&$("book").style.display==="block"&&photos.length){
     regenerateCaptions();makeGameSpecs();
     var keep=cur;pages=buildPages(false);cur=Math.min(keep,pages.length-1);showPage();
     if(filterMode==="auto"&&photos.length)refreshGrade(null);else syncGradeBtns();
@@ -12503,7 +12653,9 @@ initModelLazy();
   function themeName(){try{return currentTheme().name}catch(e){return ""}}
   function syncNext2(){
     var b=document.getElementById("next2");
-    if(b)b.innerHTML="用「"+themeName()+"」&nbsp;→";
+    if(b)b.innerHTML=(typeof againMode!=="undefined"&&againMode)
+      ?"用「"+themeName()+"」再做一本&nbsp;→"
+      :"用「"+themeName()+"」&nbsp;→";
   }
   function go(n,focus){
     step=n;finished=false;
@@ -12523,14 +12675,14 @@ initModelLazy();
       if(q)setTimeout(function(){q.focus({preventScroll:true})},420);
     }
   }
-  function finish(count){
+  function finish(count,again){
     finished=true;
     panels.forEach(function(p){if(p)p.hidden=true});
     railItems.forEach(function(li){li.classList.remove("on");li.classList.add("done")});
     doneText.innerHTML=(function(){try{return currentLine().name}catch(e){return "宝宝"}})()+" · "+themeName()+
-      "<span>"+(count?("已收到 "+count+" 张照片，正在分组——确认分组，就能成册。"):"照片收到，正在分组——确认分组，就能成册。")+"</span>";
+      "<span>"+(again?("同一批 "+count+" 张照片，分组结果留着，不用重新分组。"):(count?("已收到 "+count+" 张照片，正在分组——确认分组，就能成册。"):"照片收到，正在分组——确认分组，就能成册。"))+"</span>";
     doneBar.hidden=false;postSteps.hidden=false;
-    if(topStep)topStep.textContent="选文案叫法";
+    if(topStep)topStep.textContent=again?"成册下载":"选文案叫法";
   }
   document.addEventListener("click",function(e){
     var ab=e.target.closest?e.target.closest("[data-audience]"):null;
@@ -12562,6 +12714,7 @@ initModelLazy();
     var n=e.dataTransfer&&e.dataTransfer.files?e.dataTransfer.files.length:0;
     if(n)finish(n);
   });
+  window.__wizardGo=go;window.__wizardFinish=finish;
   go(1,false);
 })();
 </script>
