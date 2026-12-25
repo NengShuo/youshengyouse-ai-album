@@ -2844,6 +2844,25 @@ button,input,select,textarea{font-family:inherit;letter-spacing:inherit}
 }
 @media (prefers-reduced-motion:reduce){.rail::after{transition:none}}
 
+/* 识别进度就放在选照片的框里（2026-12-26）：选完不跳走、不下滑，
+   同一个框原地变成「正在识别人物」，认完再落到确认谁是谁。 */
+.drop-idle[hidden],.drop-progress[hidden]{display:none!important}
+.drop.busy{cursor:default;border-color:color-mix(in srgb,var(--accent) 45%,var(--line))}
+.drop.busy:hover{transform:none}
+.drop.busy::before{border-color:color-mix(in srgb,var(--accent) 55%,transparent)}
+.drop-progress{min-height:196px;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;z-index:1}
+.drop-progress .face{width:72px;height:72px;margin:0 auto 16px;border-radius:50%;background:var(--accent-soft);display:grid;place-items:center;animation:bob 1.1s ease-in-out infinite;position:relative}
+.drop-progress .face::before,.drop-progress .face::after{content:"";position:absolute;inset:0;border-radius:50%;
+  border:1.5px solid color-mix(in srgb,var(--accent) 50%,transparent);animation:ringOut 2s var(--ease) infinite}
+.drop-progress .face::after{animation-delay:.7s}
+.drop-progress .dp-title{font-size:24px;font-weight:700;letter-spacing:.1em}
+.drop-progress .dp-status{color:var(--sub);font-size:14.5px;line-height:1.75;margin-top:8px;min-height:26px}
+.drop-progress .pbar{width:min(420px,100%)}
+.drop-progress .dp-next{color:var(--sub);font-size:13px;line-height:1.7;margin-top:12px}
+.drop-progress .dp-next b{color:var(--accent)}
+@media(max-width:640px){.drop-progress{min-height:178px}.drop-progress .dp-title{font-size:21px}}
+@media (prefers-reduced-motion:reduce){.drop-progress .face,.drop-progress .face::before,.drop-progress .face::after{animation:none}}
+
 </style>
 </head>
 <body>
@@ -2922,9 +2941,18 @@ button,input,select,textarea{font-family:inherit;letter-spacing:inherit}
           <li>选完<b>自动认人分组</b>、<b>排查重复太像的照片</b>（不会直接删，由你挑去留）；确认谁是谁后，<b>自动排版成册</b>。</li>
         </ul>
         <div class="drop" id="drop" role="button" tabindex="0" aria-label="选择本机照片">
-          <span class="plus" aria-hidden="true"><svg viewBox="0 0 24 24" width="34" height="34" fill="none"><path d="M12 4v16M4 12h16" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span>
-          <div class="big" id="dropBig">选择照片</div>
-          <p id="dropSub">点这里一次选很多张（建议 30–40 张，最少 10 张，最多 70 张），或把照片拖进来</p>
+          <div class="drop-idle" id="dropIdle">
+            <span class="plus" aria-hidden="true"><svg viewBox="0 0 24 24" width="34" height="34" fill="none"><path d="M12 4v16M4 12h16" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span>
+            <div class="big" id="dropBig">选择照片</div>
+            <p id="dropSub">点这里一次选很多张（建议 30–40 张，最少 10 张，最多 70 张），或把照片拖进来</p>
+          </div>
+          <div class="drop-progress" id="dropProgress" hidden aria-live="polite">
+            <div class="face" aria-hidden="true"><svg width="38" height="38" viewBox="0 0 48 48"><circle cx="16" cy="19" r="3.4" fill="#6b4a00"/><circle cx="32" cy="19" r="3.4" fill="#6b4a00"/><path d="M14 30c3 5 17 5 20 0" stroke="#6b4a00" stroke-width="3.6" fill="none" stroke-linecap="round"/></svg></div>
+            <div class="dp-title" id="dropProgressTitle">正在识别人物</div>
+            <p class="dp-status" id="dropStatus">准备中…</p>
+            <div class="pbar"><i id="dropBar"></i></div>
+            <p class="dp-next">认完自动到下一步：<b>确认谁是谁</b>，点一下每组的叫法就行</p>
+          </div>
         </div>
         <p class="cache-line" id="cacheLine" role="status"></p>
         <div class="meta">
@@ -7459,8 +7487,31 @@ function exifDate(buf){
 }
 
 var drop=$("drop"),fileIn=$("fileIn");
-drop.addEventListener("click",function(){startModelOnIntent();fileIn.click()});
-drop.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();startModelOnIntent();fileIn.click()}});
+/* 识别进度原地显示在选照片框里：选完不收起面板、不下滑，认完才进下一步。
+   从「确认谁是谁」里再加照片时面板已收起，进度仍显示在人物区（analyze 里判断）。 */
+function dropPanelVisible(){var p=$("panel3");return !!(p&&!p.hidden)}
+function showDropProgress(title,statusText,pct){
+  if(!dropPanelVisible())return false;
+  drop.classList.add("busy");drop.setAttribute("aria-busy","true");
+  drop.setAttribute("aria-label",title||"正在识别人物");
+  $("dropIdle").hidden=true;$("dropProgress").hidden=false;
+  if(title)$("dropProgressTitle").textContent=title;
+  if(statusText!=null)$("dropStatus").textContent=statusText;
+  if(pct!=null)$("dropBar").style.width=Math.min(100,Math.max(0,pct))+"%";
+  return true;
+}
+function hideDropProgress(){
+  drop.classList.remove("busy","over");drop.removeAttribute("aria-busy");
+  drop.setAttribute("aria-label","选择本机照片");
+  var idle=$("dropIdle"),pr=$("dropProgress");
+  if(idle)idle.hidden=false;if(pr)pr.hidden=true;
+}
+function finishWizardAfterPhotos(failed){
+  hideDropProgress();
+  if(window.__wizardFinish)window.__wizardFinish(photos.length,false,!!failed);
+}
+drop.addEventListener("click",function(){if(importing||analyzing)return;startModelOnIntent();fileIn.click()});
+drop.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();if(importing||analyzing)return;startModelOnIntent();fileIn.click()}});
 ["dragover","dragenter"].forEach(function(ev){drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.add("over")})});
 ["dragleave","drop"].forEach(function(ev){drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.remove("over")})});
 drop.addEventListener("drop",function(e){addFiles(e.dataTransfer.files)});
@@ -7937,12 +7988,14 @@ function addFiles(files){
     return;
   }
   if(list.length>room){overflow=list.length-room;list=list.slice(0,room)}
-  downloaded=false;importing=true;startModelOnIntent();  
+  downloaded=false;importing=true;startModelOnIntent();
+  showDropProgress("正在识别人物","已收到 "+list.length+" 张照片，正在准备…",4);
   var added=[],silentDropped=[],heicFail=0,otherFail=0,done=0;
    
   var chain=list.reduce(function(seq,f){
     return seq.then(function(){
       done++;setBar("正在压缩照片…第 "+done+" / "+list.length+" 张");
+      showDropProgress(null,"正在准备照片…第 "+done+" / "+list.length+" 张",4+8*done/Math.max(1,list.length));
       return f.arrayBuffer().then(function(buf){
         var ex=exifDate(buf),url=URL.createObjectURL(f),fHash=fileContentHash(buf);
          
@@ -7989,6 +8042,7 @@ function addFiles(files){
         " 张（累计 "+silentExcludedPhotos+" 张），界面不提示")}catch(e){}
     }
     if(!added.length){
+      hideDropProgress();
       if(msgs.length)showNotice(msgs.join(" "));
       setBar(photos.length?("还剩 "+photos.length+" 张，确认好就可以生成"):"这几张照片我打不开，换 JPG 或 PNG 试试");
       return;
@@ -9634,6 +9688,9 @@ function continueWithoutRecognition(){
 function recognitionError(title,msg){
   recognitionBlocked=true;
   persons=[];syncPeople();
+  /* 识别是在选照片框里跑的：出错时才收起选照片面板，把重试按钮落到人物区 */
+  if(dropPanelVisible())finishWizardAfterPhotos(true);
+  $("secPeople").style.display="block";
   $("analyzeBox").innerHTML="";
   $("peopleBox").innerHTML='<div class="report"><b>'+esc(title)+'</b><br>'+esc(msg)+'</div>'+
     '<div class="row-btns"><button class="btn btn-main" id="retryRecBtn">重试分组</button>'+
@@ -9648,15 +9705,28 @@ function recognitionError(title,msg){
   try{$("secPeople").scrollIntoView({behavior:"smooth"})}catch(e){}
 }
 async function analyze(autoMake){
-  if(dupReview)return;  
+  if(dupReview)return;
   analyzing=true;recognitionBlocked=false;
-  $("secPeople").style.display="block";$("st2").classList.add("on");
+  /* 还在选照片这一步：识别进度就放在选照片框里，不下滑、不先露出人物区；
+     已经在人物区（再加照片/重试分组）则照旧在人物区显示。 */
+  var inDrop=dropPanelVisible();
+  if(!inDrop)$("secPeople").style.display="block";
+  $("st2").classList.add("on");
   $("peopleBox").innerHTML="";setBar("正在识别人物…");
   var box=$("analyzeBox");
-  box.innerHTML='<div class="analyze"><div class="face"><svg width="38" height="38" viewBox="0 0 48 48" aria-hidden="true"><circle cx="16" cy="19" r="3.4" fill="#6b4a00"/><circle cx="32" cy="19" r="3.4" fill="#6b4a00"/><path d="M14 30c3 5 17 5 20 0" stroke="#6b4a00" stroke-width="3.6" fill="none" stroke-linecap="round"/></svg></div>'+
-    '<h3>正在识别人物</h3><p id="anStatus">准备中…</p><div class="pbar"><i id="anBar"></i></div></div>';
-  function status(t,pct){var el=$("anStatus"),b=$("anBar");if(el)el.textContent=t;if(b)b.style.width=Math.min(100,pct)+"%"}
-  if(!autoMake){try{$("secPeople").scrollIntoView({behavior:"smooth"})}catch(e){}}
+  if(inDrop){
+    box.innerHTML="";
+    showDropProgress("正在识别人物","准备中…",12);
+  }else{
+    box.innerHTML='<div class="analyze"><div class="face"><svg width="38" height="38" viewBox="0 0 48 48" aria-hidden="true"><circle cx="16" cy="19" r="3.4" fill="#6b4a00"/><circle cx="32" cy="19" r="3.4" fill="#6b4a00"/><path d="M14 30c3 5 17 5 20 0" stroke="#6b4a00" stroke-width="3.6" fill="none" stroke-linecap="round"/></svg></div>'+
+      '<h3>正在识别人物</h3><p id="anStatus">准备中…</p><div class="pbar"><i id="anBar"></i></div></div>';
+  }
+  function status(t,pct){
+    var el=$("anStatus"),b=$("anBar");
+    if(el)el.textContent=t;if(b)b.style.width=Math.min(100,pct)+"%";
+    if(inDrop)showDropProgress(null,t,pct);
+  }
+  if(!autoMake&&!inDrop){try{$("secPeople").scrollIntoView({behavior:"smooth"})}catch(e){}}
   var stage="准备";
   try{
     var todo=photos.map(function(p,i){return{i:i,p:p}}).filter(function(x){return x.p.faces===null});
@@ -9757,8 +9827,20 @@ async function analyze(autoMake){
       return;
     }
     try{
-      buildPersons();status("分组完成",96);await enhanceAll();
-      analyzing=false;box.innerHTML="";renderPeople();
+      buildPersons();status("分组完成，正在收尾…",96);await enhanceAll();
+      status("分组完成",100);
+      analyzing=false;box.innerHTML="";
+      if(inDrop){
+        /* 认完了才收起选照片面板，顺滑落到「确认谁是谁」 */
+        finishWizardAfterPhotos();
+        $("secPeople").style.display="block";
+        renderPeople();
+        setTimeout(function(){
+          try{$("secPeople").scrollIntoView({behavior:"smooth"})}catch(e){}
+        },140);
+      }else{
+        renderPeople();
+      }
     }catch(err){
       console.error("buildPersons/renderPeople failed",err);
       analyzing=false;
@@ -10157,7 +10239,7 @@ function renderPeople(anchor){
     html+='<div class="person" data-anchor="per:'+(per.memberUids[0]||per.id)+'"><img class="faceimg" src="'+per.crop+'" alt="分析到的人物"><div>'+
       '<h3>'+head+'</h3>'+
       '<div class="sub">出现在 '+per.count+' 张照片里'+(per.guessLabel?" · "+esc(per.guessLabel):"")+'</div>'+
-      '<div class="chips">'+chips+'</div>'+'<div class="custom-role"><input data-custom-input="'+per.id+'" maxlength="8" placeholder="文案叫法示例（选填），如：家人、朋友" aria-label="文案叫法示例，选填">'+'<button type="button" data-custom-btn="'+per.id+'">用这个示例</button></div>'+mergeHtml+splitHtml+'</div></div>';
+      '<div class="chips">'+chips+'</div>'+'<div class="custom-role"><input data-custom-input="'+per.id+'" maxlength="8" placeholder="如都不是，请自行输入" aria-label="如都不是，请自行输入称呼">'+'<button type="button" data-custom-btn="'+per.id+'">用这个称呼</button></div>'+mergeHtml+splitHtml+'</div></div>';
   });
   if(!persons.length)html+='<p class="note">还没有分出组。点上面「重试分组」再跑一遍，或加几张正脸清楚的照片；我不会编造人物。</p>';
   var pend=pendingFaces();  
@@ -12856,12 +12938,12 @@ initModelLazy();
       if(q)setTimeout(function(){q.focus({preventScroll:true})},420);
     }
   }
-  function finish(count,again){
+  function finish(count,again,failed){
     finished=true;
     panels.forEach(function(p){if(p)p.hidden=true});
     railItems.forEach(function(li){li.classList.remove("on");li.classList.add("done")});
     doneText.innerHTML=(function(){try{return currentLine().name}catch(e){return "宝宝"}})()+" · "+themeName()+
-      "<span>"+(again?("同一批 "+count+" 张照片，分组留着。"):(count?("已收到 "+count+" 张照片，正在认人分组——确认谁是谁，就能成册。"):"照片收到，正在认人分组——确认谁是谁，就能成册。"))+"</span>";
+      "<span>"+(again?("同一批 "+count+" 张照片，分组留着。"):failed?("已收到 "+count+" 张照片，这次没分出组——下面可以重试，或不用分组直接做。"):(count?("已收到 "+count+" 张照片，人物分好组了——确认谁是谁，就能成册。"):"照片收到，人物分好组了——确认谁是谁，就能成册。"))+"</span>";
     doneBar.hidden=false;postSteps.hidden=false;
     if(topStep)topStep.textContent=again?"成册下载":"选文案叫法";
   }
@@ -12888,24 +12970,21 @@ initModelLazy();
     if(q)q.focus({preventScroll:true});
   });
   wizard.querySelectorAll("[data-back]").forEach(function(b){
-    b.addEventListener("click",function(){go(+b.getAttribute("data-back"),true)});
+    b.addEventListener("click",function(){
+      if(window.importing||window.analyzing)return;/* 识别中不切走，进度就在选照片框里 */
+      go(+b.getAttribute("data-back"),true)});
   });
   railItems.forEach(function(li){
     li.addEventListener("click",function(){
+      if(window.importing||window.analyzing)return;
       var k=+li.getAttribute("data-rail");
-      if(finished||k<step)go(k,true);  
+      if(finished||k<step)go(k,true);
     });
   });
   document.getElementById("doneEdit").addEventListener("click",function(){go(1,true)});
    
-  var fileIn=document.getElementById("fileIn"),drop=document.getElementById("drop");
-  if(fileIn)fileIn.addEventListener("change",function(){
-    if(fileIn.files&&fileIn.files.length)finish(fileIn.files.length);
-  });
-  if(drop)drop.addEventListener("drop",function(e){
-    var n=e.dataTransfer&&e.dataTransfer.files?e.dataTransfer.files.length:0;
-    if(n)finish(n);
-  });
+  /* 选完照片先不收起面板：识别进度就在选照片框里跑，
+     认完（或出错要重试）时主流程调用 __wizardFinish 再收起、进确认谁是谁。 */
   window.__wizardGo=go;window.__wizardFinish=finish;
   go(1,false);
 })();
