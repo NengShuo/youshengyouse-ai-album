@@ -1,0 +1,33 @@
+name: unpack-assets
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/unpack-assets.yml'
+      - 'assets.zip.aa1'
+permissions:
+  contents: write
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Join parts and unzip assets
+        run: |
+          set -e
+          cat assets.zip.aa1 assets.zip.aa2 assets.zip.aa3 assets.zip.ab > /tmp/assets.zip
+          unzip -l /tmp/assets.zip | head -n 60
+          mkdir -p /tmp/unpack
+          unzip -o -q /tmp/assets.zip -d /tmp/unpack
+          rm -rf /tmp/unpack/__MACOSX
+          if [ -d /tmp/unpack/assets ]; then cp -a /tmp/unpack/assets .; else mkdir -p assets; cp -a /tmp/unpack/. assets/; fi
+          test -f assets/facejs/m00.js
+          echo "files: $(find assets -type f | wc -l)"
+          du -sh assets
+          ls -R assets | head -n 100
+          rm -f assets.zip.aa1 assets.zip.aa2 assets.zip.aa3 assets.zip.ab
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A assets assets.zip.aa1 assets.zip.aa2 assets.zip.aa3 assets.zip.ab
+          git commit -m 'unpack model assets to repo root'
+          git push
