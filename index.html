@@ -3305,6 +3305,17 @@ button,input,select,textarea{font-family:inherit;letter-spacing:inherit}
   .beauty-preview{position:static;order:-1;max-width:320px;margin:0 auto;width:100%}
   .bp-frame{aspect-ratio:4/3.4}
 }
+/* 下载分两版：预览版压缩图 / 印刷原图版，说清哪版能印 */
+.dl-versions{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
+.dl-card{border:1.5px solid var(--line);border-radius:18px;padding:16px;background:var(--bg)}
+.dl-card.dl-print{border-color:var(--accent);background:var(--accent-soft)}
+.dl-card .op-download{margin-top:0;font-size:16px;padding:15px 14px;min-height:56px;line-height:1.45}
+.dl-card p{margin-top:11px;font-size:13.5px;line-height:1.8;color:var(--sub)}
+.dl-card p b{color:#c8402a}
+.dl-status{grid-column:1/-1;font-size:14px;line-height:1.8;color:var(--ink);min-height:0}
+.dl-status:empty{display:none}
+#dlPrintBlur{color:#c8402a;font-weight:700}
+@media(max-width:640px){.dl-versions{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -3449,7 +3460,7 @@ button,input,select,textarea{font-family:inherit;letter-spacing:inherit}
     <button class="btn btn-main to-output" id="toOutputBtn" type="button">下一步：输出设置 →</button>
   </section>
   <section id="secOutput">
-    <div class="step-backbar"><button class="step-back-btn" type="button" id="outputBackBtn">← 返回上一步：成品展示</button><span class="sb-hint">第 5 步 · 输出设置 · 慢慢选规格和美颜，选好了再点下面下载</span></div>
+    <div class="step-backbar"><button class="step-back-btn" type="button" id="outputBackBtn">← 返回上一步：成品展示</button><span class="sb-hint">第 5 步 · 输出设置 · 慢慢选规格和美颜，选好了再选下面下载哪一版</span></div>
     <div class="sec-head"><h2>输出设置</h2></div>
     <p class="size-red" id="sizeLineRed2" role="status"></p>
     <div class="output-panel" id="outputPanel">
@@ -3479,7 +3490,17 @@ button,input,select,textarea{font-family:inherit;letter-spacing:inherit}
         </div>
       </div>
       <p class="op-summary" id="specSummary"></p>
-      <button class="btn btn-main op-download" id="dlBtn">选好了，下载相册文件</button>
+      <div class="dl-versions" id="dlVersions">
+        <div class="dl-card">
+          <button class="btn btn-ghost op-download" id="dlBtn" type="button"><span id="dlBtnLabel">下载预览版</span> · <span id="dlPreviewSize"></span></button>
+          <p>手机翻看、发给家人看的。照片压缩到长边 1280px，文件小、打开快；<b>印出来会糊，不要拿它印刷。</b></p>
+        </div>
+        <div class="dl-card dl-print">
+          <button class="btn btn-main op-download" id="dlPrintBtn" type="button"><span id="dlPrintLabel">下载印刷原图版</span> · <span id="dlPrintSize"></span></button>
+          <p id="dlPrintNote">印实体书用这个：照片按原图导出，美颜调色在原图上重新做一遍；超大图按印刷尺寸封顶（20cm 长边最高 3200px，约 300dpi，印出来和原图看不出区别），不用修的照片直接放原文件。下载的是 ZIP 包，里面有印刷版相册和照片，解压后别把它们分开。打包在你手机上完成、照片不上传，要等一会儿，保持页面打开别关。<span id="dlPrintBlur"></span></p>
+        </div>
+        <p class="dl-status" id="dlStatus" role="status" aria-live="polite"></p>
+      </div>
      </div>
      <figure class="beauty-preview" id="beautyPreview" hidden>
        <div class="bp-frame"><img id="beautyImg" alt="从你上传的照片里挑的大人脸，美颜效果预览"><span class="bp-tag" id="beautyTag">美颜预览</span></div>
@@ -7027,20 +7048,26 @@ function fmtZhao(bytes){
   if(bytes<1024*1024)return Math.max(1,Math.round(bytes/1024))+" KB";
   return (bytes/1048576).toFixed(1)+" 兆";
 }
-function sizeLineHTML(actualAlbumBytes){
+/* 说清文件为什么小：预览版是压缩图，印刷版才保留原图。
+   不许再写「可腾出多少兆」——那会让人删原图，印刷就没原图了。 */
+var previewActualBytes=0,printActualBytes=0;
+function printApproxBytes(){return origTotalBytes()+300000}
+function sizeLineHTML(){
   if(!photos.length)return "";
-  var orig=origTotalBytes(),album=actualAlbumBytes||albumApproxBytes();
-  var freed=Math.max(0,orig-album);
-  var s="这批照片原图共 <b>"+fmtZhao(orig)+"</b>，做成相册文件约 <b>"+fmtZhao(album)+"</b>";
-  if(freed>0)s+="，可腾出约 <b>"+fmtZhao(freed)+"</b>。";
-  else s+="。";
-  return s;
+  var orig=origTotalBytes(),preview=previewActualBytes||albumApproxBytes();
+  var print=printActualBytes||printApproxBytes();
+  return "这批照片原图共 <b>"+fmtZhao(orig)+"</b>。预览版把照片压缩到长边 1280px，做成约 <b>"+
+    fmtZhao(preview)+"</b>，方便手机翻看，<b>印出来会糊</b>；印刷原图版保留原图，约 <b>"+
+    fmtZhao(print)+"</b>，印实体书用它。<b>原图先别删，印刷要用。</b>";
 }
-function updateSizeLines(actualAlbumBytes){
-  var html=photos.length?sizeLineHTML(actualAlbumBytes):"";
+function updateSizeLines(){
+  var html=photos.length?sizeLineHTML():"";
   ["sizeEstimate","sizeLineRed","sizeLineRed2"].forEach(function(id){
     var el=$(id);if(el)el.innerHTML=html;
   });
+  var pv=$("dlPreviewSize"),pr=$("dlPrintSize");
+  if(pv)pv.textContent=photos.length?("约 "+fmtZhao(previewActualBytes||albumApproxBytes())):"";
+  if(pr)pr.textContent=photos.length?("约 "+fmtZhao(printActualBytes||printApproxBytes())):"";
 }
 function showNotice(text){
   var n=$("notice");if(!n)return;
@@ -8634,7 +8661,7 @@ function setBar(text){
   mb.textContent=dupReview?"选好了，下一步 →":(albumStep==="people"
     ?((photos.length&&persons.length&&typeof unconfirmedPeopleCount==="function")
       ?(unconfirmedPeopleCount()>0?"还差 "+unconfirmedPeopleCount()+" 组没确认":"都确认好了，下一步 →")
-      :"生成相册"):albumStep==="order"?"下一步：成品展示 →":albumStep==="book"?"下一步：输出设置 →":albumStep==="output"?"选好了，下载相册文件":"生成相册");
+      :"生成相册"):albumStep==="order"?"下一步：成品展示 →":albumStep==="book"?"下一步：输出设置 →":albumStep==="output"?"选好了，选下载版本":"生成相册");
   if(typeof updateSizeLines==="function")updateSizeLines();
   var b=$("bar");if(b)b.classList.toggle("show",photos.length>0);
 }
@@ -9034,7 +9061,7 @@ function applyDupReview(){
   dupReview=null;
   dupPendingUids={};
   $("secDup").style.display="none";
-  downloaded=false;
+  downloaded=false;previewActualBytes=0;printActualBytes=0;
   sortPhotos();
 
   buildPersons();
@@ -9080,7 +9107,7 @@ function restoreDups(uids){
   var backUids=back.map(function(p){return p.uid});
   removedDups=removedDups.filter(function(p){return backUids.indexOf(p.uid)<0});
   photos=photos.concat(back);
-  downloaded=false;
+  downloaded=false;previewActualBytes=0;printActualBytes=0;
   $("book").style.display="none";$("st3").classList.remove("on");
   if(albumStep==="book")albumStep="order";
   sortPhotos();
@@ -9116,13 +9143,13 @@ function addFiles(files){
     return;
   }
   if(list.length>room){overflow=list.length-room;list=list.slice(0,room)}
-  downloaded=false;importing=true;startModelOnIntent();
+  downloaded=false;previewActualBytes=0;printActualBytes=0;importing=true;startModelOnIntent();
   showDropProgress("正在识别人物","已收到 "+list.length+" 张照片，正在准备…",4);
   var added=[],silentDropped=[],heicFail=0,otherFail=0,done=0;
    
   var chain=list.reduce(function(seq,f){
     return seq.then(function(){
-      done++;setBar("正在压缩照片…第 "+done+" / "+list.length+" 张");
+      done++;setBar("正在准备预览图（原图留着印刷用）…第 "+done+" / "+list.length+" 张");
       showDropProgress(null,"正在准备照片…第 "+done+" / "+list.length+" 张",4+8*done/Math.max(1,list.length));
       return f.arrayBuffer().then(function(buf){
         var ex=exifDate(buf),url=URL.createObjectURL(f),fHash=fileContentHash(buf);
@@ -9140,7 +9167,9 @@ function addFiles(files){
           URL.revokeObjectURL(url);
           var dataUrl=c.toDataURL("image/jpeg",0.86);
           var fp=photoFingerprint(c);
-          var rec={src:dataUrl,srcOrig:dataUrl,date:ex||null,dateSrc:ex?"exif":null,
+          /* src 是压缩预览图（长边1280）；origFile 留住用户上传的原文件，
+             印刷原图版从它出图，绝不能拿压缩图去印。 */
+          var rec={src:dataUrl,srcOrig:dataUrl,origFile:f,date:ex||null,dateSrc:ex?"exif":null,
             uid:++photoUidSeq,origW:iw,origH:ih,fileName:f.name||"",
             origSize:f.size||0,fileHash:fHash,dhash:dHashOfCanvas(c),
             norm64:fp.norm64,sharp:fp.sharp,aspectWH:iw/Math.max(1,ih),
@@ -9231,6 +9260,13 @@ var modelPromise=null,modelStartedAt=0,modelReadyMs=0,modelFromCache=false,model
 var loadGen=0,activeAborts=[],watchdogRestarts=0;  
 var modelFailDetail="",modelDownloadError="",modelInitFailed=false;
 var initRouteLabel="",initAttemptLabel="",modelInitAttempts=[];
+var modelInitStartedAt=0,modelTimedOut=false,modelDeadlineResolve=null;
+var activeScriptTokens=[];
+function cancelScriptTokens(){
+  var toks=activeScriptTokens;activeScriptTokens=[];
+  toks.forEach(function(t){t.cancelled=true;
+    t.aborts.forEach(function(fn){try{fn()}catch(e){}});});
+}
 var partTrack={},partStore={},neededParts=FACE_PARTS.slice();
 FACE_PARTS.forEach(function(p,i){
   partTrack[p.path]={index:i+1,size:p.size,loaded:0,status:"wait",attempts:0,error:"",ms:0,fromCache:false};
@@ -9268,7 +9304,15 @@ function partsLoadingCount(){
 function modelStatusText(){
   if(modelState==="ready")return "自动认人准备好了";
   if(modelState==="failed")return "自动认人这次没准备好";
-  return "正在准备自动认人…";
+  var secs=modelStartedAt?Math.max(0,Math.round((performance.now()-modelStartedAt)/1000)):0;
+  if(modelDownloadOk)
+    return "正在准备自动认人…模型已下好，正在启动（已等 "+secs+" 秒）";
+  if(transport==="script")
+    return "正在准备自动认人…已下载 "+scriptDone+" / "+FACEJS_COUNT+" 片（已等 "+secs+" 秒）";
+  if(transport==="fetch")
+    return "正在准备自动认人…已下载 "+(modelLoadedBytes()/1048576).toFixed(1)+" / "+
+      (neededTotalBytes()/1048576).toFixed(1)+" 兆（已等 "+secs+" 秒）";
+  return "正在准备自动认人…（已等 "+secs+" 秒）";
 }
 var modelCacheState="unknown";  
 function renderModelBox(){
@@ -9278,7 +9322,7 @@ function renderModelBox(){
   else if(modelState==="failed")
     line.textContent="自动认人这次没准备好，选照片后会自动再试一次";
   else if(modelState==="loading"){
-    line.textContent="正在准备自动认人…";
+    line.textContent=modelStatusText();
   }
   else line.textContent="";
 }
@@ -9286,7 +9330,7 @@ function emitModelStatus(){
   renderModelBox();
   var text=modelStatusText();
   var total=neededTotalBytes();
-  var pct=2+13*(total?modelLoadedBytes()/total:1);
+  var pct=12+43*(total?Math.min(1,modelLoadedBytes()/total):1);
   statusListeners.slice().forEach(function(fn){
     try{fn(text,pct)}catch(e){}
   });
@@ -9316,6 +9360,8 @@ function fetchPartOnce(part,attemptNo){
   function viaFetch(){
     if(!nativeFetch)throw new Error("这个浏览器没有 fetch");
     armStall();
+    /* 细水长流也不能无限拖：一片最多 45 秒，超时中断换方式重试 */
+    if(ctrl)setTimeout(function(){stalled=true;try{ctrl.abort()}catch(e){}},45000);
     return nativeFetch(url,ctrl?{signal:ctrl.signal}:undefined).then(function(resp){
       if(!resp.ok)throw new Error("HTTP "+resp.status);
       if(!resp.body||!resp.body.getReader){
@@ -9383,7 +9429,7 @@ function fetchPartRetry(part,gen){
     return Promise.resolve()
       .then(function(){return fetchPartOnce(part,tr.attempts)})
       .catch(function(err){
-        if(tr.attempts>=4){
+        if(tr.attempts>=3){
           tr.status="error";modelDownloadError=part.name;emitModelStatus();
           throw err;
         }
@@ -9399,6 +9445,7 @@ function prefetchParts(parts,gen){
   var queue=parts.filter(function(p){return partTrack[p.path].status!=="done"||!partStore[p.path]});
   var failed=[];
   function worker(){
+    if(failed.length>=3)return Promise.resolve();
     var part=queue.shift();
     if(!part)return Promise.resolve();
     return Promise.resolve()
@@ -9425,7 +9472,8 @@ function gunzip(bytes){
   if(typeof DecompressionStream==="undefined")
     return Promise.reject(new Error("这个浏览器不支持 gzip 解压（DecompressionStream），分组模型没法解开"));
   var stream=new Blob([bytes]).stream().pipeThrough(new DecompressionStream("gzip"));
-  return new Response(stream).arrayBuffer().then(function(buf){return new Uint8Array(buf)});
+  return withTimeout(new Response(stream).arrayBuffer(),45000)
+    .then(function(buf){return new Uint8Array(buf)});
 }
 function injectScriptText(text){
   return new Promise(function(res,rej){
@@ -9454,7 +9502,7 @@ function verifySha256(bytes,expectedHex){
    
   try{
     if(!window.crypto||!crypto.subtle||!crypto.subtle.digest)return Promise.resolve(null);
-    return crypto.subtle.digest("SHA-256",bytes).then(function(buf){
+    return withTimeout(crypto.subtle.digest("SHA-256",bytes),20000).then(function(buf){
       var hex=Array.from(new Uint8Array(buf)).map(function(b){
         return (b<16?"0":"")+b.toString(16)}).join("");
       return hex===expectedHex;
@@ -9471,17 +9519,25 @@ function releaseSessions(){
   });
   yunetSession=null;sfaceSession=null;
 }
-function createSessionsAndWarmup(parts,graphOpt){
+function createSessionsAndWarmup(parts,graphOpt,gen){
   var opts={executionProviders:["wasm"],graphOptimizationLevel:graphOpt};
+  var ys=null,ss=null;
   return withTimeout(ort.InferenceSession.create(parts.yunet.slice(),opts),60000)
-    .then(function(s){yunetSession=s;
+    .then(function(s){ys=s;
       return withTimeout(ort.InferenceSession.create(parts.sface.slice(),opts),60000)
         .catch(function(e){throw stageErr("建 SFace 会话",e)});},
       function(e){throw stageErr("建 YuNet 会话",e)})
-    .then(function(s){sfaceSession=s;
-      return warmupOrt().catch(function(e){throw stageErr("初始化后试跑",e)});});
+    .then(function(s){ss=s;
+      return warmupOrt(ys,ss).catch(function(e){throw stageErr("初始化后试跑",e)});})
+    .then(function(){
+      if(gen!==undefined&&gen!==loadGen){
+        [ys,ss].forEach(function(x){try{if(x&&x.release)x.release()}catch(e){}});
+        throw new Error("已被新一轮准备取代");
+      }
+      yunetSession=ys;sfaceSession=ss;return true;
+    });
 }
-function attemptPatched120(parts,graphOpt){
+function attemptPatched120(parts,graphOpt,gen){
    
   var glueText=new TextDecoder("utf-8").decode(parts.ortmjs)
     .replace(/import\.meta\.url/g,'(typeof document!=="undefined"?document.baseURI:"")')
@@ -9504,10 +9560,10 @@ function attemptPatched120(parts,graphOpt){
     ort.env.wasm.wasmBinary=parts.ortwasm.slice();
     ort.env.wasm.numThreads=1;  
     ort.env.wasm.proxy=false;
-    return createSessionsAndWarmup(parts,graphOpt);
+    return createSessionsAndWarmup(parts,graphOpt,gen);
   });
 }
-function attemptBlob120(parts,graphOpt){
+function attemptBlob120(parts,graphOpt,gen){
   var jsText=new TextDecoder("utf-8").decode(parts.ortjs);
   window.ort=undefined;
   return injectScriptText(jsText).then(function(){
@@ -9517,7 +9573,7 @@ function attemptBlob120(parts,graphOpt){
     ort.env.wasm.wasmPaths={mjs:mjsUrl,wasm:wasmUrl};
     ort.env.wasm.numThreads=1;
     ort.env.wasm.proxy=false;
-    return createSessionsAndWarmup(parts,graphOpt);
+    return createSessionsAndWarmup(parts,graphOpt,gen);
   });
 }
 function downloadCompatEngine(gen){
@@ -9527,7 +9583,8 @@ function downloadCompatEngineExternal(gen){
   return idbGetBytes("face116-gzip-v1",FACE116_GZIP_TOTAL).then(function(cached){
     if(cached)return cached;
     window.__faceB64b=[];
-    var opts={dir:"assets/facejs2/",prefix:"f",globalName:"__faceB64b",count:FACEJS2_COUNT};
+    var token={cancelled:false,aborts:[]};activeScriptTokens.push(token);
+    var opts={dir:"assets/facejs2/",prefix:"f",globalName:"__faceB64b",count:FACEJS2_COUNT,token:token};
     initAttemptLabel="正在准备自动认人…";
     emitModelStatus();
     return loadScriptChunks(FACEJS2_COUNT,opts,function(done){
@@ -9570,12 +9627,12 @@ function attemptCompat116(parts,gen){
       ort.env.wasm.numThreads=1;
       ort.env.wasm.proxy=false;
       ort.env.wasm.simd=true;
-      return createSessionsAndWarmup(parts,"disabled");
+      return createSessionsAndWarmup(parts,"disabled",gen);
     });
   });
 }
 function initOrt(gzipByKind,gen){
-  modelDownloadOk=true;
+  modelDownloadOk=true;modelInitStartedAt=performance.now();
   var src=gzipByKind||{ortjs:assembleKind("ortjs"),ortmjs:assembleKind("ortmjs"),
     ortwasm:assembleKind("ortwasm"),yunet:assembleKind("yunet"),sface:assembleKind("sface")};
   return Promise.all([
@@ -9585,14 +9642,16 @@ function initOrt(gzipByKind,gen){
   .then(function(r){
     var parts={ortjs:r[0],ortmjs:r[1],ortwasm:r[2],yunet:r[3],sface:r[4]};
     var attempts=[
-      {label:"方式1·字节直喂",run:function(){return attemptPatched120(parts,ortGraphOpt)}},
+      {label:"方式1·字节直喂",run:function(){return attemptPatched120(parts,ortGraphOpt,gen)}},
       {label:"方式2·字节直喂+关图优化",skip:ortGraphOpt==="disabled",
-       run:function(){return attemptPatched120(parts,"disabled")}},
-      {label:"方式3·blob 路",run:function(){return attemptBlob120(parts,"disabled")}},
+       run:function(){return attemptPatched120(parts,"disabled",gen)}},
+      {label:"方式3·blob 路",run:function(){return attemptBlob120(parts,"disabled",gen)}},
       {label:"方式4·兼容模式引擎",run:function(){return attemptCompat116(parts,gen)}}
     ].filter(function(a){return !a.skip});
     modelInitAttempts=[];
     function tryNext(i){
+      if(gen!==undefined&&gen!==loadGen)
+        return Promise.reject(new Error("已被新一轮准备取代"));
       if(i>=attempts.length){
         initAttemptLabel="";
         throw new Error("四种初始化方式都失败了："+modelInitAttempts.join("；")+
@@ -9616,14 +9675,14 @@ function initOrt(gzipByKind,gen){
     return tryNext(0);
   });
 }
-function warmupOrt(){
-   
-  var yIn=yunetSession.inputNames[0],sIn=sfaceSession.inputNames[0];
+function warmupOrt(ys,ss){
+  ys=ys||yunetSession;ss=ss||sfaceSession;
+  var yIn=ys.inputNames[0],sIn=ss.inputNames[0];
   var yFeed={},sFeed={};
-  yFeed[yIn]=new ort.Tensor("float32",new Float32Array(3*640*640),[1,3,640,640]);  
+  yFeed[yIn]=new ort.Tensor("float32",new Float32Array(3*640*640),[1,3,640,640]);
   sFeed[sIn]=new ort.Tensor("float32",new Float32Array(3*112*112),[1,3,112,112]);
-  return withTimeout(yunetSession.run(yFeed),60000)
-    .then(function(){return withTimeout(sfaceSession.run(sFeed),60000);})
+  return withTimeout(ys.run(yFeed),60000)
+    .then(function(){return withTimeout(ss.run(sFeed),60000);})
     .then(function(){return true});
 }
 function buildFailDetail(err){
@@ -9779,16 +9838,19 @@ function embeddedBytes(id,total,onProgress){
 }
 
 function loadScriptChunks(count,opts,onDone,gen){
+  opts=opts||{};
   var next=0,done=0;
   function worker(){
     if(gen!==undefined&&gen!==loadGen)
       return Promise.reject(new Error("已被新一轮下载取代"));
+    if(opts.token&&opts.token.cancelled)
+      return Promise.reject(new Error("已切换下载方式"));
     var i=next++;
     if(i>=count)return Promise.resolve();
     function attempt(n){
       return loadScriptChunk(i,n,opts).catch(function(err){
-        if(n>=3)throw err;
-        return new Promise(function(r){setTimeout(r,n===1?800:2000);})
+        if(n>=2||(opts.token&&opts.token.cancelled))throw err;
+        return new Promise(function(r){setTimeout(r,800);})
           .then(function(){return attempt(n+1);});
       });
     }
@@ -9809,14 +9871,17 @@ function loadScriptChunk(i,attempt,opts){
     var sc=document.createElement("script");
     var done=false;
     var timer=setTimeout(function(){
-      finish(new Error("第 "+(i+1)+"/"+count+" 片 25 秒没下完"));
-    },25000);
+      finish(new Error("第 "+(i+1)+"/"+count+" 片 16 秒没下完"));
+    },16000);
     function finish(err){
       if(done)return;done=true;clearTimeout(timer);
       sc.onload=null;sc.onerror=null;
       if(sc.parentNode)sc.parentNode.removeChild(sc);
       if(err)rej(err);else res();
     }
+    if(opts.token)opts.token.aborts.push(function(){
+      finish(new Error("已切换下载方式"));
+    });
     sc.onload=function(){
       if(window[gname]&&typeof window[gname][i]==="string"&&window[gname][i].length)
         finish();
@@ -9835,20 +9900,44 @@ function downloadViaScripts(gen){
   transport="script";scriptDone=0;scriptCurrent=0;scriptAttempt=0;
   window.__faceB64=[];
   emitModelStatus();
-  return loadScriptChunks(FACEJS_COUNT,{},function(done){
-    scriptDone=done;emitModelStatus();
-  },gen).then(function(){
-    var pieces=window.__faceB64;
-    var out=new Uint8Array(FACE_GZIP_TOTAL),off=0;
-    for(var i=0;i<FACEJS_COUNT;i++){
-      var bin=atob(pieces[i]);
-      for(var j=0;j<bin.length;j++)out[off+j]=bin.charCodeAt(j);
-      off+=bin.length;
-    }
-    window.__faceB64=[];
-    if(off!==FACE_GZIP_TOTAL)
-      throw new Error("脚本分片拼完大小对不上："+off+" / 应为 "+FACE_GZIP_TOTAL+" 字节");
-    return out;
+  var token={cancelled:false,aborts:[]};activeScriptTokens.push(token);
+  return new Promise(function(res,rej){
+    var settled=false,lastDone=0,lastChange=performance.now();
+    /* 脚本分片没有字节进度：25 秒一片都没新下完，就判定这条路走不通，
+       取消在途分片（不让它们继续抢带宽），立刻换 fetch 分片路。 */
+    var stallTimer=setInterval(function(){
+      if(settled){clearInterval(stallTimer);return}
+      if(scriptDone!==lastDone){lastDone=scriptDone;lastChange=performance.now();return}
+      if(performance.now()-lastChange>25000){
+        settled=true;clearInterval(stallTimer);
+        token.cancelled=true;
+        token.aborts.forEach(function(fn){try{fn()}catch(e){}});
+        rej(new Error("脚本分片 25 秒没有新进展（已下 "+scriptDone+"/"+FACEJS_COUNT+" 片），换下载方式"));
+      }
+    },1000);
+    loadScriptChunks(FACEJS_COUNT,{token:token},function(done){
+      scriptDone=done;emitModelStatus();
+    },gen).then(function(){
+      clearInterval(stallTimer);
+      if(settled)return;
+      settled=true;
+      try{
+        var pieces=window.__faceB64;
+        var out=new Uint8Array(FACE_GZIP_TOTAL),off=0;
+        for(var i=0;i<FACEJS_COUNT;i++){
+          var bin=atob(pieces[i]);
+          for(var j=0;j<bin.length;j++)out[off+j]=bin.charCodeAt(j);
+          off+=bin.length;
+        }
+        window.__faceB64=[];
+        if(off!==FACE_GZIP_TOTAL)
+          throw new Error("脚本分片拼完大小对不上："+off+" / 应为 "+FACE_GZIP_TOTAL+" 字节");
+        res(out);
+      }catch(e){rej(e)}
+    },function(err){
+      clearInterval(stallTimer);
+      if(!settled){settled=true;rej(err)}
+    });
   });
 }
 function gzipByKindFromBlob(bytes){
@@ -9859,11 +9948,38 @@ function gzipByKindFromBlob(bytes){
   });
   return out;
 }
+/* 看门狗判死一轮准备：立刻结束等待（不等底层请求自己超时），
+   取消在途下载，界面马上落到「重试分组 / 不用分组直接做」，绝不无限转圈。 */
+function failModelLoad(gen,reason){
+  if(gen!==loadGen||modelState!=="loading")return;
+  clearInterval(modelTimer);
+  loadGen++;cancelScriptTokens();
+  activeAborts.forEach(function(fn){try{fn()}catch(e){}});activeAborts=[];
+  releaseSessions();
+  modelState="failed";modelPromise=null;modelTimedOut=true;
+  modelInitFailed=modelDownloadOk;initAttemptLabel="";
+  modelFailDetail=reason+"。自动认人模型约 10 兆，第一次用要从网上下载，之后会缓存在这台设备上。"+
+    "多半是当前网络不通畅：换个网络（切 Wi-Fi 或流量）再点「重试分组」，或先不用分组直接做相册。";
+  try{emitModelStatus()}catch(e){}
+  if(modelDeadlineResolve){var r=modelDeadlineResolve;modelDeadlineResolve=null;r(false);}
+}
+/* 重新准备前先把上一轮彻底作废：旧下载/旧初始化全部取消，
+   不能只把 modelPromise 置空让两轮下载同时抢带宽、互相覆盖。 */
+function resetModelForReload(){
+  clearInterval(modelTimer);
+  loadGen++;cancelScriptTokens();
+  activeAborts.forEach(function(fn){try{fn()}catch(e){}});activeAborts=[];
+  releaseSessions();
+  modelPromise=null;modelState="idle";modelTimedOut=false;
+  transport="db";scriptDone=0;window.__faceB64=[];
+  if(modelDeadlineResolve){var r=modelDeadlineResolve;modelDeadlineResolve=null;r(false);}
+}
 function loadModel(onStatus){
   if(modelState==="ready"&&yunetSession&&sfaceSession)return Promise.resolve(true);
   if(onStatus&&statusListeners.indexOf(onStatus)<0)statusListeners.push(onStatus);
   if(modelPromise)return modelPromise;
   modelState="loading";modelDownloadError="";modelFailDetail="";modelInitFailed=false;
+  modelTimedOut=false;modelInitStartedAt=0;
   initRouteLabel="";initAttemptLabel="";modelInitAttempts=[];
   transport="db";scriptDone=0;modelFromDb=false;modelDownloadOk=false;modelSavedToDb=null;
   modelStartedAt=performance.now();
@@ -9871,21 +9987,24 @@ function loadModel(onStatus){
   emitModelStatus();
   clearInterval(modelTimer);
   var gen=loadGen;
+  var lastBytes=-1,lastProgressAt=performance.now(),lastTransport=transport;
   modelTimer=setInterval(function(){
     emitModelStatus();
-     
-    if(modelState==="loading"&&gen===loadGen&&modelLoadedBytes()===0&&
-       performance.now()-modelStartedAt>60000){
-      if(watchdogRestarts<1){watchdogRestarts++;forceRestartModel();}
-      else{
-        clearInterval(modelTimer);
-        loadGen++;activeAborts.forEach(function(fn){fn()});activeAborts=[];
-        modelState="failed";modelPromise=null;modelInitFailed=false;
-        modelFailDetail="等了 "+Math.round((performance.now()-modelStartedAt)/1000)+
-          " 秒一片都没下来，几种下载方式都试过、自动重下过一轮还是不行。"+
-          "多半是当前网络不通畅，换个网络（比如关掉代理/切 Wi-Fi 或流量）再点重试。";
-        emitModelStatus();
-      }
+    if(modelState!=="loading"||gen!==loadGen)return;
+    var now=performance.now(),elapsed=now-modelStartedAt;
+    var bytes=modelLoadedBytes();
+    if(bytes!==lastBytes||transport!==lastTransport){
+      lastBytes=bytes;lastTransport=transport;lastProgressAt=now;
+    }
+    if(modelDownloadOk){
+      if(modelInitStartedAt&&now-modelInitStartedAt>100000)
+        failModelLoad(gen,"模型下好了，但启动超过 100 秒还没好");
+    }else if(now-lastProgressAt>40000){
+      failModelLoad(gen,"下载自动认人模型时 "+Math.round((now-lastProgressAt)/1000)+
+        " 秒没有进展（已下载 "+(bytes/1048576).toFixed(1)+" / "+
+        (neededTotalBytes()/1048576).toFixed(1)+" 兆）");
+    }else if(elapsed>240000){
+      failModelLoad(gen,"准备自动认人超过 "+Math.round(elapsed/1000)+" 秒还没好");
     }
   },1000);
   function initFromBytes(bytes,fromDb){
@@ -9894,10 +10013,9 @@ function loadModel(onStatus){
         var e=stageErr("校验模型分片",new Error("校验和对不上，下载/缓存内容被改坏了"));
         e.shaMismatch=true;throw e;
       }
+      if(!fromDb)saveModelToDb(bytes);
       return initOrt(gzipByKindFromBlob(bytes),gen);
     }).then(function(){
-       
-      if(!fromDb)saveModelToDb(bytes);
       return true;
     });
   }
@@ -9949,7 +10067,7 @@ function loadModel(onStatus){
       return downloadAndInit();
     });
   }
-  modelPromise=Promise.resolve()
+  var chain=Promise.resolve()
     .then(function(){emitModelStatus();return cacheOrDownload();})
     .then(function(){
       if(gen!==loadGen)return false;
@@ -9974,6 +10092,8 @@ function loadModel(onStatus){
       try{emitModelStatus()}catch(e){}
       return false;
     });
+  var deadline=new Promise(function(res){modelDeadlineResolve=res;});
+  modelPromise=Promise.race([chain,deadline.then(function(){return false;})]);
   if(onStatus)modelPromise.then(function(){
     var i=statusListeners.indexOf(onStatus);
     if(i>=0)statusListeners.splice(i,1);
@@ -9982,17 +10102,13 @@ function loadModel(onStatus){
 }
  
 function forceRestartModel(){
-  loadGen++;
-  activeAborts.forEach(function(fn){fn()});
-  activeAborts=[];
+  resetModelForReload();
   FACE_PARTS.forEach(function(p){
     var tr=partTrack[p.path];
     if(tr.status!=="done"||!partStore[p.path]){
       tr.status="wait";tr.loaded=0;tr.attempts=0;tr.error="";
     }
   });
-  modelPromise=null;modelState="idle";
-  transport="db";scriptDone=0;window.__faceB64=[];
   return loadModel(null);
 }
  
@@ -10008,7 +10124,7 @@ function initModelLazy(){
     if(modelState!=="idle")return;
     loadModel(null);
   }
-  if(window.requestIdleCallback)requestIdleCallback(start,{timeout:1500});
+  if(window.requestIdleCallback)requestIdleCallback(start,{timeout:800});
   else setTimeout(start,300);
 }
 
@@ -11015,22 +11131,24 @@ async function analyze(autoMake){
       stage="加载分组模型";
       var ok;
       if(modelNeedsRebuild){
-         
         ortGraphOpt="disabled";modelNeedsRebuild=false;
-        modelState="idle";yunetSession=null;sfaceSession=null;modelPromise=null;
-        status("正在重新准备自动认人…",10);
+        resetModelForReload();
+        status("正在重新准备自动认人…",12);
       }
+      var loadT0=performance.now();
       try{ok=await loadModel(status)}
       catch(err){ok=false}
-      if(!ok){
-        /* 自动再试一次，不把失败直接甩给用户 */
-        status("自动认人没准备好，正在自动再试一次…",8);
-        modelState="idle";yunetSession=null;sfaceSession=null;modelPromise=null;
+      if(!ok&&!modelTimedOut&&performance.now()-loadT0<60000){
+        /* 快速失败才自动再试一次；已经等了很久/看门狗判死的，
+           不再整轮重来拖时间，直接让用户选重试或不用分组。 */
+        status("自动认人没准备好，正在自动再试一次…",12);
+        resetModelForReload();
         try{ok=await loadModel(status)}catch(err){ok=false}
       }
       if(!ok){
         analyzing=false;
         recognitionError("自动认人这次没准备好。",
+          (modelTimedOut&&modelFailDetail)?modelFailDetail:
           "点「重试分组」再试一次；也可以不用分组，直接做相册，文案会写得通用一些。");
         return;
       }
@@ -11039,7 +11157,7 @@ async function analyze(autoMake){
         var item=todo[k];done++;
         stage="分组第 "+(item.i+1)+" 张";
         status("正在认人分组…第 "+(item.i+1)+" / "+photos.length+" 张",
-          15+70*done/Math.max(1,todo.length));
+          55+37*done/Math.max(1,todo.length));
         await tick();
          
         if(!item.p.img){
@@ -11056,7 +11174,7 @@ async function analyze(autoMake){
           item.p.detectPass=faces._pass||"";
           found+=faces.length;consecFail=0;
           status("正在认人分组…第 "+(item.i+1)+" / "+photos.length+" 张",
-            15+70*done/Math.max(1,todo.length));
+            55+37*done/Math.max(1,todo.length));
         }catch(err){
           console.error("face detect failed photo "+(item.i+1),err);
           lastDetectError="第 "+(item.i+1)+" 张："+errText(err);
@@ -11064,9 +11182,9 @@ async function analyze(autoMake){
           if(!rebuilt){
              
             rebuilt=true;ortGraphOpt="disabled";
-            modelState="idle";yunetSession=null;sfaceSession=null;modelPromise=null;
+            resetModelForReload();
             status("这一张没认出来，换个方式再试…",
-              15+70*done/Math.max(1,todo.length));
+              55+37*done/Math.max(1,todo.length));
             var ok2=false;
             try{ok2=await loadModel(status)}catch(e2){ok2=false}
             if(ok2){
@@ -11856,7 +11974,7 @@ function deletePhotoAt(i,btn){
   if(navigator.vibrate)try{navigator.vibrate(30)}catch(e){}
   var reduced=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   function doDelete(){
-    downloaded=false;
+    downloaded=false;previewActualBytes=0;printActualBytes=0;
     var delP=photos[i];
     if(delP)delete dupPendingUids[delP.uid];
     photos.splice(i,1);
@@ -13726,10 +13844,15 @@ function syncOutputPanel(){
     b.setAttribute("aria-pressed",String(b.getAttribute("data-spec-paper")===albumSpec.paper));
   });
   renderBeautyPreview();
+  var blurEl=$("dlPrintBlur");
+  if(blurEl){
+    var blurN=photos.filter(function(ph){return printTier(ph,albumSpec.cm)==="blur"}).length;
+    blurEl.textContent=blurN?(" 注意：有 "+blurN+" 张原图本身偏小，按 "+albumSpec.cm+"cm 印会糊（多半是微信压缩图或截图），换手机里的原图重新选，印刷版也救不回来。"):"";
+  }
   var el=$("specSummary");if(!el)return;
   el.innerHTML=pages.length
     ?"这一本共 <b>"+pages.length+" 页</b> · <b>"+photos.length+" 张</b>照片，输出规格：<b>"+
-      albumSpec.cm+"×"+albumSpec.cm+"cm · "+albumSpec.paper+"</b>。下载的是电子版相册文件，离线也能翻；要印实体书就按这个尺寸和规格。"
+      albumSpec.cm+"×"+albumSpec.cm+"cm · "+albumSpec.paper+"</b>。下面两版选一版下载：预览版是压缩图，手机翻看用；印刷原图版保留原图，印实体书按这个尺寸和规格用它。"
     :"";
 }
 function printTier(p,cm){
@@ -13907,7 +14030,7 @@ function confirmAgainBook(){
   var peopleDisplay=againSnapshot?againSnapshot.peopleDisplay:"block";
   var orderDisplay=againSnapshot?againSnapshot.orderDisplay:"none";
   againMode=false;againSnapshot=null;againSig="";
-  downloaded=false;
+  downloaded=false;previewActualBytes=0;printActualBytes=0;
   $("againBar").hidden=true;
   $("secPeople").style.display=peopleDisplay;
   $("secOrder").style.display=orderDisplay||"none";
@@ -14320,7 +14443,7 @@ $("makeBtn").addEventListener("click",function(){
   if(dupReview)applyDupReview();
   else if(albumStep==="people")goNextFromPeople();
   else if(albumStep==="book")showOutputStep();
-  else if(albumStep==="output")$("dlBtn").click();
+  else if(albumStep==="output"){var dv=$("dlVersions");if(dv)dv.scrollIntoView({behavior:"smooth",block:"center"});setBar("下载分两版：预览版手机看，印刷原图版印实体书，自己选一版点");}
   else makeBook(false);
 });
 document.querySelectorAll("[data-cover-style]").forEach(function(b){
@@ -14557,11 +14680,12 @@ $("replaceFileIn").addEventListener("change",function(){
     var src=fr.result;
     loadImg(src).then(function(img){
       var np=Object.assign({},old);
-      np.uid=++photoUidSeq;np.src=src;np.srcOrig=src;np.img=img;
+      np.uid=++photoUidSeq;np.src=src;np.srcOrig=src;np.img=img;np.origFile=f;
+      delete np.srcGraded;delete np._gradeSig;delete np._gradedFor;
       np.origSize=f.size||0;np.origW=img.naturalWidth;np.origH=img.naturalHeight;
       np.faces=[];np.objects=[];np.detectFailed=false;np.manual=true;
       delete np._treat;delete np._accent;
-      photos[i]=np;downloaded=false;
+      photos[i]=np;downloaded=false;previewActualBytes=0;printActualBytes=0;
       rebuildAfterReplace();
       setBar("换成新添加的照片了");
     }).catch(function(){setBar("这张照片读不出来，换一张试试")});
@@ -14590,7 +14714,7 @@ function toDataURL(src){
     return new Promise(function(res,rej){var fr=new FileReader();fr.onload=function(){res(fr.result)};fr.onerror=rej;fr.readAsDataURL(b)});
   });
 }
-function exportHTML(){
+function exportHTML(kind){
   var title=albumTitle();
   var css=document.querySelector("style").textContent;
   capturePageEdit();
@@ -14642,8 +14766,10 @@ function exportHTML(){
     '<span class="ex-count" id="exCount"></span>'+
     '<button type="button" id="exNext">下一页</button></nav>'+
     '<p class="ex-hint">左右滑动也能翻页</p>'+
-    '<p class="ex-foot">这本相册离线也能打开翻看'+(gamesEnabled()?"，游戏答案点开折叠处就能看":"")+'。<br>'+
-    '自己多留一个备份保存好，再删手机里的原图腾内存。</p>'+
+    '<p class="ex-foot">'+(kind==="print"
+      ?'这是印刷原图版：照片是原图导出的，印实体书用这版。解压后别把 photos 文件夹和这个文件分开，分开照片就打不开了。'
+      :'这是预览版：照片已压缩到长边 1280px，方便手机翻看，印出来会糊，不要拿它印刷。要印实体书请下载印刷原图版，手机里的原图先别删。')+
+    (gamesEnabled()?"<br>游戏答案点开折叠处就能看。":"")+'</p>'+
     flipScript+'</body></html>';
 }
 window.addEventListener("beforeprint",function(){
@@ -14654,34 +14780,503 @@ window.addEventListener("beforeprint",function(){
     $("printArea").innerHTML=html;
   }
 });
+/* ===== 下载分两版 =====
+   预览版：压缩图（长边1280）内嵌成一个HTML，手机翻看，印出来会糊。
+   印刷原图版：ZIP包，印刷版HTML + photos/原图照片。
+   原图导出慢，优化三招：①不用美颜调色的照片直接放原文件，零处理；
+   ②要修的照片按印刷尺寸封顶（20cm长边3200px≈300dpi，再大印出来也看不出区别，
+      但逐像素处理慢几倍）；③调色用快速版算法并分段让出界面，进度看得见、不卡死。
+   照片不上传服务器，所以没法后台打包好再发邮箱——打包只能在这台设备上做，
+   文件也远超邮箱附件上限。保持页面打开等它打包完。 */
+var dlBusy=false;
+function dlStatusMsg(t){var el=$("dlStatus");if(el)el.textContent=t||""}
+function setDlBusy(busy){
+  dlBusy=busy;
+  var a=$("dlBtn"),b=$("dlPrintBtn");
+  if(a)a.disabled=busy;if(b)b.disabled=busy;
+  /* 打包中锁住美颜/尺寸/规格，免得处理到一半参数变了、整册不一致 */
+  document.querySelectorAll("[data-beauty],[data-spec-cm],[data-spec-paper],#compareBtn")
+    .forEach(function(x){x.disabled=busy});
+  if(!busy){
+    var la=$("dlBtnLabel"),lb=$("dlPrintLabel");
+    if(la)la.textContent="下载预览版";
+    if(lb)lb.textContent="下载印刷原图版";
+  }
+}
+function triggerDownload(blob,name){
+  var a=document.createElement("a");
+  a.href=URL.createObjectURL(blob);a.download=name;a.click();
+  setTimeout(function(){URL.revokeObjectURL(a.href)},60000);
+}
 $("dlBtn").addEventListener("click",function(){
-  var btn=this;btn.disabled=true;
-  btn.textContent=gradePending?"正在应用美颜，马上打包…":"正在打包…";
+  if(dlBusy)return;
+  setDlBusy(true);
+  var label=$("dlBtnLabel");
+  if(label)label.textContent=gradePending?"正在应用美颜，马上打包…":"正在打包预览版…";
+  dlStatusMsg("正在打包预览版（压缩图，手机翻看用）…");
   (gradePending||Promise.resolve()).catch(function(){}).then(function(){
-  btn.textContent="正在打包…";
-  var crops=persons.map(function(p){return p.crop});
-  Promise.all(photos.map(function(p){return toDataURL(p.src)})
-    .concat(crops.map(function(c){return toDataURL(c)}))).then(function(urls){
-    var saved=photos.map(function(p){return p.src});
-    photos.forEach(function(p,i){p.src=urls[i]});
-    persons.forEach(function(p,i){p.crop=urls[photos.length+i]});
-    var html=exportHTML();
-    var blob=new Blob([html],{type:"text/html;charset=utf-8"});
-    var a=document.createElement("a");
-    a.href=URL.createObjectURL(blob);a.download=albumTitle()+"（"+albumSpec.cm+"×"+albumSpec.cm+"cm·"+albumSpec.paper+"）.html";a.click();
-    setTimeout(function(){URL.revokeObjectURL(a.href)},4000);
-    photos.forEach(function(p,i){p.src=saved[i]});
-    persons.forEach(function(p,i){p.crop=crops[i]});
-    pages=applyEditedSnapshots(buildPages(false));showPage();
-    btn.disabled=false;btn.textContent="下载相册文件";
-    downloaded=true;
-    updateSizeLines(blob.size);
-    setBar("相册下载好了，点开文件就能一页一页翻");
+    var crops=persons.map(function(p){return p.crop});
+    return Promise.all(photos.map(function(p){return toDataURL(p.src)})
+      .concat(crops.map(function(c){return toDataURL(c)}))).then(function(urls){
+      var saved=photos.map(function(p){return p.src});
+      photos.forEach(function(p,i){p.src=urls[i]});
+      persons.forEach(function(p,i){p.crop=urls[photos.length+i]});
+      var html;
+      try{html=exportHTML("preview")}finally{
+        photos.forEach(function(p,i){p.src=saved[i]});
+        persons.forEach(function(p,i){p.crop=crops[i]});
+      }
+      var blob=new Blob([html],{type:"text/html;charset=utf-8"});
+      triggerDownload(blob,albumTitle()+"（预览版·压缩图·勿印刷）.html");
+      pages=applyEditedSnapshots(buildPages(false));showPage();
+      previewActualBytes=blob.size;updateSizeLines();
+      dlStatusMsg("预览版下载好了（"+fmtZhao(blob.size)+"），手机翻看、发给家人看用它；印出来会糊，要印实体书再下印刷原图版，手机里的原图先别删。");
+      setBar("预览版下载好了：手机翻看用；印实体书请下印刷原图版");
+    });
   }).catch(function(){
-    btn.disabled=false;btn.textContent="下载相册文件";
+    dlStatusMsg("预览版打包失败了，再点一次试试。");
     setBar("打包失败了，再点一次试试");
+  }).then(function(){setDlBusy(false)});
+});
+
+/* 调色快速版：和 applyGrade 同一套数学，内联计算、色相旋转按角度分桶预计算、
+   颗粒用整数哈希，分段处理并让出界面，界面不卡死、进度能更新。 */
+function applyGradeFast(data,w,h,plan,onProgress){
+  var P=GRADE_PARAMS,f=plan.filter;
+  var tempGains=[plan.temp,1,1/plan.temp];
+  var evGain=Math.pow(2,plan.ev),luts=[];
+  for(var c=0;c<3;c++){
+    var lut=new Float32Array(256),gain=plan.gains[c]*tempGains[c]*evGain;
+    for(var v=0;v<256;v++){
+      var x=Math.pow(Math.pow(v/255,2.2)*gain,1/2.2);
+      if(plan.lift)x=Math.pow(clampNum(x,0,1),1/P.liftGamma)+P.liftBright*(1-x);
+      x=(x-plan.blackPt)/Math.max(0.5,plan.whitePt-plan.blackPt);
+      x+=plan.shadowLift*x*(1-x)*(1-x)*2.2;
+      x=x+plan.contrast*x*(1-x)*(x-0.5)*2;
+      if(x>0.82)x=0.82+0.18*(1-Math.exp(-(x-0.82)/0.18));
+      x=plan.fade+(1-plan.fade-plan.whiteFade)*x;
+      lut[v]=clampNum(x,0,1);
+    }
+    luts.push(lut);
+  }
+  var lutR=luts[0],lutG=luts[1],lutB=luts[2];
+  var satBoost=plan.satBoost,skinProtect=P.skinProtect;
+  var hueGreenTotal=(f?f.hueGreen:0)+(plan.hueCorrGreen||0);
+  var hueBlueTotal=(f?f.hueBlue:0)+(plan.hueCorrBlue||0);
+  var doHue=!!(hueGreenTotal||hueBlueTotal),rotMat=null,shiftByDeg=null;
+  if(doHue){
+    rotMat=new Float32Array(360*9);shiftByDeg=new Float32Array(360);
+    for(var deg=0;deg<360;deg++){
+      var shift=hueGreenTotal*Math.exp(-Math.pow((deg-120)/48,2))+
+        hueBlueTotal*Math.exp(-Math.pow((deg-215)/52,2));
+      var a=shift*Math.PI/180,cosA=Math.cos(a),sinA=Math.sin(a),o=deg*9;
+      rotMat[o]=0.299+0.701*cosA+0.168*sinA;rotMat[o+1]=0.587-0.587*cosA+0.330*sinA;rotMat[o+2]=0.114-0.114*cosA-0.500*sinA;
+      rotMat[o+3]=0.299-0.299*cosA-0.328*sinA;rotMat[o+4]=0.587+0.413*cosA+0.035*sinA;rotMat[o+5]=0.114-0.114*cosA+0.292*sinA;
+      rotMat[o+6]=0.299-0.300*cosA+1.250*sinA;rotMat[o+7]=0.587-0.588*cosA-1.050*sinA;rotMat[o+8]=0.114+0.886*cosA-0.203*sinA;
+      shiftByDeg[deg]=shift;
+      if(Math.abs(shift)<=0.4)rotMat[o]=0; /* 标记不旋转 */
+    }
+  }
+  var splitHi=f&&f.splitHi?f.splitHi:null,splitLo=f&&f.splitLo?f.splitLo:null;
+  var vignette=f&&f.vignette?f.vignette:0,grain=f&&f.grain?f.grain:0;
+  var cx=w/2,cy=h/2,maxD=Math.sqrt(cx*cx+cy*cy);
+  var dx2=null,vgLut=null,vgScale=0;
+  if(vignette){
+    dx2=new Float32Array(w);for(var xi=0;xi<w;xi++){var dxv=xi-cx;dx2[xi]=dxv*dxv}
+    vgLut=new Float32Array(1024);vgScale=1023/(maxD*maxD);
+    for(var vi=0;vi<1024;vi++){
+      var vd=Math.sqrt(vi/1023),vt=(vd-0.55)/0.45;vt=vt<0?0:vt>1?1:vt;
+      vgLut[vi]=1-vignette*(vt*vt*(3-2*vt));
+    }
+  }
+  var wHiLut=null,wLoLut=null;
+  if(splitHi||splitLo){
+    wHiLut=new Float32Array(256);wLoLut=new Float32Array(256);
+    for(var li=0;li<256;li++){
+      var lum=li/255;
+      var lt1=(lum-0.55)/0.4;lt1=lt1<0?0:lt1>1?1:lt1;wHiLut[li]=lt1*lt1*(3-2*lt1);
+      var lt2=(0.45-lum)/0.4;lt2=lt2<0?0:lt2>1?1:lt2;wLoLut[li]=lt2*lt2*(3-2*lt2);
+    }
+  }
+  function hueOf(r,g,b,mx,mn){
+    var d=mx-mn;if(d<1e-6)return 0;
+    var hh;
+    if(mx===r){hh=(g-b)/d;if(hh<0)hh+=6}
+    else if(mx===g)hh=(b-r)/d+2;
+    else hh=(r-g)/d+4;
+    return hh*60;
+  }
+  var rowsPerStrip=Math.max(24,Math.floor(1200000/Math.max(1,w)));
+  var y=0;
+  function strip(){
+    var yEnd=Math.min(h,y+rowsPerStrip);
+    for(;y<yEnd;y++){
+      var dy=y-cy,dy2=dy*dy,rowBase=y*w;
+      for(var xx=0;xx<w;xx++){
+        var i=(rowBase+xx)*4;
+        var r=lutR[data[i]],g=lutG[data[i+1]],b=lutB[data[i+2]];
+        var mx=r>g?(r>b?r:b):(g>b?g:b),mn=r<g?(r<b?r:b):(g<b?g:b);
+        var sat=mx>0?(mx-mn)/mx:0,hd=-1;
+        if(satBoost!==0){
+          var boost=satBoost>0?satBoost*(1-sat*0.75):satBoost;
+          if(boost!==0){
+            hd=hueOf(r,g,b,mx,mn);
+            if(hd>=8&&hd<=48&&r>g&&g>b)boost*=(1-skinProtect);
+            var luma0=0.2126*r+0.7152*g+0.0722*b,fct=1+boost;
+            r=luma0+(r-luma0)*fct;g=luma0+(g-luma0)*fct;b=luma0+(b-luma0)*fct;
+          }
+        }
+        if(doHue&&sat>0.06){
+          if(hd<0)hd=hueOf(r,g,b,mx,mn);
+          var deg2=Math.round(hd)%360,o2=deg2*9;
+          if(rotMat[o2]!==0){
+            var nr=rotMat[o2]*r+rotMat[o2+1]*g+rotMat[o2+2]*b;
+            var ng=rotMat[o2+3]*r+rotMat[o2+4]*g+rotMat[o2+5]*b;
+            b=rotMat[o2+6]*r+rotMat[o2+7]*g+rotMat[o2+8]*b;r=nr;g=ng;
+            hd=(hd+shiftByDeg[deg2]+360)%360;
+          }
+        }
+        var luma=0.2126*r+0.7152*g+0.0722*b;
+        if(splitHi||splitLo){
+          var li2=luma<=0?0:luma>=1?255:(luma*255)|0;
+          var wHi=wHiLut[li2],wLo=wLoLut[li2];
+          if(hd<0)hd=hueOf(r,g,b,r>g?(r>b?r:b):(g>b?g:b),r<g?(r<b?r:b):(g<b?g:b));
+          var skin=(hd>=8&&hd<=48&&r>g&&g>b)?0.55:1;
+          if(splitHi){r+=splitHi[0]*wHi*skin;g+=splitHi[1]*wHi*skin;b+=splitHi[2]*wHi*skin}
+          if(splitLo){r+=splitLo[0]*wLo*skin;g+=splitLo[1]*wLo*skin;b+=splitLo[2]*wLo*skin}
+        }
+        if(vignette){
+          var vg=vgLut[((dx2[xx]+dy2)*vgScale)|0];
+          r*=vg;g*=vg;b*=vg;
+        }
+        if(grain){
+          var hn=Math.imul(xx+1,374761393)^Math.imul(y+1,668265263);
+          hn=Math.imul(hn^(hn>>>13),1274126177);
+          var gr=(((hn>>>8)&1023)/1023-0.5)*2*grain;
+          r+=gr;g+=gr;b+=gr;
+        }
+        data[i]=(r<0?0:r>1?1:r)*255;
+        data[i+1]=(g<0?0:g>1?1:g)*255;
+        data[i+2]=(b<0?0:b>1?1:b)*255;
+      }
+    }
+    if(onProgress)onProgress(y/h);
+    if(y<h)return tick().then(strip);
+    return Promise.resolve();
+  }
+  return strip();
+}
+
+/* 和预览同一套调色计划：在压缩图上分析（和 enhancePhoto 一样），计划用到原图上 */
+function printPlanFor(p){
+  var adults=BEAUTY_LEVELS[beautyLevel]?adultFacesOf(p):[];
+  var fid=effectiveFilterId();
+  if(!colorOn&&!fid)return Promise.resolve({plan:null,adults:adults});
+  return loadImg(p.srcOrig||p.src).then(function(img){
+    var W=img.naturalWidth||img.width,H=img.naturalHeight||img.height;
+    var scale=Math.min(1,1280/Math.max(W,H));
+    var w=Math.max(1,Math.round(W*scale)),h=Math.max(1,Math.round(H*scale));
+    var c=document.createElement("canvas");c.width=w;c.height=h;
+    var ctx=c.getContext("2d");ctx.drawImage(img,0,0,w,h);
+    var data=ctx.getImageData(0,0,w,h).data;
+    var faceBoxes=(p.faces||[]).filter(function(f){return !f.ignored}).map(function(f){return f.box});
+    var plan=planGrade(analyzePhoto(data,w,h,faceBoxes),{colorOn:colorOn,filterId:fid});
+    c.width=0;c.height=0;
+    return {plan:plan,adults:adults};
+  }).catch(function(){return {plan:null,adults:adults}});
+}
+function fileExt(f){
+  var t=(f&&f.type)||"",n=((f&&f.name)||"").toLowerCase();
+  if(t==="image/png"||/\.png$/.test(n))return "png";
+  if(t==="image/webp"||/\.webp$/.test(n))return "webp";
+  if(t==="image/gif"||/\.gif$/.test(n))return "gif";
+  return "jpg";
+}
+function displayableFile(f){
+  return !!f&&/image\/(jpeg|png|webp|gif)/.test(f.type||"");
+}
+function decodeFile(f){
+  if(window.createImageBitmap)
+    return createImageBitmap(f,{imageOrientation:"from-image"}).catch(function(){
+      var url=URL.createObjectURL(f);
+      return loadImg(url).then(function(img){img._objUrl=url;return img},
+        function(e){URL.revokeObjectURL(url);throw e});
+    });
+  var url2=URL.createObjectURL(f);
+  return loadImg(url2).then(function(img){img._objUrl=url2;return img},
+    function(e){URL.revokeObjectURL(url2);throw e});
+}
+function canvasBlob(c,type,q){
+  return new Promise(function(res,rej){
+    if(c.toBlob)c.toBlob(function(b){b?res(b):rej(new Error("toBlob null"))},type,q);
+    else{
+      try{
+        var s=c.toDataURL(type,q),bin=atob(s.split(",")[1]),arr=new Uint8Array(bin.length);
+        for(var i=0;i<bin.length;i++)arr[i]=bin.charCodeAt(i);
+        res(new Blob([arr],{type:type}));
+      }catch(e){rej(e)}
+    }
   });
+}
+/* 一张照片的印刷文件：不用修就原文件直放；要修就按印刷尺寸封顶处理 */
+function printPhotoEntry(p,idx,onProgress){
+  var base="photos/"+("00"+(idx+1)).slice(-3);
+  if(!p.origFile){
+    return fetch(p.src).then(function(r){return r.blob()}).then(function(b){
+      return {name:base+".jpg",blob:b,missing:true};
+    });
+  }
+  return printPlanFor(p).then(function(pp){
+    var plan=pp.plan,adults=pp.adults;
+    var needProcess=(plan&&!plan.identity)||adults.length>0||!displayableFile(p.origFile);
+    if(!needProcess)
+      return {name:base+"."+fileExt(p.origFile),blob:p.origFile,raw:true};
+    var cap=albumSpec.cm>=20?3200:2400;
+    return decodeFile(p.origFile).then(function(img){
+      var W=img.naturalWidth||img.width,H=img.naturalHeight||img.height;
+      var scale=Math.min(1,cap/Math.max(W,H));
+      var w=Math.max(1,Math.round(W*scale)),h=Math.max(1,Math.round(H*scale));
+      var c=document.createElement("canvas");c.width=w;c.height=h;
+      var ctx=c.getContext("2d");ctx.drawImage(img,0,0,w,h);
+      if(img.close)img.close();
+      if(img._objUrl)URL.revokeObjectURL(img._objUrl);
+      var imageData=ctx.getImageData(0,0,w,h);
+      var gradeP=(plan&&!plan.identity)
+        ?applyGradeFast(imageData.data,w,h,plan,onProgress)
+        :Promise.resolve();
+      return gradeP.then(function(){
+        var prm=BEAUTY_LEVELS[beautyLevel];
+        if(prm)adults.forEach(function(f){beautifyRegion(imageData.data,w,h,f,prm)});
+        ctx.putImageData(imageData,0,0);
+        return canvasBlob(c,"image/jpeg",0.92);
+      }).then(function(blob){
+        c.width=0;c.height=0;
+        return {name:base+".jpg",blob:blob,processed:true,capped:scale<1,w:w,h:h};
+      });
+    }).catch(function(){
+      /* 处理失败（多半内存不够）：退回原文件直放，宁可没美颜也不能拿压缩图印 */
+      if(displayableFile(p.origFile))
+        return {name:base+"."+fileExt(p.origFile),blob:p.origFile,raw:true,fallback:true};
+      throw new Error("第 "+(idx+1)+" 张照片处理不了");
+    });
   });
+}
+
+/* ZIP（store不压缩，照片本身已是JPEG）：分块算CRC，不把整包读进内存 */
+var CRC_TABLE=null;
+function crc32Update(crc,bytes){
+  if(!CRC_TABLE){
+    CRC_TABLE=new Int32Array(256);
+    for(var n=0;n<256;n++){var cc=n;for(var k=0;k<8;k++)cc=cc&1?0xEDB88320^(cc>>>1):cc>>>1;CRC_TABLE[n]=cc}
+  }
+  crc=crc^0xFFFFFFFF;
+  for(var i=0;i<bytes.length;i++)crc=CRC_TABLE[(crc^bytes[i])&255]^(crc>>>8);
+  return crc^0xFFFFFFFF;
+}
+function crcOfBlob(blob){
+  var crc=0,off=0,CH=4*1024*1024;
+  function step(){
+    if(off>=blob.size)return Promise.resolve(crc>>>0);
+    var slice=blob.slice(off,Math.min(blob.size,off+CH));off+=CH;
+    return slice.arrayBuffer().then(function(buf){
+      crc=crc32Update(crc,new Uint8Array(buf));
+      return tick().then(step);
+    });
+  }
+  return step();
+}
+function buildZip(entries,onProgress){
+  var enc=new TextEncoder(),parts=[],central=[],offset=0;
+  var now=new Date();
+  var dosTime=((now.getHours()&31)<<11)|((now.getMinutes()&63)<<5)|((Math.floor(now.getSeconds()/2))&31);
+  var dosDate=(((Math.max(1980,now.getFullYear())-1980)&127)<<9)|(((now.getMonth()+1)&15)<<5)|(now.getDate()&31);
+  var chain=Promise.resolve();
+  entries.forEach(function(en,ei){
+    chain=chain.then(function(){
+      if(onProgress)onProgress(ei,entries.length);
+      return crcOfBlob(en.blob).then(function(crc){
+        var nameBytes=enc.encode(en.name),size=en.blob.size;
+        if(size>0xFFFFFFFF||offset>0xFFFFFFFF)throw new Error("文件太大了，这个浏览器打包不了");
+        var lh=new DataView(new ArrayBuffer(30));
+        lh.setUint32(0,0x04034b50,true);lh.setUint16(4,20,true);
+        lh.setUint16(6,0x0800,true);lh.setUint16(8,0,true);
+        lh.setUint16(10,dosTime,true);lh.setUint16(12,dosDate,true);
+        lh.setUint32(14,crc,true);lh.setUint32(18,size,true);lh.setUint32(22,size,true);
+        lh.setUint16(26,nameBytes.length,true);lh.setUint16(28,0,true);
+        parts.push(lh.buffer,nameBytes,en.blob);
+        var ch=new DataView(new ArrayBuffer(46));
+        ch.setUint32(0,0x02014b50,true);ch.setUint16(4,20,true);ch.setUint16(6,20,true);
+        ch.setUint16(8,0x0800,true);ch.setUint16(10,0,true);
+        ch.setUint16(12,dosTime,true);ch.setUint16(14,dosDate,true);
+        ch.setUint32(16,crc,true);ch.setUint32(20,size,true);ch.setUint32(24,size,true);
+        ch.setUint16(28,nameBytes.length,true);
+        ch.setUint32(42,offset,true);
+        central.push(ch.buffer,nameBytes);
+        offset+=30+nameBytes.length+size;
+      });
+    });
+  });
+  return chain.then(function(){
+    var centralSize=central.reduce(function(s,b){return s+(b.byteLength||b.length||0)},0);
+    var end=new DataView(new ArrayBuffer(22));
+    end.setUint32(0,0x06054b50,true);
+    end.setUint16(8,entries.length,true);end.setUint16(10,entries.length,true);
+    end.setUint32(12,centralSize,true);end.setUint32(16,offset,true);
+    return new Blob(parts.concat(central,[end.buffer]),{type:"application/zip"});
+  });
+}
+
+$("dlPrintBtn").addEventListener("click",function(){
+  if(dlBusy||!photos.length)return;
+  setDlBusy(true);
+  var label=$("dlPrintLabel");
+  var counts={raw:0,processed:0,capped:0,fallback:0,missing:0};
+  var entries=[],paths=[];
+  var started=Date.now();
+  function progress(t){
+    if(label)label.textContent=t;
+    dlStatusMsg(t+" 照片不上传，打包在这台设备上做，保持页面打开别关。");
+  }
+  progress("正在准备印刷原图版…");
+  (gradePending||Promise.resolve()).catch(function(){}).then(function(){
+    var chain=Promise.resolve();
+    photos.forEach(function(p,i){
+      chain=chain.then(function(){
+        var eta="";
+        if(i>=2){
+          var remain=Math.round((Date.now()-started)/i*(photos.length-i)/1000);
+          if(remain>3)eta="，约还剩 "+remain+" 秒";
+        }
+        progress("正在用原图处理第 "+(i+1)+" / "+photos.length+" 张"+eta+"…");
+        return tick();
+      }).then(function(){
+        return printPhotoEntry(p,i,function(frac){
+          if(label)label.textContent="正在用原图处理第 "+(i+1)+" / "+photos.length+
+            " 张（"+Math.round(frac*100)+"%）…";
+        });
+      }).then(function(en){
+        entries.push(en);paths[i]=en.name;
+        if(en.raw)counts.raw++;
+        if(en.processed)counts.processed++;
+        if(en.capped)counts.capped++;
+        if(en.fallback)counts.fallback++;
+        if(en.missing)counts.missing++;
+      });
+    });
+    return chain;
+  }).then(function(){
+    /* 书脊小头像：从印刷图上重新裁一张大的，不用180px的预览小图 */
+    var hero=persons.filter(function(x){return isHeroRole(x.role)})[0];
+    var heroInfo=null;
+    if(hero&&hero.crop){
+      var uids=hero.memberUids||[];
+      for(var pi=0;pi<photos.length&&!heroInfo;pi++){
+        var faces=photos[pi].faces||[];
+        for(var fi=0;fi<faces.length;fi++)
+          if(uids.indexOf(faces[fi].uid)>=0){heroInfo={pi:pi,face:faces[fi],oldCrop:hero.crop};break}
+      }
+    }
+    var petOldCrop="",petNewCrop="",petSwap=null;
+    if(currentAudience==="pet"){
+      try{petOldCrop=babyCrop()}catch(e){}
+      var best=null;
+      photos.forEach(function(p,pi2){
+        (p.objects||[]).forEach(function(o){
+          if((o.cls==="cat"||o.cls==="dog")&&o.score>=0.5&&(!best||o.score>best.o.score))
+            best={p:p,pi:pi2,o:o};
+        });
+      });
+      if(best)petSwap=best;
+    }
+    var heroP=Promise.resolve(null);
+    if(heroInfo){
+      heroP=decodeFile(entries[heroInfo.pi].blob).then(function(img){
+        var W=img.naturalWidth||img.width,H=img.naturalHeight||img.height,box=heroInfo.face.box;
+        var cx=(box.x+box.w/2)*W,cy=(box.y+box.h/2)*H;
+        var size=Math.max(box.w*W,box.h*H)*1.9;
+        var sx=Math.max(0,Math.min(W-size,cx-size/2)),sy=Math.max(0,Math.min(H-size,cy-size/2));
+        var c=document.createElement("canvas");c.width=720;c.height=720;
+        c.getContext("2d").drawImage(img,sx,sy,size,size,0,0,720,720);
+        if(img.close)img.close();
+        if(img._objUrl)URL.revokeObjectURL(img._objUrl);
+        return canvasBlob(c,"image/jpeg",0.92);
+      }).then(function(blob){
+        return {name:"photos/hero.jpg",blob:blob};
+      }).catch(function(){return null});
+    }
+    var petP=Promise.resolve();
+    if(petSwap){
+      petP=decodeFile(entries[petSwap.pi].blob).then(function(img){
+        petSwap.oldImg=petSwap.p.img;petSwap.p.img=img;petSwap.img=img;
+        try{petNewCrop=cropFace(petSwap.p,petSwap.o.box)}catch(e){}
+      }).catch(function(){petSwap=null});
+    }
+    return Promise.all([heroP,petP]).then(function(res){
+      var heroEntry=res[0];
+      var savedCrop=hero?hero.crop:null;
+      if(heroEntry&&hero)hero.crop=heroEntry.name;
+      var html;
+      try{html=exportHTML("print")}finally{
+        if(hero)hero.crop=savedCrop;
+        if(petSwap&&petSwap.oldImg!==undefined){
+          petSwap.p.img=petSwap.oldImg;
+          if(petSwap.img&&petSwap.img.close)petSwap.img.close();
+          if(petSwap.img&&petSwap.img._objUrl)URL.revokeObjectURL(petSwap.img._objUrl);
+        }
+      }
+      /* 已编辑页的快照里还嵌着压缩图，逐张换成印刷照片路径 */
+      var seen={};
+      photos.forEach(function(p,i){
+        [p.src,p.srcOrig].forEach(function(src){
+          if(src&&src.length>100&&!seen[src]){
+            seen[src]=1;
+            html=html.split(src).join(paths[i]);
+          }
+        });
+      });
+      if(heroEntry&&heroInfo&&heroInfo.oldCrop)
+        html=html.split(heroInfo.oldCrop).join(heroEntry.name);
+      if(petOldCrop&&petNewCrop&&petOldCrop!==petNewCrop)
+        html=html.split(petOldCrop).join(petNewCrop);
+      var blurN=photos.filter(function(ph){return printTier(ph,albumSpec.cm)==="blur"}).length;
+      var cap=albumSpec.cm>=20?3200:2400;
+      var readme=
+        albumTitle()+"（印刷原图版）\n"+
+        "规格："+albumSpec.cm+"×"+albumSpec.cm+"cm · "+albumSpec.paper+"，共 "+pages.length+" 页、"+photos.length+" 张照片。\n\n"+
+        "怎么用：\n"+
+        "1. 先解压这个 ZIP，别把「相册印刷版.html」和 photos 文件夹分开，分开照片就打不开了。\n"+
+        "2. 打开「相册印刷版.html」就能翻看、打印；要印实体书，把整个解压后的文件夹发给印制方，按上面的规格印。\n"+
+        "3. 预览版是压缩图（长边1280px），只适合手机看，千万别拿预览版印刷，会糊。\n\n"+
+        "照片清晰度（说实话）：\n"+
+        "- "+counts.raw+" 张不用修的照片，直接放的是你上传的原文件，没动过。\n"+
+        "- "+counts.processed+" 张做了美颜调色的照片，是在原图上重新处理的"+
+        (counts.capped?("，其中 "+counts.capped+" 张超大图按印刷尺寸封顶到长边 "+cap+"px（约300dpi，印出来和原图看不出区别）"):"")+"。\n"+
+        (counts.fallback?("- "+counts.fallback+" 张处理时内存不够，退回放了原文件（没做美颜调色），清晰度不受影响。\n"):"")+
+        (counts.missing?("- "+counts.missing+" 张没留住原文件，只能用现有图，这几张印出来可能偏糊。\n"):"")+
+        (blurN?("- 有 "+blurN+" 张原图本身偏小，按 "+albumSpec.cm+"cm 印会糊（多半是微信压缩图或截图），想清楚就换手机原图重做。\n"):"")+
+        "\n手机里的原图先别删，确认印好再处理。\n";
+      var all=[{name:"先看说明.txt",blob:new Blob([readme],{type:"text/plain;charset=utf-8"})},
+        {name:"相册印刷版.html",blob:new Blob([html],{type:"text/html;charset=utf-8"})}]
+        .concat(entries);
+      if(heroEntry)all.push(heroEntry);
+      progress("正在打包 ZIP（"+all.length+" 个文件）…");
+      return buildZip(all,function(ei,total){
+        if(label)label.textContent="正在打包 ZIP…"+(ei+1)+" / "+total;
+      }).then(function(zip){
+        triggerDownload(zip,albumTitle()+"（印刷原图版·"+albumSpec.cm+"×"+albumSpec.cm+"cm·"+albumSpec.paper+"）.zip");
+        printActualBytes=zip.size;downloaded=true;updateSizeLines();
+        var secs=Math.max(1,Math.round((Date.now()-started)/1000));
+        var warn=(counts.fallback?("有 "+counts.fallback+" 张没做成美颜调色、放了原文件；"):"")+
+          (counts.missing?("有 "+counts.missing+" 张没留住原文件、可能偏糊；"):"");
+        dlStatusMsg("印刷原图版下载好了（"+fmtZhao(zip.size)+"，打包用了约 "+secs+" 秒）。"+warn+
+          "解压后别把相册文件和 photos 文件夹分开，印实体书把整个文件夹发给印制方。");
+        setBar("印刷原图版下载好了：解压别分开文件，印实体书用这版");
+      });
+    });
+  }).catch(function(err){
+    dlStatusMsg("印刷原图版打包失败了："+((err&&err.message)||err)+"。照片还在页面里，别关页面，再点一次试试；还不行就先下预览版看效果。");
+    setBar("印刷版打包失败，再点一次试试");
+  }).then(function(){setDlBusy(false)});
 });
 window.addEventListener("beforeunload",function(e){
   if((photos.length||dupReview)&&!downloaded){e.preventDefault();e.returnValue=""}
