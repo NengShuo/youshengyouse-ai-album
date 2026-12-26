@@ -2051,7 +2051,7 @@ summary{min-height:44px;display:flex;align-items:center;justify-content:center}
 .strip-help{color:var(--sub);font-size:13.5px;line-height:1.85;margin:2px 0 14px;max-width:760px}
 .strip-help b{color:var(--ink)}
 .strip-help p{margin:0 0 8px}
-.chip.rec{border-color:var(--accent)}
+.chip.rec{border-color:var(--accent);font-weight:700}
 .chip em{font-style:normal;font-size:11px;font-weight:700;background:var(--accent);color:#fff;
   border-radius:999px;padding:2px 7px;margin-left:7px;vertical-align:2px}
 .chip.on em{background:#fff;color:var(--accent)}
@@ -3096,6 +3096,8 @@ button,input,select,textarea{font-family:inherit;letter-spacing:inherit}
 .op-row{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:18px}
 .op-lab{flex:0 0 92px;font-size:15px;font-weight:700;color:var(--ink)}
 .op-note{flex:1 1 220px;color:var(--sub);font-size:13px;line-height:1.75}
+.op-size-note{flex:1 1 100%;margin:-4px 0 0 104px;color:var(--sub);font-size:13px;line-height:1.7}
+@media(max-width:640px){.op-size-note{margin-left:0}}
 .seg{display:inline-flex;flex-wrap:wrap;gap:0;border:1.5px solid var(--line);border-radius:999px;
   overflow:hidden;background:var(--bg)}
 .seg button{border:none;background:transparent;color:var(--ink);padding:11px 20px;min-height:48px;
@@ -3467,6 +3469,7 @@ button,input,select,textarea{font-family:inherit;letter-spacing:inherit}
           <button type="button" data-spec-cm="15" aria-pressed="false">15×15cm</button>
           <button type="button" data-spec-cm="20" aria-pressed="true">20×20cm</button>
         </div>
+        <p class="op-size-note">拿身份证比一下：身份证长约 8.6cm，15×15 约是 1 又 3/4 张身份证长，20×20 约是 2 又 1/3 张。</p>
       </div>
       <div class="op-row">
         <span class="op-lab" id="paperLab">印刷规格</span>
@@ -3484,7 +3487,6 @@ button,input,select,textarea{font-family:inherit;letter-spacing:inherit}
      </figure>
     </div>
     <p class="grade-note" id="gradeNote" role="status"></p>
-    <div id="afterDl"></div>
   </section>
 
 </main>
@@ -5958,11 +5960,27 @@ family:{id:"family",name:"回忆录",roles:["主角","家人","儿孙","其他�
 function currentLine(){return LINE_PACKS[currentAudience]||LINE_PACKS.baby}
 function heroRole(){return currentLine().hero}
 function currentRoles(){return currentLine().roles}
+/* 标签候选池：每个方向在基础叫法之外再备几个中国家庭里真会出现的人，
+   排序后只取概率最高的 7 个 + 「无关人员」垫底，每个人永远正好 8 个标签，
+   不再出现这个人 5 个、那个人 8 个。池子大，排出来才像按这个人筛过。 */
+var ROLE_EXTRA={
+ baby:["哥哥","姐姐","弟弟","妹妹","朋友","同事"],
+ birthday:["小寿星","宝宝","爸爸","妈妈","爷爷","奶奶","姥爷","姥姥"],
+ couple:["孩子","同事","其他亲戚"],
+ travel:["孩子","同事"],
+ graduation:["其他亲戚","同事"],
+ longevity:["老伴","同事","同学"],
+ weddingday:["同事","孩子"],
+ wedding:["同事"],
+ pet:["孩子","同事","邻居"],
+ family:["老伴","孩子"]
+};
 function allRoles(extra){
-  var roles=currentRoles().slice();
-  customRoles.forEach(function(r){if(roles.indexOf(r)<0){
-    var li=roles.indexOf("无关人员"); if(li>=0)roles.splice(li,0,r); else roles.push(r);}});
-  if(extra&&roles.indexOf(extra)<0)roles.push(extra);
+  var roles=currentRoles().filter(function(r){return r!=="无关人员"});
+  (ROLE_EXTRA[currentAudience]||[]).forEach(function(r){
+    if(roles.indexOf(r)<0)roles.push(r);});
+  customRoles.forEach(function(r){if(roles.indexOf(r)<0)roles.push(r)});
+  if(extra&&extra!=="无关人员"&&roles.indexOf(extra)<0)roles.push(extra);
   return roles;
 }
 /* 身份选择排序见下面 rolesForPerson：按这个人大概率的身份从高到低排，选起来不用找。 */
@@ -6047,7 +6065,7 @@ function faceAppearance(p,face){
         if(skinLike(q2)){skinN++;continue}
         if(l<95)dark++;
         if(l<skinLum-38&&l<190)hair++;
-        if(l>140&&sat(q2)<0.17){
+        if(l>122&&sat(q2)<0.23){
           gray++;
           if(xx+2<115&&Math.abs(l-lum(px(xx+2,yy)))>14)grayTex++;
         }
@@ -6073,7 +6091,25 @@ function faceAppearance(p,face){
     }
     var eyeLine=(face.lm&&face.lm[0]&&face.lm[1]&&b.h)
       ?((face.lm[0][1]+face.lm[1][1])/2-b.y)/b.h:0;
+    /* 额头横纹 + 眼下暗沉：头发染黑的长辈靠这两样也能看出年纪。
+       额头带取眉毛上方，算上下相邻像素的亮度差（横纹=纵向梯度）；
+       只统计接近肤色的像素，避开头发和背景。 */
+    var grad=0,gn=0;
+    for(y=40;y<48;y++)for(x=44;x<72;x+=2){
+      if(!skinLike(px(x,y))||!skinLike(px(x,y+1)))continue;
+      grad+=Math.abs(lum(px(x,y))-lum(px(x,y+1)));gn++;
+    }
+    var wrinkle=gn>=12?clamp01(((grad/gn)-3.2)/7):0;
+    var under=0,un=0,cheek=0,cn=0;
+    for(y=57;y<61;y++)for(x=42;x<74;x+=2){
+      q=px(x,y);if(skinLike(q)){under+=lum(q);un++}
+    }
+    for(y=66;y<72;y++)for(x=42;x<74;x+=2){
+      q=px(x,y);if(skinLike(q)){cheek+=lum(q);cn++}
+    }
+    var underEye=(un>=8&&cn>=8)?clamp01(((cheek/cn)-(under/un)-4)/16):0;
     return{
+      wrinkle:wrinkle,underEye:underEye,
       topDark:top.dark,topSkin:top.skin,
       grayHair:Math.max(top.gray*Math.min(1,top.grayTex*2.5),
         ((sideL.gray+sideR.gray)/2)*Math.min(1,((sideL.grayTex+sideR.grayTex)/2)*2.5)),
@@ -6100,7 +6136,9 @@ function personProfile(per){
   var sideHair=med("sideHair"),lowHair=med("lowHair");
   var longHair=(sideHair+lowHair)/2;
   var bald=(topSkin>0.45&&topDark<0.15)?clamp01((topSkin-0.45)*1.6):0;
-  var older=clamp01(grayHair*1.5+bald*0.35);
+  /* 年长信号：灰白发最准，其次额头横纹、眼下暗沉、秃/发际线后移。
+     染黑发的五六十岁长辈灰白发测不到，靠纹路和眼下也能抬起来。 */
+  var older=clamp01(grayHair*1.7+bald*0.45+med("wrinkle")*0.5+med("underEye")*0.3);
   var female=clamp01(longHair*1.6+clamp01((med("lip")-6)/22)*0.45-med("browDark")*0.25);
   var male=clamp01(((topDark>0.22&&sideHair<0.20)?0.55:0.1)
     +clamp01((med("browDark")-0.08)/0.25)*0.45
@@ -6130,78 +6168,145 @@ function personProfile(per){
   per._prof=prof;per._profKey=key;
   return prof;
 }
-function roleScoreFor(r,per,prof){
+/* 三代同堂先验：同一批照片里有两个成年男性时，年纪看着大的那个大概率是
+   爷爷/姥爷、小的那个是爸爸（女性同理奶奶/姥姥与妈妈）。绝对年纪测不准时，
+   相对大小往往还测得出来，靠这个把辈分排对。 */
+function personCtx(per,prof){
+  var ctx={elderM:false,youngM:false,elderF:false,youngF:false};
+  if(prof.child)return ctx;
+  var men=[],women=[];
+  persons.forEach(function(o){
+    var p=personProfile(o);
+    if(p.child)return;
+    if(p.male>p.female+0.05)men.push({o:o,older:p.older});
+    else if(p.female>p.male+0.05)women.push({o:o,older:p.older});
+  });
+  function mark(list,elderKey,youngKey){
+    if(list.length<2)return;
+    var sorted=list.slice().sort(function(a,b){return b.older-a.older});
+    if(sorted[0].older-sorted[sorted.length-1].older<0.08)return;
+    if(sorted[0].o===per)ctx[elderKey]=true;
+    if(sorted[sorted.length-1].o===per)ctx[youngKey]=true;
+  }
+  mark(men,"elderM","youngM");
+  mark(women,"elderF","youngF");
+  return ctx;
+}
+/* 每个叫法的大概率打分：外观（小孩/长辈/男女）× 关系（常和宝宝同框、抱着宝宝、
+   出镜频率）× 方向主题（生日的小孩是小寿星、贺寿的长辈是寿星、毕业的长辈是老师）
+   × 中国家庭习惯（陪宝宝的先亲戚后朋友再同事；三代同堂里年纪大的先爷爷奶奶）。
+   分越高排越前，第一个就是算出来最大概率的那个。 */
+function roleScoreFor(r,per,prof,ctx){
   var child=prof.child,older=prof.older,fem=prof.female,male=prof.male;
   var withC=prof.withChild?1:0,hold=prof.holding?1:0;
-  var grandWith=withC*16*clamp01(older*1.6);
+  var grandWith=withC*14*clamp01(older*1.8);
+  var mDom=male-fem>0.4?34:0,fDom=fem-male>0.4?34:0;
+  var freqTerm=prof.freq*14-4;   /* 爸爸妈妈出镜通常多，爷爷奶奶相对少 */
+  var kidAlbum=currentAudience==="baby"||currentAudience==="birthday";
   switch(r){
     case "宝宝":
-      /* 生日方向小孩：小寿星第一、宝宝第二（见下小寿星 110 分），都压过其他标签 */
-      if(child&&currentAudience==="birthday")return 100;
-      return child?100:(prof.isTop&&prof.count>=2&&male<0.45&&fem<0.45&&older<0.4?55:-40);
-    case "小寿星":return child?110:(prof.isTop?60:-30);
-    case "孩子":return child?95:-35;
-    case "儿孙":return child?90:(older>0.5?-25:45);
-    case "爸爸":return child?-60:male*55-fem*20+withC*22+hold*10-older*38+prof.freq*8;
-    case "妈妈":return child?-60:fem*55-male*20+withC*22+hold*10-older*38+prof.freq*8;
-    case "爷爷":return child?-60:male*30-fem*40+older*58+grandWith;
-    case "姥爷":return child?-60:male*30-fem*40+older*55+grandWith;
-    case "奶奶":return child?-60:fem*30-male*40+older*58+grandWith;
-    case "姥姥":return child?-60:fem*30-male*40+older*55+grandWith;
+      /* 生日方向小孩：小寿星第一、宝宝第二（见下小寿星 110 分） */
+      if(child)return currentAudience==="birthday"?100:105;
+      return (prof.isTop&&prof.count>=2&&male<0.45&&fem<0.45&&older<0.4?40:-50);
+    case "小寿星":return child?110:(prof.isTop?55:-35);
+    case "孩子":return child?95:-45;
+    case "儿孙":return child?90:(older>0.55?-30:42-older*30);
+    case "哥哥":return child?30+male*12:-55;
+    case "姐姐":return child?30+fem*12:-55;
+    case "弟弟":return child?24+male*8:-55;
+    case "妹妹":return child?24+fem*8:-55;
+    case "爸爸":return child?-60:male*50-fem*28-fDom+withC*20+hold*12
+      -older*88+freqTerm+(ctx.youngM?16:0)-(ctx.elderM?48:0);
+    case "妈妈":return child?-60:fem*50-male*28-mDom+withC*20+hold*12
+      -older*88+freqTerm+(ctx.youngF?16:0)-(ctx.elderF?48:0);
+    case "爷爷":return child?-60:male*26-fem*48-fDom+older*88-(1-older)*16
+      +grandWith+(ctx.elderM?48:0)-(ctx.youngM?22:0);
+    case "姥爷":return child?-60:male*26-fem*48-fDom+older*88-(1-older)*16
+      +grandWith+(ctx.elderM?48:0)-(ctx.youngM?22:0)-3;
+    case "奶奶":return child?-60:fem*26-male*48-mDom+older*88-(1-older)*16
+      +grandWith+(ctx.elderF?48:0)-(ctx.youngF?22:0);
+    case "姥姥":return child?-60:fem*26-male*48-mDom+older*88-(1-older)*16
+      +grandWith+(ctx.elderF?48:0)-(ctx.youngF?22:0)-3;
     case "寿星":
-      return currentAudience==="longevity"
-        ?older*70+(prof.isTop?25:0)-(child?40:0)
-        :(prof.isTop?75:child?65:older>0.55?5:35);
-    case "他":return male*60-fem*30+(prof.isTop?15:0);
-    case "她":return fem*60-male*30+(prof.isTop?15:0);
-    case "新郎":return male*55+(prof.isTop?25:0)-older*25;
-    case "新娘":return fem*55+(prof.isTop?25:0)-older*25;
-    case "伴郎":return male*45-older*20;
-    case "伴娘":return fem*45-older*20;
-    case "毕业生":return (prof.isTop?55:20)+(child?25:0)-older*45;
-    case "同学":return child?35:38-older*45;
-    case "老师":return older*65+8;
-    case "主角":return (prof.isTop?70:38)+(currentAudience==="family"?older*20:0);
-    case "另一位主角":return prof.isTop?30:48;
-    case "主人":return prof.isTop?65:35;
-    case "同行伙伴":return prof.isTop?25:50;
-    case "家人":return 30+older*35+withC*12;
-    case "朋友":return 24-older*8;
-    case "同事":return 18-older*10;
-    case "其他亲戚":return child?-70:(prof.count<=1?20:4);
+      if(currentAudience==="longevity")
+        return older*72+(prof.isTop?30:0)-(child?45:0);
+      if(child)return 18;
+      if(currentTheme().age==="儿童少年")return 2;
+      return prof.isTop?92:34+older*20;
+    case "他":return male*58-fem*32-fDom+(prof.isTop?16:0)-older*6;
+    case "她":return fem*58-male*32-mDom+(prof.isTop?16:0)-older*6;
+    case "新郎":return male*52-fem*30-fDom+(prof.isTop?26:-8)-older*38;
+    case "新娘":return fem*52-male*30-mDom+(prof.isTop?26:-8)-older*38;
+    case "伴郎":return male*44-fem*26-fDom-older*30+(prof.isTop?-14:0);
+    case "伴娘":return fem*44-male*26-mDom-older*30+(prof.isTop?-14:0);
+    case "毕业生":return (prof.isTop?56:22)+(child?20:0)-older*52;
+    case "同学":return child?34:40-older*48;
+    case "老师":return child?-40:18+older*52;
+    case "主角":return (prof.isTop?70:36)+(currentAudience==="family"?older*18:0);
+    case "另一位主角":return prof.isTop?28:50;
+    case "主人":return prof.isTop?66:34;
+    case "同行伙伴":return prof.isTop?24:50;
+    case "老伴":return child?-60:older*58+prof.freq*12;
+    /* 陪孩子/进家庭相册的人，中国习惯里先亲戚、再朋友、后同事；
+       陪宝宝的加减分只在宝宝/生日方向算，别串到毕业婚礼等方向 */
+    case "家人":return (child?-20:30+older*30+(kidAlbum?withC*10:0));
+    case "其他亲戚":return child?16:27-older*4+(kidAlbum?withC*5:0)-(prof.count>=4?8:0);
+    case "朋友":return child?10:23-older*8-(kidAlbum?withC*3:0);
+    case "同事":return child?-20:16-older*12-(kidAlbum?withC*4:0);
+    case "邻居":return 11-older*3;
     case "无关人员":return -999;
-    default:return -80;
+    default:return 0;   /* 用户自己填的称呼，不靠打分，靠下面强制保留 */
   }
 }
+/* 每个人正好 8 个标签：候选池按大概率从高到低排，取前 7 个，
+   「无关人员」永远垫底第 8 个。已确认的称呼和用户自己填的称呼必须留住，
+   挤掉排最后的那个，总数不变。 */
 function rolesForPerson(per){
   var prof=personProfile(per);
-  var roles=allRoles(per.role);
-  /* 生日方向的基础标签里没有小寿星/宝宝，小孩要补齐这两个：
-     顺序固定小寿星第一、宝宝第二，再接其他标签（打分 110/100 也保证压过寿星、同学等） */
-  if(prof.child&&currentAudience==="birthday"){
-    ["宝宝","小寿星"].forEach(function(r){
-      if(roles.indexOf(r)<0)roles.unshift(r);
-    });
-  }
-  return roles.map(function(r,i){
-    return{r:r,s:roleScoreFor(r,per,prof),i:i};
+  var ctx=personCtx(per,prof);
+  var scored=allRoles(per.role).map(function(r,i){
+    return{r:r,s:roleScoreFor(r,per,prof,ctx),i:i};
   }).sort(function(a,b){return b.s-a.s||a.i-b.i})
    .map(function(x){return x.r});
+  var top=scored.slice(0,7);
+  var must=[];
+  if(per.confirmed&&per.role&&per.role!=="无关人员")must.push(per.role);
+  customRoles.forEach(function(r){if(must.indexOf(r)<0)must.push(r)});
+  must.forEach(function(r){
+    if(top.indexOf(r)>=0)return;
+    top[top.length-1]=r;
+    top=top.filter(function(x,i){return top.indexOf(x)===i});
+    while(top.length<7){
+      var nxt=scored.filter(function(x){return top.indexOf(x)<0})[0];
+      if(!nxt)break;
+      top.push(nxt);
+    }
+  });
+  return top.concat(["无关人员"]);
 }
 function likelyRoleFor(per){return rolesForPerson(per)[0]||heroRole()}
 /* 排序依据一句话，让用户知道为什么这个叫法排在前面 */
 function roleOrderHint(per){
-  if(currentAudience!=="baby")return "";
   var prof=personProfile(per);
+  var ctx=personCtx(per,prof);
+  if(currentAudience==="birthday"&&prof.child)
+    return "看着像小朋友，「小寿星、宝宝」排在前面";
+  if(currentAudience==="longevity"&&prof.isTop&&prof.older>=0.3)
+    return "看着像寿星，「寿星」排在最前";
+  if(currentAudience!=="baby"&&currentAudience!=="birthday")return "";
   if(prof.child)return "看着像小朋友，「宝宝」排在最前";
-  if(prof.older>=0.42&&prof.male>prof.female+0.08)
-    return "看着像长辈，「爷爷、姥爷」排在前面";
-  if(prof.older>=0.42&&prof.female>prof.male+0.08)
-    return "看着像长辈，「奶奶、姥姥」排在前面";
+  var elderM=ctx.elderM||(prof.older>=0.3&&prof.male>prof.female+0.08);
+  var elderF=ctx.elderF||(prof.older>=0.3&&prof.female>prof.male+0.08);
+  if(elderM)return prof.withChild
+    ?"看着像长辈又常陪宝宝，「爷爷、姥爷」排在前面"
+    :"看着像长辈，「爷爷、姥爷」排在前面";
+  if(elderF)return prof.withChild
+    ?"看着像长辈又常陪宝宝，「奶奶、姥姥」排在前面"
+    :"看着像长辈，「奶奶、姥姥」排在前面";
   if(prof.withChild&&prof.male>prof.female+0.08)
-    return "常和宝宝同框，「爸爸」排在最前";
+    return "常陪宝宝，「爸爸」排在最前";
   if(prof.withChild&&prof.female>prof.male+0.08)
-    return "常和宝宝同框，「妈妈」排在最前";
+    return "常陪宝宝，「妈妈」排在最前";
   return "";
 }
 function gamesEnabled(){return currentAudience==="baby"}  
@@ -11384,7 +11489,8 @@ function renderPeople(anchor){
     html+='<div class="row-btns" style="margin:0 0 14px"><button class="btn btn-butter" id="retryModelBtn">重试分组</button></div>';
   persons.forEach(function(per){
     var chips=rolesForPerson(per).map(function(r,ri){
-      return '<button class="chip'+(per.role===r&&per.confirmed?" on":"")+
+      /* 第一个是算出来大概率最高的，描边加粗让人一眼看到；不替用户选，逐个点选不变 */
+      return '<button class="chip'+(per.role===r&&per.confirmed?" on":ri===0&&!per.confirmed?" rec":"")+
         '" data-person="'+per.id+'" data-role="'+r+'">'+r+'</button>';
     }).join("");
     var head=per.confirmed
@@ -14488,27 +14594,57 @@ function exportHTML(){
   var title=albumTitle();
   var css=document.querySelector("style").textContent;
   capturePageEdit();
-  var body=applyEditedSnapshots(buildPages(true)).map(function(p){return p.html}).join("\n");
-   
-  var imgMap={},imgSeq=0;
-  body=body.replace(/src="(data:image\/[^"]+)"/g,function(m,url){
-    var key=null;
-    Object.keys(imgMap).forEach(function(k){if(imgMap[k]===url)key=k});
-    if(!key){key="__IMG"+(imgSeq++)+"__";imgMap[key]=url}
-    return 'src="data:," data-img="'+key+'"';
-  });
-  var fillScript='<script>var __IMGS='+JSON.stringify(imgMap)+';'+
-    'document.querySelectorAll("img[data-img]").forEach(function(im){var u=__IMGS[im.getAttribute("data-img")];if(u)im.src=u});<\/script>';
+  var pagesHtml=applyEditedSnapshots(buildPages(true)).map(function(p){return p.html});
+  /* 下载的就是做好的相册本身：封面第一页，一页一页翻，和成品预览长得一样。
+     照片直接内嵌在页面里，不靠脚本填图，哪个软件打开都能看见；
+     脚本只负责翻页，没脚本时所有页竖着排也能看完。打印时自动全部展开。 */
+  var exCss=
+    'body{margin:0;padding:20px 12px 28px;min-height:100dvh;box-sizing:border-box;'+
+    'background:radial-gradient(120% 90% at 50% 0%,#4a3628 0%,#2e2119 55%,#211712 100%);'+
+    'font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif}'+
+    '.ex-stage{width:min(94vw,520px,calc((100dvh - 150px)*3/4.1));margin:0 auto}'+
+    '.ex-stage .page{width:100%;margin:0 auto 26px;-webkit-print-color-adjust:exact;print-color-adjust:exact}'+
+    'html.js .ex-stage .page{display:none;margin-bottom:0}'+
+    'html.js .ex-stage .page.cur{display:block}'+
+    '.ex-nav{display:none;align-items:center;justify-content:center;gap:18px;margin:18px auto 0;max-width:520px}'+
+    'html.js .ex-nav{display:flex}'+
+    '.ex-nav button{border:1px solid rgba(255,235,210,.45);background:rgba(255,240,220,.10);color:#ffeeda;'+
+    'border-radius:999px;padding:10px 22px;font-size:15px;min-height:44px;cursor:pointer}'+
+    '.ex-nav button:disabled{opacity:.35}'+
+    '.ex-count{color:#e8d5bd;font-size:14px;letter-spacing:.12em;min-width:76px;text-align:center}'+
+    '.ex-hint{text-align:center;color:#c9ae8f;font-size:12.5px;letter-spacing:.18em;margin:12px 0 0}'+
+    '.ex-foot{text-align:center;color:#a68d70;font-size:12px;line-height:1.9;margin:22px auto 0;max-width:520px}'+
+    '@media print{body{background:#fff;padding:0}.ex-stage{width:100%}'+
+    'html.js .ex-stage .page{display:block;margin:0 auto 18px;break-inside:avoid}'+
+    '.ex-nav,.ex-hint{display:none!important}}';
+  var flipScript='<script>document.documentElement.className+=" js";'+
+    'var pages=[].slice.call(document.querySelectorAll(".ex-stage .page"));'+
+    'var cur=0,prev=document.getElementById("exPrev"),next=document.getElementById("exNext"),'+
+    'count=document.getElementById("exCount");'+
+    'function show(i){cur=Math.max(0,Math.min(pages.length-1,i));'+
+    'pages.forEach(function(p,j){p.className=p.className.replace(/\\bcur\\b/g,"").trim()+(j===cur?" cur":"")});'+
+    'count.textContent=(cur+1)+" / "+pages.length;prev.disabled=cur===0;next.disabled=cur===pages.length-1;'+
+    'window.scrollTo(0,0)}'+
+    'prev.onclick=function(){show(cur-1)};next.onclick=function(){show(cur+1)};'+
+    'document.addEventListener("keydown",function(e){'+
+    'if(e.key==="ArrowRight"||e.key===" ")show(cur+1);if(e.key==="ArrowLeft")show(cur-1)});'+
+    'var tx=null;document.addEventListener("touchstart",function(e){tx=e.touches[0].clientX},{passive:true});'+
+    'document.addEventListener("touchend",function(e){if(tx===null)return;'+
+    'var dx=e.changedTouches[0].clientX-tx;tx=null;'+
+    'if(dx<-42)show(cur+1);else if(dx>42)show(cur-1)},{passive:true});'+
+    'show(0);<\/script>';
   return '<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">'+
     '<meta name="viewport" content="width=device-width,initial-scale=1"><title>'+esc(title)+'</title>'+
-    fontLinkTags(body+'<h1 class="f-notoserif"></h1>')+
-    '<style>'+css+'body{padding:24px 14px}.page{max-width:520px;margin:0 auto 26px;-webkit-print-color-adjust:exact;print-color-adjust:exact}</style></head><body>'+
-    '<p style="text-align:center;color:#c8402a;font-size:12px;letter-spacing:.42em;margin-bottom:14px">有声有色AI相册</p>'+
-    '<h1 class="f-notoserif" style="text-align:center;margin-bottom:8px;font-size:32px;letter-spacing:.06em;color:#1b1712">'+esc(title)+'</h1>'+
-    '<p style="text-align:center;color:#6f6a61;font-size:13px;letter-spacing:.3em;margin-bottom:22px">'+esc(currentTheme().name)+'</p>'+body+
-    '<p style="text-align:center;color:#6f6a61;font-size:13px;line-height:1.9;margin-top:6px">这本相册离线也能打开'+(gamesEnabled()?"，游戏答案点开折叠处就能看":"")+'。<br>自己多留一个备份保存好，再删手机里的原图腾内存。</p>'+
-    '<p style="text-align:center;color:#a79c8d;font-size:11px;line-height:1.8;margin-top:4px">字体：站酷快乐体、站酷庆科黄油体、站酷小薇、马善政、志莽行书、龙藏体、柳建毛草、霞鹜文楷、思源宋体、思源黑体（SIL OFL 1.1 开源字体，切片按需加载；离线时自动使用系统字体）。</p>'+
-    fillScript+'</body></html>';
+    fontLinkTags(pagesHtml.join("")+'<h1 class="f-notoserif"></h1>')+
+    '<style>'+css+exCss+'</style></head><body>'+
+    '<main class="stage ex-stage" id="exStage">'+pagesHtml.join("\n")+'</main>'+
+    '<nav class="ex-nav"><button type="button" id="exPrev">上一页</button>'+
+    '<span class="ex-count" id="exCount"></span>'+
+    '<button type="button" id="exNext">下一页</button></nav>'+
+    '<p class="ex-hint">左右滑动也能翻页</p>'+
+    '<p class="ex-foot">这本相册离线也能打开翻看'+(gamesEnabled()?"，游戏答案点开折叠处就能看":"")+'。<br>'+
+    '自己多留一个备份保存好，再删手机里的原图腾内存。</p>'+
+    flipScript+'</body></html>';
 }
 window.addEventListener("beforeprint",function(){
   if(pages.length){
@@ -14540,13 +14676,7 @@ $("dlBtn").addEventListener("click",function(){
     btn.disabled=false;btn.textContent="下载相册文件";
     downloaded=true;
     updateSizeLines(blob.size);
-    $("afterDl").innerHTML='<div class="guide"><h3 class="art">相册文件下载好啦，接下来这样清内存</h3>'+
-      '<ol><li>把这个文件自己多留一个备份，存好。</li>'+
-      '<li>在网盘或家人手机上点开它，翻几页确认能正常打开（离线也能看）。</li>'+
-      '<li>确认没问题后，再回手机相册删掉这批原图，内存就腾出来了。</li></ol>'+
-      '<p class="warn">没验证能打开之前，先别删原图。</p>'+
-      '<div class="sizes">'+sizeLineHTML(blob.size)+'</div></div>';
-    $("afterDl").scrollIntoView({behavior:"smooth",block:"nearest"});
+    setBar("相册下载好了，点开文件就能一页一页翻");
   }).catch(function(){
     btn.disabled=false;btn.textContent="下载相册文件";
     setBar("打包失败了，再点一次试试");
