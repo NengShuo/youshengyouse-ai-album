@@ -1,0 +1,128 @@
+有声有色AI相册 · GitHub 上传清单
+================================
+
+拆分部署：index.html 是小文件（约 2.4MB），模型不在页面里内联，
+页面从同目录 assets/ 以相对路径、同源加载分片。
+上传时保持下面的目录结构原样，不要改名、不要只传 index.html，
+否则选照片分组会报「自动认人模型文件没加载全」。
+
+[页面]
+  index.html  (2,367,149 字节)
+
+[自动认人分组模型 · 主路（脚本分片，页面先走这条）] 共 31 个文件
+  assets/facejs/m00.js  (450,047 字节)
+  assets/facejs/m01.js  (450,047 字节)
+  assets/facejs/m02.js  (450,047 字节)
+  assets/facejs/m03.js  (450,047 字节)
+  assets/facejs/m04.js  (450,047 字节)
+  assets/facejs/m05.js  (450,047 字节)
+  assets/facejs/m06.js  (450,047 字节)
+  assets/facejs/m07.js  (450,047 字节)
+  assets/facejs/m08.js  (450,047 字节)
+  assets/facejs/m09.js  (450,047 字节)
+  assets/facejs/m10.js  (450,048 字节)
+  assets/facejs/m11.js  (450,048 字节)
+  assets/facejs/m12.js  (450,048 字节)
+  assets/facejs/m13.js  (450,048 字节)
+  assets/facejs/m14.js  (450,048 字节)
+  assets/facejs/m15.js  (450,048 字节)
+  assets/facejs/m16.js  (450,048 字节)
+  assets/facejs/m17.js  (450,048 字节)
+  assets/facejs/m18.js  (450,048 字节)
+  assets/facejs/m19.js  (450,048 字节)
+  assets/facejs/m20.js  (450,048 字节)
+  assets/facejs/m21.js  (450,048 字节)
+  assets/facejs/m22.js  (450,048 字节)
+  assets/facejs/m23.js  (450,048 字节)
+  assets/facejs/m24.js  (450,048 字节)
+  assets/facejs/m25.js  (450,048 字节)
+  assets/facejs/m26.js  (450,048 字节)
+  assets/facejs/m27.js  (450,048 字节)
+  assets/facejs/m28.js  (450,048 字节)
+  assets/facejs/m29.js  (450,048 字节)
+  assets/facejs/m30.js  (188,656 字节)
+
+[自动认人分组模型 · fetch 兜底（主路取不到时走这条）] 共 46 个文件
+  assets/face/ortjs-00.dat  (15,396 字节)
+  assets/face/ortmjs-00.dat  (9,962 字节)
+  assets/face/ortwasm-00.dat  (240,000 字节)
+  assets/face/ortwasm-01.dat  (240,000 字节)
+  assets/face/ortwasm-02.dat  (240,000 字节)
+  assets/face/ortwasm-03.dat  (240,000 字节)
+  assets/face/ortwasm-04.dat  (240,000 字节)
+  assets/face/ortwasm-05.dat  (240,000 字节)
+  assets/face/ortwasm-06.dat  (240,000 字节)
+  assets/face/ortwasm-07.dat  (240,000 字节)
+  assets/face/ortwasm-08.dat  (240,000 字节)
+  assets/face/ortwasm-09.dat  (240,000 字节)
+  assets/face/ortwasm-10.dat  (240,000 字节)
+  assets/face/ortwasm-11.dat  (240,000 字节)
+  assets/face/ortwasm-12.dat  (77,285 字节)
+  assets/face/yunet-00.dat  (202,059 字节)
+  assets/face/sface-00.dat  (240,000 字节)
+  assets/face/sface-01.dat  (240,000 字节)
+  assets/face/sface-02.dat  (240,000 字节)
+  assets/face/sface-03.dat  (240,000 字节)
+  assets/face/sface-04.dat  (240,000 字节)
+  assets/face/sface-05.dat  (240,000 字节)
+  assets/face/sface-06.dat  (240,000 字节)
+  assets/face/sface-07.dat  (240,000 字节)
+  assets/face/sface-08.dat  (240,000 字节)
+  assets/face/sface-09.dat  (240,000 字节)
+  assets/face/sface-10.dat  (240,000 字节)
+  assets/face/sface-11.dat  (240,000 字节)
+  assets/face/sface-12.dat  (240,000 字节)
+  assets/face/sface-13.dat  (240,000 字节)
+  assets/face/sface-14.dat  (240,000 字节)
+  assets/face/sface-15.dat  (240,000 字节)
+  assets/face/sface-16.dat  (240,000 字节)
+  assets/face/sface-17.dat  (240,000 字节)
+  assets/face/sface-18.dat  (240,000 字节)
+  assets/face/sface-19.dat  (240,000 字节)
+  assets/face/sface-20.dat  (240,000 字节)
+  assets/face/sface-21.dat  (240,000 字节)
+  assets/face/sface-22.dat  (240,000 字节)
+  assets/face/sface-23.dat  (240,000 字节)
+  assets/face/sface-24.dat  (240,000 字节)
+  assets/face/sface-25.dat  (240,000 字节)
+  assets/face/sface-26.dat  (240,000 字节)
+  assets/face/sface-27.dat  (240,000 字节)
+  assets/face/sface-28.dat  (240,000 字节)
+  assets/face/sface-29.dat  (121,754 字节)
+
+[兼容引擎兜底（老浏览器）] 共 9 个文件
+  assets/facejs2/f00.js  (450,048 字节)
+  assets/facejs2/f01.js  (450,048 字节)
+  assets/facejs2/f02.js  (450,048 字节)
+  assets/facejs2/f03.js  (450,048 字节)
+  assets/facejs2/f04.js  (450,048 字节)
+  assets/facejs2/f05.js  (450,048 字节)
+  assets/facejs2/f06.js  (450,048 字节)
+  assets/facejs2/f07.js  (450,048 字节)
+  assets/facejs2/f08.js  (400,896 字节)
+
+[认物模型（宝宝游戏/文案用）] 共 12 个文件
+  assets/objjs/o00.js  (450,045 字节)
+  assets/objjs/o01.js  (450,045 字节)
+  assets/objjs/o02.js  (450,045 字节)
+  assets/objjs/o03.js  (450,045 字节)
+  assets/objjs/o04.js  (450,045 字节)
+  assets/objjs/o05.js  (450,045 字节)
+  assets/objjs/o06.js  (450,045 字节)
+  assets/objjs/o07.js  (450,045 字节)
+  assets/objjs/o08.js  (450,045 字节)
+  assets/objjs/o09.js  (450,045 字节)
+  assets/objjs/o10.js  (15,434 字节)
+  assets/objjs/LICENSE.txt  (11,718 字节)
+
+[本清单]
+  assets/UPLOAD-MANIFEST.txt
+
+合计 99 个文件（index.html 1 + 模型分片 98），约 34.9 MB（不含本清单自身）。
+模型分片已导出校验：workspace/goals/ai-baby-photo-album-sample/files/github-assets/assets/
+（把该 assets 文件夹原样传到 GitHub 仓库根目录，与 index.html 同级；逐文件 SHA256 见同目录 CHECKSUMS-SHA256.txt）
+每个分片都小于 0.5MB，GitHub 网页上传不会卡单文件大小；
+文件多，建议整文件夹拖拽上传或用 git 推送，避免漏片。
+
+可传可不传：assets/theme/ 下的图片页面未引用（主题样张已内联在 index.html 里），
+不传不影响选方向、选主题、识别人物分组和成册。
