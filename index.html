@@ -793,7 +793,129 @@ section{margin-top:26px}
 .bd-elder.bd-compare figcaption{font-size:16.5px}
 .bd-elder.bd-compare .bd-span{font-size:17px;padding:8px 22px}
 .bd-elder.bd-compare .bd-story{font-size:18px}
-@media print{.bd-write,.bd-compare{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+@media print{.bd-write,.bd-compare,.wg-write,.cp-write,.cp-compare{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+
+/* 婚礼方向:誓言页/宾客祝福墙/一年后页(浅色底、装订侧留边、格线浅淡供打印手写,不借照片) */
+.wg-write{position:relative}
+.wg-write .gr-sub{max-width:78%}
+.wg-wall .gr-sub{max-width:62%}
+.wg-vow-cols{position:relative;flex:1;display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px;min-height:0}
+.wg-col{border:1.5px solid color-mix(in srgb,var(--th-accent,#c96f4a) 34%,#ffffff);
+  border-radius:14px;padding:14px 14px 10px;background:rgba(255,255,255,.55);
+  display:flex;flex-direction:column;min-height:0}
+.wg-col-head{text-align:center}
+.wg-col-title{display:inline-block;font-size:16px;letter-spacing:.08em;line-height:1.5;
+  color:var(--th-ink,#5a3d2c);border-bottom:1.5px dashed color-mix(in srgb,var(--th-accent,#c96f4a) 48%,#ffffff);
+  padding:0 4px 3px;cursor:text;word-break:break-all}
+.wg-hint{margin-top:8px;text-align:center;font-size:12px;line-height:1.6;color:var(--th-soft,#a07a58);
+  font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif}
+.wg-lines{flex:1;display:flex;flex-direction:column;justify-content:space-evenly;min-height:0;margin-top:4px}
+.wg-lines i{display:block;border-bottom:1.5px solid color-mix(in srgb,var(--th-accent,#c96f4a) 26%,#ffffff)}
+.wg-wall .gr-starter{line-height:1.55}
+.wg-year .wg-q{margin-top:16px}
+.wg-year .wg-q p{font-size:15.5px;line-height:1.65;color:var(--th-ink,#5a3d2c)}
+.wg-year .wg-q i{display:block;border-bottom:1.5px solid color-mix(in srgb,var(--th-accent,#c96f4a) 40%,#ffffff);height:32px}
+.wg-frame{position:relative;flex:1;min-height:104px;margin-top:20px;
+  border:2px dashed color-mix(in srgb,var(--th-accent,#c96f4a) 45%,#ffffff);border-radius:16px;
+  background:rgba(255,255,255,.5);display:flex;align-items:center;justify-content:center}
+.wg-frame span{font-size:14px;letter-spacing:.1em;color:var(--th-soft,#a07a58)}
+.wg-dateline{margin-top:18px;font-size:14px;color:var(--th-soft,#a07a58);text-align:right;
+  font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif}
+.wg-dateline i{display:inline-block;border-bottom:1.5px solid color-mix(in srgb,var(--th-accent,#c96f4a) 40%,#ffffff);vertical-align:baseline}
+/* 成品页「更换排版样式」轮换专属页栏位/格子排布 */
+.wg-vow.lay-var1 .wg-vow-cols{grid-template-columns:1fr}
+.wg-vow.lay-var1 .wg-vow-cols>.sticker{left:auto!important;right:10px;transform:rotate(8deg)!important}
+.wg-vow.lay-var2 .wg-col:first-child{order:2}
+.wg-wall.lay-var1 .gr-boxes{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(3,1fr);gap:10px}
+.wg-wall.lay-var2 .gr-box:nth-child(even){margin-left:8%}
+.wg-wall.lay-var2 .gr-box:nth-child(odd){margin-right:8%}
+.wg-year.lay-var1 .wg-frame{order:1;margin-top:14px}
+.wg-year.lay-var1 .wg-q{order:2}
+.wg-year.lay-var1 .wg-dateline{order:3}
+.wg-year.lay-var2 .wg-frame{align-self:flex-end;width:72%}
+.wg-year.lay-var2 .wg-dateline{text-align:left}
+@media (max-width:430px){
+  .wg-vow-cols{grid-template-columns:1fr;gap:10px;margin-top:12px}
+  .wg-vow-cols>.sticker{left:auto!important;right:10px;transform:rotate(8deg)!important}
+  .wg-col{padding:10px 12px 6px}
+  .wg-col-title{font-size:15px}
+  .wg-hint{margin-top:5px;font-size:11.5px}
+  .wg-wall .gr-starter{font-size:12.5px}
+  .wg-wall .gr-box{padding:6px 12px 5px}
+  .wg-year .wg-q{margin-top:12px}
+  .wg-year .wg-q p{font-size:14.5px}
+  .wg-year .wg-q i{height:26px}
+  .wg-frame{min-height:84px;margin-top:14px}
+}
+
+/* 爱情·情侣方向:写给对方的话/只有我们懂的小事/给未来的我们/那时和现在
+   (浅色底、装订侧留边、格线浅淡供打印手写,不借照片;虚线栏框+左对齐标题+署名线,与婚礼誓言页区分) */
+.cap .cp-ask{margin-top:10px;font-size:12.5px;line-height:1.7;color:var(--th-soft,#a07a58);text-align:left;
+  font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif}
+.cap .cp-ask b{display:inline-block;border:1.5px dashed var(--th-accent,#e86a92);color:var(--th-accent,#e86a92);
+  border-radius:999px;padding:0 9px;margin-right:8px;font-size:11px;font-weight:700;letter-spacing:.14em;vertical-align:1px;white-space:nowrap}
+.cp-write{position:relative}
+.cp-write .gr-sub{max-width:60%}
+.cp-cols{position:relative;flex:1;display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px;min-height:0}
+.cp-col{border:1.5px dashed color-mix(in srgb,var(--th-accent,#e86a92) 42%,#ffffff);
+  border-radius:18px;padding:14px 14px 10px;background:rgba(255,255,255,.55);
+  display:flex;flex-direction:column;min-height:0}
+.cp-col-title{display:inline-block;font-size:16px;letter-spacing:.08em;line-height:1.5;
+  color:var(--th-ink,#5a3d2c);border-bottom:1.5px dashed color-mix(in srgb,var(--th-accent,#e86a92) 48%,#ffffff);
+  padding:0 4px 3px;cursor:text;word-break:break-all}
+.cp-hint{margin-top:8px;font-size:12px;line-height:1.6;color:var(--th-soft,#a07a58);
+  font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif}
+.cp-lines{flex:1;display:flex;flex-direction:column;justify-content:space-evenly;min-height:0;margin-top:4px}
+.cp-lines i{display:block;border-bottom:1.5px solid color-mix(in srgb,var(--th-accent,#e86a92) 26%,#ffffff)}
+.cp-signline{align-self:flex-end;margin-top:6px;font-size:12.5px;color:var(--th-soft,#a07a58);
+  font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif}
+.cp-signline i{display:inline-block;width:84px;border-bottom:1.5px solid color-mix(in srgb,var(--th-accent,#e86a92) 40%,#ffffff);vertical-align:baseline}
+.cp-inside .gr-starter{line-height:1.55}
+.cp-future .cp-q{margin-top:14px}
+.cp-future .cp-q p{font-size:15.5px;line-height:1.65;color:var(--th-ink,#5a3d2c)}
+.cp-future .cp-q i{display:block;border-bottom:1.5px solid color-mix(in srgb,var(--th-accent,#e86a92) 40%,#ffffff);height:30px}
+.cp-todo{margin-top:20px}
+.cp-todo h3{font-size:16px;letter-spacing:.1em;color:var(--th-ink,#5a3d2c)}
+.cp-todo-row{display:flex;align-items:flex-end;gap:10px;margin-top:13px}
+.cp-check{flex:none;width:17px;height:17px;border:1.8px solid color-mix(in srgb,var(--th-accent,#e86a92) 55%,#ffffff);
+  border-radius:5px;background:rgba(255,255,255,.6);margin-bottom:3px}
+.cp-todo-row i{flex:1;border-bottom:1.5px solid color-mix(in srgb,var(--th-accent,#e86a92) 32%,#ffffff);height:24px}
+.cp-dateline{margin-top:18px;font-size:14px;color:var(--th-soft,#a07a58);text-align:right;
+  font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif}
+.cp-dateline i{display:inline-block;border-bottom:1.5px solid color-mix(in srgb,var(--th-accent,#e86a92) 40%,#ffffff);vertical-align:baseline}
+.cp-compare .cp-pair{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.cp-compare figure{margin:0;min-width:0}
+.cp-compare .cp-ph{aspect-ratio:3/3.4;background:#fdf1f4;border:5px solid #fff;border-radius:12px;
+  box-shadow:0 8px 20px rgba(150,70,90,.22);overflow:hidden}
+.cp-compare .cp-ph img{width:100%;height:100%;object-fit:contain;display:block}
+.cp-compare figcaption{margin-top:8px;text-align:center;font-size:13.5px;letter-spacing:.05em;
+  color:var(--th-ink,#5a3d2c);font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif}
+.cp-compare .cp-span{align-self:center;margin-top:16px;padding:6px 18px;border:1.5px dashed var(--th-accent,#e86a92);
+  border-radius:999px;color:var(--th-accent,#e86a92);font-size:14px;font-weight:700;letter-spacing:.06em;
+  background:rgba(255,255,255,.6);font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif}
+.cp-compare .cp-story{margin-top:18px;font-size:15px;color:var(--th-ink,#5a3d2c)}
+.cp-compare .cp-story i{display:block;border-bottom:1.5px solid color-mix(in srgb,var(--th-accent,#e86a92) 30%,#ffffff);height:34px}
+.cp-letter.lay-var1 .cp-cols{grid-template-columns:1fr}
+.cp-letter.lay-var2 .cp-col:first-child{order:2}
+.cp-inside.lay-var1 .gr-boxes{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(3,1fr);gap:10px}
+.cp-inside.lay-var2 .gr-box:nth-child(even){margin-left:8%}
+.cp-inside.lay-var2 .gr-box:nth-child(odd){margin-right:8%}
+.cp-future.lay-var1 .cp-todo-rows{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+.cp-future.lay-var2 .cp-q{margin-left:8%}
+.cp-future.lay-var2 .cp-dateline{text-align:left}
+@media (max-width:430px){
+  .cp-cols{grid-template-columns:1fr;gap:10px;margin-top:12px}
+  .cp-col{padding:10px 12px 6px}
+  .cp-col-title{font-size:15px}
+  .cp-hint{margin-top:5px;font-size:11.5px}
+  .cp-inside .gr-starter{font-size:12.5px}
+  .cp-inside .gr-box{padding:6px 12px 5px}
+  .cp-future .cp-q{margin-top:11px}
+  .cp-future .cp-q p{font-size:14.5px}
+  .cp-future .cp-q i{height:24px}
+  .cp-todo{margin-top:14px}
+  .cp-todo-row{margin-top:10px}
+}
 
 .nav{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:18px}
 .nav .arrow{width:56px;height:56px;min-height:56px;border-radius:50%;background:var(--card);border:2px solid var(--line);font-size:22px;display:grid;place-items:center;box-shadow:var(--shadow)}
@@ -2801,7 +2923,6 @@ summary{min-height:44px;display:flex;align-items:center;justify-content:center}
 .feature-points li{border:1.5px solid var(--line);background:var(--card);border-radius:999px;
   padding:8px 15px;font-size:14.5px;font-weight:600;letter-spacing:.03em;color:var(--ink)}
 .feature-points li b{color:var(--accent);font-weight:700}
-.feature-points li.main-point{background:var(--accent-soft);border-color:var(--accent)}
 .intro-kicker{color:var(--ink);font-weight:600}
 .photo-tips{list-style:none;margin:0 2px 16px;padding:0;display:grid;
   grid-template-columns:1fr 1fr;gap:10px 22px}
@@ -3125,6 +3246,63 @@ button,input,select,textarea{font-family:inherit;letter-spacing:inherit}
 .tools{display:flex;justify-content:space-between;gap:12px;max-width:520px;margin:16px auto 0}
 .tools .btn{flex:1}
 @media (prefers-reduced-motion:reduce){.step-next-btn:active{transform:none}}
+
+/* ===== 2026-12-26 人物逐个确认 / 场景真识别 / 合成转圈 / 每页双按钮 / 字白边 / 输出美颜预览 ===== */
+.step-next-btn.waiting{background:var(--card);color:var(--ink);border-color:var(--line);box-shadow:none}
+.step-next-btn.waiting:hover{border-color:var(--accent);background:var(--accent-soft)}
+.person.flash{outline:3px solid #c8402a;outline-offset:3px}
+.book-loading{max-width:520px;margin:0 auto;aspect-ratio:3/4.1;border-radius:10px 22px 22px 10px;
+  background:var(--paper,#fff8ee);box-shadow:0 24px 60px rgba(27,23,18,.18);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;
+  padding:32px;text-align:center}
+.spin-ring{width:84px;height:84px;border-radius:50%;flex:none;
+  border:9px solid rgba(200,64,42,.16);border-top-color:#c8402a;border-right-color:#e8a13d;
+  animation:bookSpin .85s linear infinite}
+@keyframes bookSpin{to{transform:rotate(360deg)}}
+.book-loading h3{font-size:clamp(22px,5.6vw,30px);letter-spacing:.04em;color:var(--ink)}
+.book-loading p{font-size:15px;line-height:1.8;color:var(--sub)}
+@media (prefers-reduced-motion:reduce){.spin-ring{animation-duration:2.4s}}
+/* 字永远压在照片和贴纸上面；浅色页给艺术字一圈白边，字压到照片也清楚 */
+.page .cap{position:relative;z-index:8}
+.page .sticker,.page .tape{z-index:5}
+.page .art-title{line-height:1.45}
+.page .t-arc,.page .t-wave,.page .t-stagger{letter-spacing:.07em}
+.page:not(.lay-full):not(.lay-film) .cap h3>span:not(.t-gradient):not(.t-gold):not(.t-candy):not(.t-neon):not(.t-chalk):not(.t-bubble):not(.t-extrude):not(.t-sticker):not(.t-pill):not(.t-seal):not(.t-comic):not(.t-ribbon):not(.t-tag){
+  text-shadow:2px 0 0 #fff,-2px 0 0 #fff,0 2px 0 #fff,0 -2px 0 #fff,
+    1.6px 1.6px 0 #fff,-1.6px -1.6px 0 #fff,1.6px -1.6px 0 #fff,-1.6px 1.6px 0 #fff,
+    0 4px 12px rgba(120,70,30,.18)}
+.page:not(.lay-full):not(.lay-film) .cap p{
+  text-shadow:1.4px 0 0 rgba(255,255,255,.92),-1.4px 0 0 rgba(255,255,255,.92),
+    0 1.4px 0 rgba(255,255,255,.92),0 -1.4px 0 rgba(255,255,255,.92)}
+.lay-full .cap{max-height:none;overflow:visible;z-index:8}
+.divider .div-title,.divider .div-ch-no,.divider .div-note,.divider .vsub{position:relative;z-index:6}
+.cv .cv-text{z-index:6}
+.bk h2,.bk p{position:relative;z-index:6}
+/* 非照片页换排版：两种版式变体 */
+.page.lay-var1 .art-title,.page.lay-var1 .div-title{transform:rotate(-1.4deg)}
+.page.lay-var1 .div-photos figure:nth-child(odd){transform:rotate(-2.4deg)}
+.page.lay-var1 .div-photos figure:nth-child(even){transform:rotate(2deg)}
+.page.lay-var2 .art-title,.page.lay-var2 .div-title{transform:rotate(1.2deg) scale(1.05)}
+.page.lay-var2 .div-photos figure:nth-child(odd){transform:rotate(2.2deg)}
+.page.lay-var2 .div-photos figure:nth-child(even){transform:rotate(-1.8deg)}
+.page.lay-var1{box-shadow:0 24px 60px rgba(27,23,18,.18),inset 0 0 0 6px rgba(255,255,255,.55),inset 14px 0 0 rgba(150,100,55,.14)}
+.page.lay-var2{box-shadow:0 24px 60px rgba(27,23,18,.18),inset 0 0 0 10px rgba(255,248,238,.8),inset 14px 0 0 rgba(150,100,55,.14)}
+/* 输出设置：左边选参数，右边成人脸美颜预览 */
+.output-panel{display:grid;grid-template-columns:minmax(0,1fr) 248px;gap:26px;align-items:start}
+.output-panel .op-main{min-width:0}
+.output-panel .op-row:first-child{margin-top:2px}
+.beauty-preview{margin:0;position:sticky;top:88px}
+.bp-frame{position:relative;border-radius:18px;overflow:hidden;background:var(--bg);
+  border:1px solid var(--line);aspect-ratio:4/5;box-shadow:0 14px 32px rgba(27,23,18,.16)}
+.bp-frame img{width:100%;height:100%;object-fit:cover;display:block}
+.bp-tag{position:absolute;left:10px;bottom:10px;background:rgba(27,23,18,.72);color:#fff;
+  font-size:13px;font-weight:700;padding:5px 12px;border-radius:999px;letter-spacing:.04em}
+.beauty-preview figcaption{margin-top:10px;font-size:13px;line-height:1.75;color:var(--sub);text-align:center}
+@media(max-width:760px){
+  .output-panel{grid-template-columns:minmax(0,1fr);gap:18px}
+  .beauty-preview{position:static;order:-1;max-width:320px;margin:0 auto;width:100%}
+  .bp-frame{aspect-ratio:4/3.4}
+}
 </style>
 </head>
 <body>
@@ -3143,7 +3321,7 @@ button,input,select,textarea{font-family:inherit;letter-spacing:inherit}
       <p class="intro-kicker"><span class="seal" aria-hidden="true">排</span>一本能智能排版的相册</p>
       <h1 class="brand-hero">有声有色<em>AI相册</em></h1>
       <ul class="feature-points" aria-label="特色功能">
-        <li class="main-point"><b>智能排版</b>自动成册</li>
+        <li><b>智能排版</b>自动成册</li>
         <li><b>自动认人</b>分组</li>
         <li><b>自动写</b>文案</li>
         <li>大人<b>美颜调色</b></li>
@@ -3205,7 +3383,7 @@ button,input,select,textarea{font-family:inherit;letter-spacing:inherit}
         <h2 class="panel-q" tabindex="-1">选择照片</h2>
         <ul class="photo-tips">
           <li><b>建议按拍摄先后顺序选</b>：排版会顺着时间讲故事，前后不跳；带拍摄日期的会自动按日期排好。</li>
-          <li><b>建议一次选 40–50 张</b>，正好配 40 页左右；<b>最少 30 张起，最多 70 张</b>——太少撑不起一本 40 页的册子，照片多时会自动多用一页两张的版式排，不会太挤。选完还能继续添加、也能删掉不想要的。</li>
+          <li><b>建议一次选 40–50 张</b>，正好配 40 页左右；<b>最少 30 张起，最多 70 张</b>。</li>
           <li><b>正脸清楚的认人更准</b>：侧脸、背影、太小太糊的可能认不出来，可以多放几张正脸照帮它认。</li>
           <li>选完<b>自动认人分组</b>：先确认谁是谁，再<b>挑重复太像的照片</b>（不会直接删，由你挑去留），然后排照片顺序、定场景，最后<b>自动排版成册</b>。</li>
         </ul>
@@ -3234,8 +3412,8 @@ button,input,select,textarea{font-family:inherit;letter-spacing:inherit}
 
   </section>
   <section id="secPeople" style="display:none">
-    <div class="step-backbar"><button class="step-back-btn" type="button" id="peopleBackBtn">← 返回上一步：选择照片</button><span class="sb-hint">第 2 步 · 选择照片与人物确认</span><button class="step-next-btn" type="button" id="peopleNextTopBtn">按推荐进入下一步 →</button></div>
-    <div class="sec-head"><h2>确认谁是谁</h2><span>点一下每组是谁就行</span></div>
+    <div class="step-backbar"><button class="step-back-btn" type="button" id="peopleBackBtn">← 返回上一步：选择照片</button><span class="sb-hint">第 2 步 · 选择照片与人物确认</span><button class="step-next-btn waiting" type="button" id="peopleNextTopBtn">先一组一组确认谁是谁</button></div>
+    <div class="sec-head"><h2>确认谁是谁</h2><span>一组一组点，确认完才能进入下一步</span></div>
     <div id="analyzeBox"></div>
     <div id="peopleBox"></div>
   </section>
@@ -3246,7 +3424,7 @@ button,input,select,textarea{font-family:inherit;letter-spacing:inherit}
   </section>
   <section id="secOrder" style="display:none">
     <div class="step-backbar"><button class="step-back-btn" type="button" id="orderBackTopBtn">← 返回上一步：确认谁是谁</button><span class="sb-hint">第 3 步 · 照片顺序和场景</span><button class="step-next-btn" type="button" id="orderNextTopBtn">按推荐进入下一步 →</button></div>
-    <div class="sec-head"><h2>照片顺序和场景</h2><span>场景和配文都已自动定好，不用改，点右上角直接下一步</span></div>
+    <div class="sec-head"><h2>照片顺序和场景</h2><span>场景是我按每张照片猜的，猜错点下拉改；不用改就点右上角下一步</span></div>
     <div id="analyzeBoxOrder"></div>
     <div id="orderBox"></div>
   </section>
@@ -3269,20 +3447,19 @@ button,input,select,textarea{font-family:inherit;letter-spacing:inherit}
     <button class="btn btn-main to-output" id="toOutputBtn" type="button">下一步：输出设置 →</button>
   </section>
   <section id="secOutput">
-    <div class="step-backbar"><button class="step-back-btn" type="button" id="outputBackBtn">← 返回上一步：成品展示</button><span class="sb-hint">第 5 步 · 输出设置</span><button class="step-next-btn" type="button" id="outputNextTopBtn">按推荐下载相册文件 ↓</button></div>
+    <div class="step-backbar"><button class="step-back-btn" type="button" id="outputBackBtn">← 返回上一步：成品展示</button><span class="sb-hint">第 5 步 · 输出设置 · 慢慢选规格和美颜，选好了再点下面下载</span></div>
     <div class="sec-head"><h2>输出设置</h2></div>
     <p class="size-red" id="sizeLineRed2" role="status"></p>
     <div class="output-panel" id="outputPanel">
+     <div class="op-main">
       <div class="op-row">
         <span class="op-lab" id="beautyLab">美颜等级</span>
         <div class="seg" role="group" aria-labelledby="beautyLab">
-          <button type="button" data-beauty="0" aria-pressed="false">无</button>
           <button type="button" data-beauty="1" aria-pressed="false">低</button>
           <button type="button" data-beauty="2" aria-pressed="true">中</button>
           <button type="button" data-beauty="3" aria-pressed="false">高</button>
+          <button type="button" id="compareBtn" aria-pressed="false" aria-label="按住查看原图，松手恢复美颜效果">查看原图</button>
         </div>
-        <button class="compare-btn" id="compareBtn" type="button" aria-label="按住查看原图">按住看原图</button>
-        <span class="op-note">只修大人，宝宝不动。</span>
       </div>
       <div class="op-row">
         <span class="op-lab" id="sizeLab">相册尺寸</span>
@@ -3299,10 +3476,14 @@ button,input,select,textarea{font-family:inherit;letter-spacing:inherit}
         </div>
       </div>
       <p class="op-summary" id="specSummary"></p>
-      <button class="btn btn-main op-download" id="dlBtn">下载相册文件</button>
+      <button class="btn btn-main op-download" id="dlBtn">选好了，下载相册文件</button>
+     </div>
+     <figure class="beauty-preview" id="beautyPreview" hidden>
+       <div class="bp-frame"><img id="beautyImg" alt="从你上传的照片里挑的大人脸，美颜效果预览"><span class="bp-tag" id="beautyTag">美颜预览</span></div>
+       <figcaption id="beautyCap">从你上传的照片里挑的大人脸，切换美颜等级看这张，按住「查看原图」对比。</figcaption>
+     </figure>
     </div>
     <p class="grade-note" id="gradeNote" role="status"></p>
-    <p class="size-line" id="sizeLine"></p>
     <div id="afterDl"></div>
   </section>
 
@@ -4934,7 +5115,7 @@ var qrcode = function() {
 <script>
 "use strict";
 var ROLES=["宝宝","爸爸","妈妈","爷爷","奶奶","姥姥","姥爷","其他亲戚","无关人员"];
-var SCENES=["日常","吃饭","出门玩","玩耍","洗漱","洗澡","睡觉","串门","开心大笑","哭闹委屈","穿新衣服","生日","第一次","全家福"];
+var SCENES=["吃饭","出门玩","在家玩","玩耍","洗漱","洗澡","睡觉","串门","开心大笑","哭闹委屈","穿新衣服","生日","第一次","日常","全家福"];
  
 var MAX_PHOTOS=70; var MIN_PHOTOS=30; /* 最少30张起做成册，建议40-50张正好配40页左右，最多70张 */
 var photos=[];   
@@ -5581,7 +5762,7 @@ baby:{id:"baby",name:"宝宝",roles:["宝宝","爸爸","妈妈","爷爷","奶奶
  titlePh:"比如：宝宝的第一个春天",
  panelSub2:"为宝宝选一种主题：每张卡就是这套主题的封面样张，可爱宝宝照片装进主题相框，配色、背景、贴纸、艺术字都在上面，封面、尾页和整本都跟它成套统一。",
  uploadSub:"点这里一次选很多张，或把照片拖进来",
- scenes:["日常","吃饭","出门玩","玩耍","洗漱","洗澡","睡觉","串门","开心大笑","哭闹委屈","穿新衣服","生日","第一次","全家福"],groupScene:"全家福",
+ scenes:["吃饭","出门玩","在家玩","玩耍","洗漱","洗澡","睡觉","串门","开心大笑","哭闹委屈","穿新衣服","生日","第一次","日常","全家福"],groupScene:"全家福",
  beautyRoles:["爸爸","妈妈","爷爷","奶奶","姥姥","姥爷","外公","外婆"],beautyNote:"只修爸爸妈妈爷爷奶奶等大面部，宝宝不动",
  whoFallback:"家人",signShort:"爸爸妈妈谨记",blessCardTitle:"我们写的话",
  msgTitle:"写给{name}的话",msgFrom:"爸爸妈妈的寄语",
@@ -5606,7 +5787,7 @@ birthday:{id:"birthday",name:"生日",roles:["寿星","家人","朋友","同学"
  titlePh:"比如：生日派对",
  panelSub2:"为寿星选一种主题——按年龄分好了：儿童少年小伙伴派对、青年朋友庆生、中年老友聚餐、长辈儿孙围寿大字。每张卡就是封面样张，照片装进主题相框，配色、背景、贴纸、艺术字都在上面，封面、尾页和整本都跟它成套统一。册尾还留了许愿页和祝福留言墙，打印出来可以手写；照片拍摄日期跨度够的话，还会有一页往年对比。",
  uploadSub:"点这里一次选很多张，蛋糕、合影、吹蜡烛的都放进来",
- scenes:["日常","生日","吹蜡烛","切蛋糕","收礼物","聚会","吃饭","出门","开心大笑","合影"],groupScene:"合影",
+ scenes:["生日","吹蜡烛","切蛋糕","收礼物","聚会","吃饭","出门","开心大笑","日常","合影"],groupScene:"合影",
  beautyRoles:["寿星","家人","朋友","同事","同学"],beautyNote:"只修已确认的大面部，未确认和无关人员不动",
  whoFallback:"大家",signShort:"家人朋友谨记",blessCardTitle:"我们写的话",
  msgTitle:"写给{name}的话",msgFrom:"家人朋友的寄语",
@@ -5625,7 +5806,7 @@ couple:{id:"couple",name:"爱情·情侣",roles:["他","她","家人","朋友","
  titlePh:"比如：我们的一百天",
  panelSub2:"为你们选一种主题——按年龄分好了：青年心动与星河、中年一起下厨、长辈执子之手大字。每张卡就是封面样张，照片装进主题相框，配色、背景、贴纸、艺术字都在上面，封面、尾页和整本都跟它成套统一。",
  uploadSub:"点这里一次选很多张，合影、日常、旅行照都放进来",
- scenes:["日常","约会","出门","吃饭","旅行","在家","开心大笑","纪念日","合影"],groupScene:"合影",
+ scenes:["约会","散步","出门","吃饭","旅行","在家","开心大笑","纪念日","日常","合影"],groupScene:"合影",
  beautyRoles:["他","她","朋友","家人"],beautyNote:"只修已确认的大面部，未确认和无关人员不动",
  whoFallback:"彼此",signShort:"我们俩谨记",blessCardTitle:"我们写的话",
  msgTitle:"写给我们的话",msgFrom:"我们俩的寄语",
@@ -5644,7 +5825,7 @@ travel:{id:"travel",name:"旅游",roles:["主角","同行伙伴","家人","朋�
  titlePh:"比如：去看海的那几天",
  panelSub2:"为这趟旅行选一种主题——按年龄分好了：青年在路上、青中年山海、中年带家人、长辈慢慢看世界大字。每张卡就是封面样张，人物与风景照片装进主题相框，配色、背景、贴纸、艺术字都在上面，封面、尾页和整本都跟它成套统一。",
  uploadSub:"点这里一次选很多张，风景照、合影、美食都放进来",
- scenes:["日常","在路上","风景","出门","吃饭","住宿","购物","开心大笑","合影"],groupScene:"合影",
+ scenes:["在路上","风景","海边","出门","吃饭","住宿","购物","开心大笑","日常","合影"],groupScene:"合影",
  beautyRoles:["主角","同行伙伴","家人","朋友"],beautyNote:"只修已确认的大面部，未确认和无关人员不动",
  whoFallback:"同行的人",signShort:"同行的人谨记",blessCardTitle:"我们写的话",
  msgTitle:"写给这趟旅行的话",msgFrom:"同行的人的寄语",
@@ -5663,7 +5844,7 @@ graduation:{id:"graduation",name:"毕业",roles:["毕业生","同学","老师","
  titlePh:"比如：毕业季",
  panelSub2:"为毕业生选一种主题：每张卡就是这套主题的封面样张，真实照片装进主题相框，配色、背景、贴纸、艺术字都在上面，封面、尾页和整本都跟它成套统一。册尾还留了「同窗寄语」和「给未来的自己」两页，打印出来可以手写签名。",
  uploadSub:"点这里一次选很多张，毕业照、校园、同学合影都放进来",
- scenes:["日常","毕业典礼","校园","穿学位服","合影","聚会","吃饭","出门","开心大笑"],groupScene:"合影",
+ scenes:["毕业典礼","校园","穿学位服","聚会","吃饭","出门","开心大笑","日常","合影"],groupScene:"合影",
  beautyRoles:["毕业生","同学","老师","家人","朋友"],beautyNote:"只修已确认的大面部，未确认和无关人员不动",
  whoFallback:"同学老师",signShort:"同学老师谨记",blessCardTitle:"我们写的话",
  msgTitle:"写给{name}的话",msgFrom:"同学和老师的寄语",
@@ -5682,7 +5863,7 @@ longevity:{id:"longevity",name:"贺寿",roles:["寿星","儿孙","家人","其�
  titlePh:"比如：八十大寿",
  panelSub2:"为寿星选一种主题：每张卡就是这套主题的封面样张，真实照片装进主题相框，配色、背景、贴纸、艺术字都在上面，封面、尾页和整本都跟它成套统一。",
  uploadSub:"点这里一次选很多张，寿宴、合影、切蛋糕的都放进来",
- scenes:["日常","贺寿宴","切蛋糕","合影","吃饭","在家","出门","开心大笑","全家福"],groupScene:"全家福",
+ scenes:["贺寿宴","切蛋糕","吃饭","在家","出门","开心大笑","日常","合影","全家福"],groupScene:"全家福",
  beautyRoles:["寿星","儿孙","家人","朋友"],beautyNote:"只修已确认的大面部，轻度提亮不磨掉岁月痕迹，未确认和无关人员不动",
  whoFallback:"儿孙",signShort:"儿孙谨记",blessCardTitle:"我们写的话",
  msgTitle:"写给{name}的话",msgFrom:"儿孙的寄语",
@@ -5701,7 +5882,7 @@ weddingday:{id:"weddingday",name:"婚礼",roles:["新郎","新娘","家人","伴
  titlePh:"比如：我们的婚礼",
  panelSub2:"为结婚那一天选一种主题：每张卡就是这套主题的封面样张，真实照片装进主题相框，配色、背景、贴纸、艺术字都在上面，封面、尾页和整本都跟它成套统一。",
  uploadSub:"点这里一次选很多张，婚纱照、仪式、敬酒、亲友合影都放进来",
- scenes:["日常","婚礼","迎亲","敬酒","切蛋糕","合影","出门","吃饭","开心大笑"],groupScene:"合影",
+ scenes:["婚礼","婚纱照","迎亲","敬酒","切蛋糕","出门","吃饭","开心大笑","日常","合影"],groupScene:"合影",
  beautyRoles:["新郎","新娘","伴郎","伴娘","家人","朋友"],beautyNote:"只修已确认的大面部，未确认和无关人员不动",
  whoFallback:"亲友",signShort:"我们谨记",blessCardTitle:"我们写的话",
  msgTitle:"写给我们的话",msgFrom:"我们俩的寄语",
@@ -5721,7 +5902,7 @@ wedding:{id:"wedding",name:"纪念日",roles:["主角","另一位主角","家人
  titlePh:"比如：我们的纪念日",
  panelSub2:"为这个纪念日选一种主题——结婚纪念、恋爱纪念、相识、入职等都行，按年龄分好了：青年烛光晚餐、青中年玫瑰、中年烟火日常、长辈金婚银婚大字。每张卡就是封面样张，封面、尾页和整本都跟它成套统一。",
  uploadSub:"点这里一次选很多张，从起点那天到今天的照片、合影都放进来",
- scenes:["日常","纪念日","聚会","合影","吃饭","在家","出门","旅行","开心大笑"],groupScene:"合影",
+ scenes:["纪念日","聚会","吃饭","在家","出门","旅行","开心大笑","日常","合影"],groupScene:"合影",
  beautyRoles:["主角","另一位主角","家人","朋友","同事"],beautyNote:"只修已确认的大面部，未确认和无关人员不动",
  whoFallback:"身边的人",signShort:"我们谨记",blessCardTitle:"我们写的话",
  msgTitle:"写给这个纪念日的话",msgFrom:"我们的寄语",
@@ -5740,7 +5921,7 @@ pet:{id:"pet",name:"宠物",roles:["主人","家人","朋友","其他亲戚","�
  titlePh:"比如：毛孩子的日常",
  panelSub2:"为毛孩子选一种主题：每张卡就是这套主题的封面样张，真实照片装进主题相框，配色、背景、贴纸、艺术字都在上面，封面、尾页和整本都跟它成套统一。",
  uploadSub:"点这里一次选很多张，猫狗特写、和主人的合影都放进来",
- scenes:["日常","玩耍","出门","吃饭","睡觉","洗澡","调皮捣蛋","开心大笑","合影"],groupScene:"合影",
+ scenes:["玩耍","出门","吃饭","睡觉","洗澡","调皮捣蛋","晒太阳","开心大笑","日常","合影"],groupScene:"合影",
  beautyRoles:["主人","家人","朋友"],beautyNote:"只修已确认的大面部，毛孩子的脸一点不动，未确认和无关人员也不动",
  whoFallback:"主人",signShort:"主人谨记",blessCardTitle:"我们写的话",
  msgTitle:"写给{name}的话",msgFrom:"主人的寄语",
@@ -5759,7 +5940,7 @@ family:{id:"family",name:"回忆录",roles:["主角","家人","儿孙","其他�
  titlePh:"比如：我的人生故事",
  panelSub2:"为这本回忆录选一种主题——按年龄分好了：青年青春纪念册、中年人生半程、中老年时光里的我们、长辈口述人生大字，还带「慢慢说」口述提问。每张卡就是封面样张，照片装进主题相框，配色、背景、贴纸、艺术字都在上面，封面、尾页和整本都跟它成套统一。",
  uploadSub:"点这里一次选很多张，老照片、合影、生活照都放进来",
- scenes:["日常","老照片","合影","聚会","吃饭","在家","工作","出门","开心大笑"],groupScene:"合影",
+ scenes:["老照片","聚会","吃饭","在家","工作","出门","开心大笑","日常","合影"],groupScene:"合影",
  beautyRoles:["主角","家人","儿孙","其他亲戚","朋友","同事","同学"],beautyNote:"只修已确认的大面部，孩子的脸一点不动，未确认和无关人员也不动",
  whoFallback:"家人朋友",signShort:"家人谨记",blessCardTitle:"我们写的话",
  msgTitle:"写给{name}的话",msgFrom:"家人的寄语",
@@ -5784,8 +5965,7 @@ function allRoles(extra){
   if(extra&&roles.indexOf(extra)<0)roles.push(extra);
   return roles;
 }
-/* 身份选择排序：第一个是这个创作方向大概率的主角（小孩过生日就是「小寿星」），
-   第二个是照片里这个人大概率的身份（小孩就是「宝宝」），后面才是其他叫法，选起来不用找。 */
+/* 身份选择排序见下面 rolesForPerson：按这个人大概率的身份从高到低排，选起来不用找。 */
 function isHeroRole(r){return r===heroRole()||r==="小寿星"}
 function peopleHasHero(set){return set.has(heroRole())||set.has("小寿星")}
 /* 看着像不像小孩：合影里脸明显更低、更小，或选的主题就是儿童少年。
@@ -5819,26 +5999,210 @@ function subjectRoleFor(per){
   }
   return heroRole();
 }
-function likelyRoleFor(per){
-  if(childLikePerson(per))return "宝宝";
-  var roles=currentRoles();
-  for(var i=0;i<roles.length;i++)
-    if(!isHeroRole(roles[i])&&roles[i]!=="无关人员")return roles[i];
-  return heroRole();
+/* 人物标签按大概率排序：先看这个人像小孩还是大人、像不像长辈（头发灰白）、
+   头发长短和眉毛唇色偏男还是偏女，再看是不是常和宝宝同框/抱着宝宝、出镜多不多，
+   给每个叫法打分从高到低排。只是排序方便点选，不替用户确认，逐组点选不变。
+   例：小孩「宝宝」最前；抱娃的年轻男性「爸爸」最前；抱娃的年长男性「爷爷、姥爷」
+   排前面；年长女性「奶奶、姥姥」排前面。看不准时爸爸妈妈、爷爷姥爷这类成对叫法挨着排。 */
+function clamp01(v){return v<0?0:v>1?1:v}
+function medianOf(a){
+  if(!a.length)return 0;
+  var s=a.slice().sort(function(x,y){return x-y});
+  return s[Math.floor(s.length/2)];
+}
+/* 单张脸的外观信号：在脸框周围取样，头发区域的灰白/深色、脸侧长发、
+   眉毛浓淡、唇色、眼睛在脸框里的高低。只做排序信号，不下结论。 */
+function faceAppearance(p,face){
+  try{
+    var img=p&&p.img;
+    if(!img||!img.naturalWidth||!face||!face.box)return null;
+    var W=img.naturalWidth,H=img.naturalHeight,b=face.box;
+    if(b.w*W<24||b.h*H<24)return null;
+    var sx=(b.x-0.65*b.w)*W,sy=(b.y-0.75*b.h)*H,sw=b.w*W*2.3,sh=b.h*H*2.5;
+    var c=document.createElement("canvas");c.width=115;c.height=125;
+    var ctx=c.getContext("2d",{willReadFrequently:true});
+    ctx.fillStyle="#7a7a7a";ctx.fillRect(0,0,115,125);
+    ctx.drawImage(img,sx,sy,sw,sh,0,0,115,125);
+    var d=ctx.getImageData(0,0,115,125).data;
+    /* 脸框在画布上：x 32.5–82.5，y 37.5–87.5 */
+    function px(x,y){var i=(y*115+x)*4;return[d[i],d[i+1],d[i+2]]}
+    function lum(q){return 0.299*q[0]+0.587*q[1]+0.114*q[2]}
+    function sat(q){
+      var mx=Math.max(q[0],q[1],q[2]),mn=Math.min(q[0],q[1],q[2]);
+      return mx?(mx-mn)/mx:0;
+    }
+    var skin=[0,0,0],sn=0,x,y,q;
+    for(y=54;y<70;y+=2)for(x=48;x<68;x+=2){
+      q=px(x,y);skin[0]+=q[0];skin[1]+=q[1];skin[2]+=q[2];sn++;
+    }
+    skin=[skin[0]/sn,skin[1]/sn,skin[2]/sn];
+    var skinLum=lum(skin),skinRed=skin[0]-(skin[1]+skin[2])/2;
+    function skinLike(q){
+      return Math.abs(q[0]-skin[0])+Math.abs(q[1]-skin[1])+Math.abs(q[2]-skin[2])<70;
+    }
+    function zone(x0,x1,y0,y1){
+      var n=0,dark=0,hair=0,gray=0,grayTex=0,skinN=0;
+      for(var yy=y0;yy<y1;yy+=2)for(var xx=x0;xx<x1;xx+=2){
+        var q2=px(xx,yy),l=lum(q2);n++;
+        if(skinLike(q2)){skinN++;continue}
+        if(l<95)dark++;
+        if(l<skinLum-38&&l<190)hair++;
+        if(l>140&&sat(q2)<0.17){
+          gray++;
+          if(xx+2<115&&Math.abs(l-lum(px(xx+2,yy)))>14)grayTex++;
+        }
+      }
+      return{dark:dark/n,hair:hair/n,gray:gray/n,
+        grayTex:gray?grayTex/gray:0,skin:skinN/n};
+    }
+    var top=zone(38,78,6,34);              /* 额头上方：头发灰白/深色/光头 */
+    var sideL=zone(8,30,50,82),sideR=zone(86,108,50,82);   /* 脸侧：长发垂下来 */
+    var lowL=zone(14,30,84,104),lowR=zone(86,102,84,104);  /* 下巴两侧：长发 */
+    var brow=zone(40,76,44,54);            /* 眉毛一带深色多少 */
+    var lip=0;
+    if(face.lm&&face.lm[3]&&face.lm[4]){
+      var mx=((face.lm[3][0]+face.lm[4][0])/2-(b.x-0.65*b.w))/(2.3*b.w)*115;
+      var my=((face.lm[3][1]+face.lm[4][1])/2-(b.y-0.75*b.h))/(2.5*b.h)*125;
+      var ln=0,ls=0;
+      for(y=Math.round(my)-2;y<=Math.round(my)+2;y++)
+        for(x=Math.round(mx)-4;x<=Math.round(mx)+4;x++){
+          if(x<0||x>=115||y<0||y>=125)continue;
+          q=px(x,y);ls+=q[0]-(q[1]+q[2])/2;ln++;
+        }
+      if(ln)lip=ls/ln-skinRed;
+    }
+    var eyeLine=(face.lm&&face.lm[0]&&face.lm[1]&&b.h)
+      ?((face.lm[0][1]+face.lm[1][1])/2-b.y)/b.h:0;
+    return{
+      topDark:top.dark,topSkin:top.skin,
+      grayHair:Math.max(top.gray*Math.min(1,top.grayTex*2.5),
+        ((sideL.gray+sideR.gray)/2)*Math.min(1,((sideL.grayTex+sideR.grayTex)/2)*2.5)),
+      sideHair:(sideL.hair+sideR.hair)/2,
+      lowHair:(lowL.hair+lowR.hair)/2,
+      browDark:brow.dark,lip:lip,eyeLine:eyeLine,
+      ratio:(b.w*W)/(b.h*H)
+    };
+  }catch(e){return null}
+}
+function personProfile(per){
+  var key=(per.memberUids||[]).join(",");
+  if(per._prof&&per._profKey===key)return per._prof;
+  var sorted=persons.slice().sort(function(a,b){
+    return b.count-a.count||b.members.length-a.members.length});
+  var top=sorted[0]||null;
+  var apps=per.members.slice().sort(function(a,b){
+    return b.face.box.w*b.face.box.h-a.face.box.w*a.face.box.h;
+  }).slice(0,5).map(function(m){
+    return faceAppearance(photos[m.photo],m.face);
+  }).filter(Boolean);
+  function med(k){return medianOf(apps.map(function(a){return a[k]}))}
+  var grayHair=med("grayHair"),topDark=med("topDark"),topSkin=med("topSkin");
+  var sideHair=med("sideHair"),lowHair=med("lowHair");
+  var longHair=(sideHair+lowHair)/2;
+  var bald=(topSkin>0.45&&topDark<0.15)?clamp01((topSkin-0.45)*1.6):0;
+  var older=clamp01(grayHair*1.5+bald*0.35);
+  var female=clamp01(longHair*1.6+clamp01((med("lip")-6)/22)*0.45-med("browDark")*0.25);
+  var male=clamp01(((topDark>0.22&&sideHair<0.20)?0.55:0.1)
+    +clamp01((med("browDark")-0.08)/0.25)*0.45
+    +(med("ratio")>0.86?0.2:0)-longHair*0.9);
+  var child=childLikePerson(per)||(med("eyeLine")>=0.58&&med("ratio")>=0.90&&older<0.3);
+  /* 和宝宝同框/抱着宝宝：宝宝方向里出镜最多的那组先当宝宝参照 */
+  var childRefs=persons.filter(function(o){return o!==per&&childLikePerson(o)});
+  if(!childRefs.length&&currentAudience==="baby"&&top&&top!==per)childRefs=[top];
+  var shared=0,holding=0;
+  if(!child)per.members.forEach(function(m){
+    childRefs.forEach(function(o){
+      o.members.forEach(function(om){
+        if(om.photo!==m.photo)return;
+        shared++;
+        var myCy=m.face.box.y+m.face.box.h/2,myCx=m.face.box.x+m.face.box.w/2;
+        var oCy=om.face.box.y+om.face.box.h/2,oCx=om.face.box.x+om.face.box.w/2;
+        if(myCy<oCy-0.04&&Math.abs(myCx-oCx)<0.42)holding++;
+      });
+    });
+  });
+  var prof={
+    child:child,older:older,female:female,male:male,
+    withChild:shared>0,holding:holding>0,
+    isTop:per===top,count:per.count||0,
+    freq:top&&top.count?clamp01((per.count||0)/top.count):0
+  };
+  per._prof=prof;per._profKey=key;
+  return prof;
+}
+function roleScoreFor(r,per,prof){
+  var child=prof.child,older=prof.older,fem=prof.female,male=prof.male;
+  var withC=prof.withChild?1:0,hold=prof.holding?1:0;
+  var grandWith=withC*16*clamp01(older*1.6);
+  switch(r){
+    case "宝宝":
+      /* 生日方向小孩：小寿星第一、宝宝第二（见下小寿星 110 分），都压过其他标签 */
+      if(child&&currentAudience==="birthday")return 100;
+      return child?100:(prof.isTop&&prof.count>=2&&male<0.45&&fem<0.45&&older<0.4?55:-40);
+    case "小寿星":return child?110:(prof.isTop?60:-30);
+    case "孩子":return child?95:-35;
+    case "儿孙":return child?90:(older>0.5?-25:45);
+    case "爸爸":return child?-60:male*55-fem*20+withC*22+hold*10-older*38+prof.freq*8;
+    case "妈妈":return child?-60:fem*55-male*20+withC*22+hold*10-older*38+prof.freq*8;
+    case "爷爷":return child?-60:male*30-fem*40+older*58+grandWith;
+    case "姥爷":return child?-60:male*30-fem*40+older*55+grandWith;
+    case "奶奶":return child?-60:fem*30-male*40+older*58+grandWith;
+    case "姥姥":return child?-60:fem*30-male*40+older*55+grandWith;
+    case "寿星":
+      return currentAudience==="longevity"
+        ?older*70+(prof.isTop?25:0)-(child?40:0)
+        :(prof.isTop?75:child?65:older>0.55?5:35);
+    case "他":return male*60-fem*30+(prof.isTop?15:0);
+    case "她":return fem*60-male*30+(prof.isTop?15:0);
+    case "新郎":return male*55+(prof.isTop?25:0)-older*25;
+    case "新娘":return fem*55+(prof.isTop?25:0)-older*25;
+    case "伴郎":return male*45-older*20;
+    case "伴娘":return fem*45-older*20;
+    case "毕业生":return (prof.isTop?55:20)+(child?25:0)-older*45;
+    case "同学":return child?35:38-older*45;
+    case "老师":return older*65+8;
+    case "主角":return (prof.isTop?70:38)+(currentAudience==="family"?older*20:0);
+    case "另一位主角":return prof.isTop?30:48;
+    case "主人":return prof.isTop?65:35;
+    case "同行伙伴":return prof.isTop?25:50;
+    case "家人":return 30+older*35+withC*12;
+    case "朋友":return 24-older*8;
+    case "同事":return 18-older*10;
+    case "其他亲戚":return child?-70:(prof.count<=1?20:4);
+    case "无关人员":return -999;
+    default:return -80;
+  }
 }
 function rolesForPerson(per){
-  var subject=subjectRoleFor(per),likely=likelyRoleFor(per);
-  var top=persons.slice().sort(function(a,b){
-    return b.count-a.count||b.members.length-a.members.length})[0];
-  var isSubject=per===top||isHeroRole(per.guess)||isHeroRole(per.role)&&!per.pendingIdentity;
-  var head=isSubject?[subject,likely]:[likely,subject];
-  var out=[];
-  head.concat([heroRole()]).concat(allRoles(per.role)).forEach(function(r){
-    if(r&&out.indexOf(r)<0)out.push(r);
-  });
-  var li=out.indexOf("无关人员");
-  if(li>=0){out.splice(li,1);out.push("无关人员")}
-  return out;
+  var prof=personProfile(per);
+  var roles=allRoles(per.role);
+  /* 生日方向的基础标签里没有小寿星/宝宝，小孩要补齐这两个：
+     顺序固定小寿星第一、宝宝第二，再接其他标签（打分 110/100 也保证压过寿星、同学等） */
+  if(prof.child&&currentAudience==="birthday"){
+    ["宝宝","小寿星"].forEach(function(r){
+      if(roles.indexOf(r)<0)roles.unshift(r);
+    });
+  }
+  return roles.map(function(r,i){
+    return{r:r,s:roleScoreFor(r,per,prof),i:i};
+  }).sort(function(a,b){return b.s-a.s||a.i-b.i})
+   .map(function(x){return x.r});
+}
+function likelyRoleFor(per){return rolesForPerson(per)[0]||heroRole()}
+/* 排序依据一句话，让用户知道为什么这个叫法排在前面 */
+function roleOrderHint(per){
+  if(currentAudience!=="baby")return "";
+  var prof=personProfile(per);
+  if(prof.child)return "看着像小朋友，「宝宝」排在最前";
+  if(prof.older>=0.42&&prof.male>prof.female+0.08)
+    return "看着像长辈，「爷爷、姥爷」排在前面";
+  if(prof.older>=0.42&&prof.female>prof.male+0.08)
+    return "看着像长辈，「奶奶、姥姥」排在前面";
+  if(prof.withChild&&prof.male>prof.female+0.08)
+    return "常和宝宝同框，「爸爸」排在最前";
+  if(prof.withChild&&prof.female>prof.male+0.08)
+    return "常和宝宝同框，「妈妈」排在最前";
+  return "";
 }
 function gamesEnabled(){return currentAudience==="baby"}  
 function currentScenes(){return currentLine().scenes}
@@ -6173,8 +6537,8 @@ function bdWishPageHTML(pageNo){
 }
 /* 往年对比(证据门控):仅当照片带真实EXIF日期、跨度>=300天、且最早与最近是两张不同照片时生成;
    条件不够整页不出现。从全部照片里选真实最早/最近两张,对比页用这两张,封面与内页都不再重复用,全册不重复借图 */
-function bdComparePick(){
-  if(currentAudience!=="birthday"||photos.length<3)return null;
+function exifComparePick(){
+  if(photos.length<3)return null;
   var ex=[];
   photos.forEach(function(p,i){
     if(p.date&&p.dateSrc==="exif")ex.push({i:i,date:p.date});
@@ -6189,6 +6553,12 @@ function bdComparePick(){
   var days=daysBetween(first.date,last.date);
   if(days<300)return null;
   return {a:first.i,b:last.i,days:days};
+}
+function bdComparePick(){
+  return currentAudience==="birthday"?exifComparePick():null;
+}
+function cpComparePick(){
+  return currentAudience==="couple"?exifComparePick():null;
 }
 function bdComparePageHTML(pageNo,pick){
   var elder=bdAgeGroup()==="elder";
@@ -6208,6 +6578,251 @@ function bdComparePageHTML(pageNo,pick){
     '<div class="bd-pair">'+fig(pa,pick.a)+fig(pb,pick.b)+'</div>'+
     '<div class="bd-span">相隔 '+pick.days+' 天 · '+approx+'</div>'+
     '<div class="bd-story f-wenkai">这中间的故事，写在这里：<i aria-hidden="true"></i><i aria-hidden="true"></i></div>'+
+    '<div class="pnum">— '+pageNo+' —</div></div>';
+}
+
+/* 婚礼方向册内三页(原创文案):誓言页/宾客祝福墙插在照片页之后、说话页之前,
+   一年后页插在寄语页之后、封底之前;不借照片、不占照片页、零预设(无姓名/日期/年份/地点/称呼),
+   格线浅淡供打印手写,装订侧留边。提示句可由成品页「换一句文案」轮换,同页不重复。 */
+var WG_HINT_POOLS={
+ vowA:["想守住的约定，写在这里。","答应你的事，一件一件写下来。",
+  "往后拌嘴的时候，先想起这一句。","想为你改掉的一个小毛病，也写下来。"],
+ vowB:["想陪你做的事，写在这里。","想和你一起去的一个地方，记在这里。",
+  "想一起学会的一件事，写下来慢慢练。","留给很多年后的一句话，先写在这里。"],
+ wall:["过日子有什么好主意，教教我们：……","你记得我们的一件事是……",
+  "猜猜很多年后，我们会在做什么：……","只对我们两个人说的一句话：……",
+  "哪一次，你觉得我们俩特别合拍：……","给我们点一道菜，你会点什么，为什么：……",
+  "我们拌嘴的时候，你劝我们先做什么：……","你眼里，我们最像对方的哪一点：……",
+  "往后家里添一样东西，你建议添什么：……","有什么话平时不好意思说，写在这里：……"],
+ year:["这一年，最好的一天是哪天？那天发生了什么？",
+  "这一年，最难的一天是怎么熬过来的？",
+  "这一年，你更了解对方的哪一点？",
+  "这一年，有没有一个瞬间，想再过一遍？",
+  "这一年，学会了对方的哪一个小习惯？",
+  "下一年，最想一起完成的一件小事是什么？"]
+};
+/* 婚礼6张主题卡的贴纸簇(只用于卡面,照片页贴纸集不动);六卡簇互异 */
+var WG_CARD_CLUSTERS={
+ "wg-vow":[["wgrings","#c9a35f"],["wginvite","#b08d4f"],["wgpetals","#e8a5c8"]],
+ "wg-dress":[["wgbouquet","#d94f6a"],["wgringbox","#d97ba6"],["wgbow","#e8a5c8"]],
+ "wg-white":[["wgbouquet","#e8a5c8"],["wgrings","#c9b458"],["wgpetals","#a8c7eb"]],
+ "wg-toast":[["wgheartlock","#e86a92"],["wgbow","#f2a93b"],["wgpetals","#ff8a66"]],
+ "wg-xi":[["wgxi","#c0392b"],["wgheartlock","#c0392b"],["wgpetals","#e86a92"]],
+ "wg-guofeng":[["wgxi","#3e5c8a"],["wginvite","#3e5c8a"],["wgrings","#c9b458"]]
+};
+function wgHintAttrs(pool,idx){
+  return ' data-wg-pool="'+pool+'" data-wg-idx="'+idx+'"';
+}
+function wgVowPageHTML(pageNo){
+  var lines='<div class="wg-lines" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>';
+  function col(title,pool){
+    return '<div class="wg-col"><div class="wg-col-head">'+
+      '<span class="wg-col-title f-wenkai" data-default="'+title+'">'+title+'</span></div>'+
+      '<div class="wg-hint wg-hint-line"'+wgHintAttrs(pool,0)+'>'+esc(WG_HINT_POOLS[pool][0])+'</div>'+
+      lines+'</div>';
+  }
+  return '<div class="page gr-write wg-write wg-vow'+themeClass()+'">'+
+    sticker("wgrings",bdStickerColor("ring","#c9a35f"),46,"top:20px;right:22px;transform:rotate(8deg)")+
+    '<h2 class="f-wenkai">我们说过的话</h2>'+
+    '<p class="gr-sub">那天说的话，或现在想说的话，写在这里；栏目标题点进去就能改。</p>'+
+    '<div class="gr-rule"></div>'+
+    '<div class="wg-vow-cols">'+col("我对你说的话","vowA")+col("你对我说的话","vowB")+
+    sticker("wgbow",bdStickerColor("heart","#e8a5c8"),36,"left:50%;top:-15px;transform:translateX(-50%) rotate(-6deg)")+
+    '</div>'+
+    '<div class="pnum">— '+pageNo+' —</div></div>';
+}
+function wgWallPageHTML(pageNo){
+  var off={"wg-vow":0,"wg-dress":2,"wg-white":4,"wg-toast":1,"wg-xi":3,"wg-guofeng":5}[currentTheme().id]||0;
+  var pool=WG_HINT_POOLS.wall,boxes="";
+  for(var i=0;i<6;i++){
+    var idx=(off+i)%pool.length;
+    boxes+='<div class="gr-box"><div class="gr-starter f-wenkai wg-hint-line"'+wgHintAttrs("wall",idx)+'>'+
+      esc(pool[idx])+'</div>'+
+      '<div class="gr-lines" aria-hidden="true"><i></i><i></i></div>'+
+      '<div class="gr-signline">署名 <i></i></div></div>';
+  }
+  return '<div class="page gr-write wg-write wg-wall'+themeClass()+'">'+
+    sticker("wgbouquet",bdStickerColor("rose",bdStickerColor("flower","#d94f6a")),46,"top:20px;right:22px;transform:rotate(8deg)")+
+    sticker("wgheartlock",bdStickerColor("heart","#e86a92"),34,"top:24px;right:78px;transform:rotate(-8deg)")+
+    '<h2 class="f-wenkai">大家的祝福</h2>'+
+    '<p class="gr-sub">顺着每一格的问题往下写，写一件具体的小事，签上名字。</p>'+
+    '<div class="gr-rule"></div><div class="gr-boxes">'+boxes+'</div>'+
+    '<div class="pnum">— '+pageNo+' —</div></div>';
+}
+function wgYearPageHTML(pageNo){
+  var pool=WG_HINT_POOLS.year,blocks="";
+  for(var i=0;i<3;i++)
+    blocks+='<div class="wg-q"><p class="f-wenkai wg-hint-line"'+wgHintAttrs("year",i)+'>'+
+      esc(pool[i])+'</p><i aria-hidden="true"></i></div>';
+  return '<div class="page gr-write wg-write wg-year'+themeClass()+'">'+
+    sticker("wginvite",bdStickerColor("ring","#b08d4f"),46,"top:20px;right:22px;transform:rotate(8deg)")+
+    '<h2 class="f-wenkai">一年后，一起打开</h2>'+
+    '<p class="gr-sub">这一页先空着，等到一年后的那天，两个人一起打开慢慢填。</p>'+
+    '<div class="gr-rule"></div>'+blocks+
+    '<div class="wg-frame"><span class="f-wenkai">把那天的照片贴在这里</span>'+
+    sticker("wgxi","#c0392b",38,"top:-14px;left:-10px;transform:rotate(-8deg)")+'</div>'+
+    '<div class="wg-dateline">日期 <i style="width:52px"></i> 年 <i style="width:34px"></i> 月 <i style="width:34px"></i> 日</div>'+
+    '<div class="pnum">— '+pageNo+' —</div></div>';
+}
+
+
+/* 爱情·情侣方向册内四页(原创文案):写给对方的话/只有我们懂的小事插在照片页之后、说话页之前,
+   那时和现在证据门控(真实EXIF跨度>=300天,对比页用图后封面与内页都不再重复),
+   给未来的我们插在寄语页之后、封底之前;不借照片(对比页除外)、不占照片页,
+   零预设(不预设相识方式/同居/结婚/异地/城市/职业/年份),格线浅淡供打印手写,装订侧留边。
+   提示句可由成品页「换一句文案」轮换,同页不重复。 */
+/* 双人回忆提问库(原创,只学"短而具体的提问贴照片"的方法):
+   全是提问句、条件式说法;内页每页至多1条、全册不重复、相邻页类别不同,版式放不下就不放。 */
+var CP_QUESTIONS=[
+ {cat:"具体回忆",items:[
+  "如果能把某一天原样再过一遍，你会选哪一天？那天最舍不得的是什么？",
+  "有没有一次，两个人笑得肚子疼？还记得是因为什么吗？",
+  "对方说过的哪句话，你到现在想起来还会心里一暖？",
+  "有没有一个地方，你们去过之后一直想再去？那里最难忘的是什么？",
+  "有没有一次小小的意外或乌龙，现在想起来反而觉得好笑？当时是怎么收场的？",
+  "有没有哪次出门，路上发生的事比目的地还难忘？路上遇到了什么？"]},
+ {cat:"日常小事",items:[
+  "对方有什么小习惯，你一开始没留意，后来却觉得特别可爱？",
+  "如果一起出门散步，你们通常谁先提议、谁负责带路？",
+  "对方哼歌或唱歌的时候，有没有什么小动作让你忍不住笑？",
+  "对方累了或不开心的时候，你通常会怎么做？哪一招最管用？",
+  "有没有什么吃的或喝的，你们总会留一份给对方？为什么是它？",
+  "如果有一整个下午什么都不用忙，你们最想怎么消磨？"]},
+ {cat:"彼此眼中",items:[
+  "在你眼里，对方最让你安心的一点是什么？能举个小例子吗？",
+  "有没有哪一刻，你觉得对方特别厉害？当时发生了什么？",
+  "对方身上有没有一个优点，是别人不太容易发现、只有你知道的？",
+  "如果用一种天气形容对方，你会选哪一种？为什么？",
+  "对方做过哪件小事，让你觉得被好好惦记着？",
+  "你最希望对方多夸夸你的哪一点？为什么是这一点？"]},
+ {cat:"以后想一起",items:[
+  "以后有没有一个地方，想和对方一起去看看？想在那里做什么？",
+  "有没有一件事，你们一直说想一起试试，却还没开始？是什么？",
+  "如果以后多了一点空闲时间，你最想和对方一起学点什么？",
+  "有没有什么小目标，想和对方一起慢慢完成？第一步打算怎么做？",
+  "往后翻到这一页的时候，你希望你们正在过什么样的日子？",
+  "有没有一个愿望，想和对方一起许？许完打算怎么一步步实现？"]}
+];
+function cpQueue(){
+  var q=[],max=0;
+  CP_QUESTIONS.forEach(function(c){max=Math.max(max,c.items.length)});
+  for(var i=0;i<max;i++)CP_QUESTIONS.forEach(function(c){
+    if(c.items[i])q.push({cat:c.cat,text:c.items[i]});
+  });
+  return q;
+}
+function cpAskHTML(q){
+  return '<div class="cp-ask"><b>'+esc(q.cat)+'</b>'+esc(q.text)+'</div>';
+}
+var CP_HINT_POOLS={
+ letterA:["把想说又没说出口的话，留在这半页。",
+  "想谢谢对方的一件小事，写下来。",
+  "最近一次让你心里一暖的瞬间，记在这里。",
+  "想对对方说的一句心里话，慢慢写。"],
+ letterB:["读完对方写的那半页，再写你的回应。",
+  "想一起试试的一件小事，记在这里。",
+  "对方让你笑出来的一次，记在这里。",
+  "留给以后一起翻看的一句话，写在这里。"],
+ inside:["只有我们懂的那个笑点是……",
+  "你一做这个小动作，我就知道……",
+  "我们之间的小暗号是……",
+  "每次你这样，我都忍不住笑……",
+  "有个小习惯，我们俩都有……",
+  "一说到这件事，我们就对视笑……",
+  "你最拿手的哄人招数是……",
+  "我最喜欢你顺手做的那件小事是……",
+  "我们不用说话就懂的是……",
+  "有个称呼，只有我们这样叫……"],
+ future:["等以后有空了，最想先和对方去哪里走走？",
+  "有没有一件事，想和对方一起慢慢学会？",
+  "如果多了一段空闲，想和对方一起怎么过？",
+  "往后翻到这一页时，希望你们正在做什么？",
+  "有没有一个小愿望，想和对方一起实现？",
+  "想给以后的你们留一句话，会说什么？"]
+};
+/* 爱情·情侣6张主题卡的贴纸簇(只用于卡面,照片页贴纸集不动);六卡簇互异、主贴纸互不重复 */
+var CP_CARD_CLUSTERS={
+ "cp-crush":[["cppin","#e86a92"],["cpchat2","#ff9fb2"],["cpmoonstar","#8a6fc9"]],
+ "cp-stars":[["cpmoonstar","#f6d98a"],["cppin","#ff9fb2"],["cppost","#7d9fc4"]],
+ "cp-laugh":[["cpchat2","#e07b39"],["cpticket","#f2a93b"],["cpcoffee","#b9975b"]],
+ "cp-daily":[["cpcoffee","#b9975b"],["cpchairs","#c9a35f"],["cppost","#e8a5c8"]],
+ "cp-cozy":[["cpchairs","#b5654a"],["cpcoffee","#a9744f"],["cpphones","#d94f3d"]],
+ "cp-slow":[["cppost","#5da97c"],["cpmoonstar","#8a6fc9"],["cpchairs","#7d9b76"]]
+};
+function cpHintAttrs(pool,idx){
+  return ' data-cp-pool="'+pool+'" data-cp-idx="'+idx+'"';
+}
+function cpLetterPageHTML(pageNo){
+  var lines='<div class="cp-lines" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>';
+  function col(title,pool){
+    return '<div class="cp-col"><div>'+
+      '<span class="cp-col-title f-wenkai" data-default="'+title+'">'+title+'</span></div>'+
+      '<div class="cp-hint cp-hint-line"'+cpHintAttrs(pool,0)+'>'+esc(CP_HINT_POOLS[pool][0])+'</div>'+
+      lines+'<div class="cp-signline">署名 <i></i></div></div>';
+  }
+  return '<div class="page gr-write cp-write cp-letter'+themeClass()+'">'+
+    sticker("cpchat2","#e86a92",46,"top:20px;right:22px;transform:rotate(8deg)")+
+    sticker("cppin","#f2a93b",34,"top:24px;right:78px;transform:rotate(-8deg)")+
+    '<h2 class="f-wenkai">写给对方的话</h2>'+
+    '<p class="gr-sub">一人一半，写给对方的话。栏目标题点进去就能改，写完签上名字。</p>'+
+    '<div class="gr-rule"></div>'+
+    '<div class="cp-cols">'+col("我写给你的","letterA")+col("你写给我的","letterB")+'</div>'+
+    '<div class="pnum">— '+pageNo+' —</div></div>';
+}
+function cpInsidePageHTML(pageNo){
+  var off={"cp-crush":0,"cp-stars":2,"cp-laugh":4,"cp-daily":1,"cp-cozy":3,"cp-slow":5}[currentTheme().id]||0;
+  var pool=CP_HINT_POOLS.inside,boxes="";
+  for(var i=0;i<6;i++){
+    var idx=(off+i)%pool.length;
+    boxes+='<div class="gr-box"><div class="gr-starter f-wenkai cp-hint-line"'+cpHintAttrs("inside",idx)+'>'+
+      esc(pool[idx])+'</div>'+
+      '<div class="gr-lines" aria-hidden="true"><i></i><i></i></div></div>';
+  }
+  return '<div class="page gr-write cp-write cp-inside'+themeClass()+'">'+
+    sticker("cpcoffee","#b9975b",46,"top:20px;right:22px;transform:rotate(8deg)")+
+    sticker("cpphones","#7db8dd",34,"top:24px;right:78px;transform:rotate(-8deg)")+
+    '<h2 class="f-wenkai">只有我们懂的小事</h2>'+
+    '<p class="gr-sub">顺着每一格的半句话往下写，写一件只有你们懂的小事。</p>'+
+    '<div class="gr-rule"></div><div class="gr-boxes">'+boxes+'</div>'+
+    '<div class="pnum">— '+pageNo+' —</div></div>';
+}
+function cpFuturePageHTML(pageNo){
+  var pool=CP_HINT_POOLS.future,blocks="";
+  for(var i=0;i<3;i++)
+    blocks+='<div class="cp-q"><p class="f-wenkai cp-hint-line"'+cpHintAttrs("future",i)+'>'+
+      esc(pool[i])+'</p><i aria-hidden="true"></i></div>';
+  var rows="";
+  for(var r=0;r<5;r++)
+    rows+='<div class="cp-todo-row"><span class="cp-check" aria-hidden="true"></span><i aria-hidden="true"></i></div>';
+  return '<div class="page gr-write cp-write cp-future'+themeClass()+'">'+
+    sticker("cppost","#c96f4a",46,"top:20px;right:22px;transform:rotate(8deg)")+
+    sticker("cpmoonstar","#8a6fc9",34,"top:24px;right:78px;transform:rotate(-8deg)")+
+    '<h2 class="f-wenkai">给未来的我们</h2>'+
+    '<p class="gr-sub">写给以后的你们，慢慢填，不用一次写完。</p>'+
+    '<div class="gr-rule"></div>'+blocks+
+    '<div class="cp-todo"><h3 class="f-wenkai">想一起做的事</h3>'+
+    '<div class="cp-todo-rows">'+rows+'</div></div>'+
+    '<div class="cp-dateline">日期 <i style="width:52px"></i> 年 <i style="width:34px"></i> 月 <i style="width:34px"></i> 日</div>'+
+    '<div class="pnum">— '+pageNo+' —</div></div>';
+}
+/* 那时和现在(证据门控):整图 contain 不裁主体,只写两张真实日期与相隔天数,不编关系进程 */
+function cpComparePageHTML(pageNo,pick){
+  var pa=photos[pick.a],pb=photos[pick.b];
+  var approx=pick.days>=550
+    ?"约 "+(Math.round(pick.days/365.25*10)/10).toString().replace(/\.0$/,"")+" 年"
+    :"约 "+Math.max(1,Math.round(pick.days/30.44))+" 个月";
+  function fig(p,idx){
+    return '<figure><div class="cp-ph"><img src="'+p.src+'" alt="" data-photo-idx="'+idx+'"></div>'+
+      '<figcaption>'+esc(fmtDate(p.date))+'</figcaption></figure>';
+  }
+  return '<div class="page gr-write cp-write cp-compare'+themeClass()+'">'+
+    sticker("heart",bdStickerColor("heart","#e86a92"),44,"top:20px;right:22px;transform:rotate(8deg)")+
+    '<h2 class="f-wenkai">那时和现在</h2>'+
+    '<p class="gr-sub">两张照片的日期来自照片本身，整图都在，谁也没被裁掉。</p>'+
+    '<div class="gr-rule"></div>'+
+    '<div class="cp-pair">'+fig(pa,pick.a)+fig(pb,pick.b)+'</div>'+
+    '<div class="cp-span">相隔 '+pick.days+' 天 · '+approx+'</div>'+
+    '<div class="cp-story f-wenkai">从那时到现在，中间的故事写在这里：<i aria-hidden="true"></i><i aria-hidden="true"></i></div>'+
     '<div class="pnum">— '+pageNo+' —</div></div>';
 }
 
@@ -6318,7 +6933,7 @@ function sizeLineHTML(actualAlbumBytes){
 }
 function updateSizeLines(actualAlbumBytes){
   var html=photos.length?sizeLineHTML(actualAlbumBytes):"";
-  ["sizeEstimate","sizeLineRed","sizeLineRed2","sizeLine"].forEach(function(id){
+  ["sizeEstimate","sizeLineRed","sizeLineRed2"].forEach(function(id){
     var el=$(id);if(el)el.innerHTML=html;
   });
 }
@@ -7252,9 +7867,9 @@ function moodForPhoto(p){
   var sc=(p&&p.scene)||"";
   if(sc==="吃饭")return "food";
   if(["生日","第一次","毕业典礼","婚礼","纪念日","贺寿宴","穿新衣服","穿学位服","吹蜡烛","切蛋糕","收礼物"].indexOf(sc)>=0)return "milestone";
-  if(["睡觉","出门","出门玩","旅行","风景","在路上","校园"].indexOf(sc)>=0)return "poetic";
+  if(["睡觉","出门","出门玩","旅行","风景","在路上","校园","散步","海边","晒太阳"].indexOf(sc)>=0)return "poetic";
   if(sc==="洗澡"||sc==="洗漱")return "elegant";
-  if(["全家福","合影","聚会","约会","串门","在家"].indexOf(sc)>=0)return "family";
+  if(["全家福","合影","聚会","约会","串门","在家","在家玩","婚纱照"].indexOf(sc)>=0)return "family";
   if(sc==="玩耍"||sc==="调皮捣蛋"||sc==="开心大笑")return "play";
   return "quiet";
 }
@@ -7513,6 +8128,22 @@ function sticker(kind,color,size,style){
     bdwishjar:'<rect x="17" y="5" width="14" height="6" rx="2.4" fill="#d9a066"/><path d="M15 13h18l2.6 5.4V38a6 6 0 0 1-6 6H18.4a6 6 0 0 1-6-6V18.4z" fill="#fffaf0" stroke="'+color+'" stroke-width="3" stroke-linejoin="round"/><path d="M24 21l2.5 5.4 5.9.7-4.4 4 1.2 5.8L24 34l-5.2 2.9L20 31.1l-4.4-4 5.9-.7z" fill="#ffc94d"/><circle cx="17.5" cy="24" r="1.6" fill="#ff9fb2"/><circle cx="31" cy="38" r="1.5" fill="#7db8dd"/><path d="M16.5 18v18" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round" opacity=".8"/>',
     bdslice:'<ellipse cx="24" cy="42.5" rx="17" ry="3.2" fill-opacity=".45"/><path d="M7 15l34 8-4 17H11z"/><path d="M8.6 23.4l31.2 7.4-.9 4-29.4-7z" fill="#ffffff" fill-opacity=".8"/><path d="M7 15l34 8-1 4.4-32-7.6z" fill="#fff3d6"/><circle cx="15" cy="13" r="4.4" fill="#d94f6a"/><path d="M15 9.4c.8-2.6 3-4.2 5.6-4.6" fill="none" stroke="#5da97c" stroke-width="2.2" stroke-linecap="round"/><circle cx="13.4" cy="11.4" r="1.4" fill="#ffffff" fill-opacity=".85"/>',
     bdpopper:'<path d="M14 44L26 24l10 6L24 46z"/><path d="M26 24l10 6-2.6 4.4-10-6z" fill="#ffffff" fill-opacity=".7"/><path d="M17.4 38.6l9.4 5.6" stroke="#ffffff" stroke-width="2.6" opacity=".6"/><g stroke="#f2a93b" stroke-width="3" stroke-linecap="round"><path d="M31 20L27 9M36 22l3-11M29 18L19 11"/></g><circle cx="25" cy="6" r="2.6" fill="#e86a92"/><circle cx="41" cy="8" r="2.4" fill="#7db8dd"/><circle cx="15" cy="9" r="2.2" fill="#6fc79a"/><path d="M37 14l1.4 3 3.2.4-2.4 2.2.7 3.1-2.9-1.6-2.8 1.6.6-3.1-2.4-2.2 3.2-.4z" fill="#ffc94d"/>',
+    wgrings:'<path fill-rule="evenodd" d="M7 29a11 11 0 1 0 22 0 11 11 0 1 0-22 0M11.2 29a6.8 6.8 0 1 0 13.6 0 6.8 6.8 0 1 0-13.6 0"/><path fill-rule="evenodd" fill-opacity=".78" d="M20 29a11 11 0 1 0 22 0 11 11 0 1 0-22 0M24.2 29a6.8 6.8 0 1 0 13.6 0 6.8 6.8 0 1 0-13.6 0"/><path d="M18 5l4.6 6.4L18 17.4l-4.6-6z" fill="#bfe3f5"/><path d="M13.4 11.4h9.2M18 5v12.4" stroke="#ffffff" stroke-width="1.8" opacity=".8"/><path d="M38 8c.7 3.4 1.9 4.9 5 5.6-3.1.7-4.3 2.2-5 5.6-.7-3.4-1.9-4.9-5-5.6 3.1-.7 4.3-2.2 5-5.6z" fill="#ffc94d"/>',
+    wgbouquet:'<ellipse cx="10" cy="22" rx="7" ry="4.4" transform="rotate(-32 10 22)" fill="#6fc79a"/><ellipse cx="38" cy="22" rx="7" ry="4.4" transform="rotate(32 38 22)" fill="#6fc79a"/><path d="M13 25h22l-6.4 19h-9.2z" fill="#f3e2c7"/><path d="M13 25h22l-1.8 5.4H14.8z" fill="#e8cfa8"/><circle cx="15" cy="17" r="7.5" fill="#ffb3c9"/><circle cx="33" cy="17" r="7.5" fill="#ffb3c9"/><circle cx="17.5" cy="24" r="6.5" fill="#fff3d6"/><circle cx="30.5" cy="24" r="6.5" fill-opacity=".8"/><circle cx="24" cy="12" r="8.5"/><circle cx="24" cy="12" r="3" fill="#fff3d6"/><circle cx="15" cy="17" r="2.4" fill="#ffffff" fill-opacity=".85"/><circle cx="33" cy="17" r="2.4" fill="#ffffff" fill-opacity=".85"/><path d="M24 34l-7-4v8zM24 34l7-4v8z" fill="#e86a92"/><circle cx="24" cy="34" r="2.6" fill="#d94f6a"/>',
+    wgringbox:'<rect x="10" y="6" width="28" height="17" rx="4" transform="rotate(-9 24 24)" fill-opacity=".5"/><rect x="13.5" y="9.5" width="21" height="10" rx="3" transform="rotate(-9 24 24)" fill="#fff3d6"/><path fill-rule="evenodd" fill="#e8c268" d="M17.4 19a6.6 6.6 0 1 0 13.2 0 6.6 6.6 0 1 0-13.2 0M19.8 19a4.2 4.2 0 1 0 8.4 0 4.2 4.2 0 1 0-8.4 0"/><path d="M24 6.5l3.8 4.6L24 15.4l-3.8-4.3z" fill="#bfe3f5"/><rect x="8" y="28" width="32" height="15" rx="3.5"/><rect x="8" y="33.5" width="32" height="3" fill="#ffffff" fill-opacity=".55"/><ellipse cx="24" cy="28.5" rx="13" ry="4.6" fill="#fff8ee"/><path d="M24 41.6c-3.4-2.7-4.7-4.5-3.8-6.6.7-1.6 2.8-1.8 3.8-.4 1-1.4 3.1-1.2 3.8.4.9 2.1-.4 3.9-3.8 6.6z" fill="#ffffff"/>',
+    wgpetals:'<path d="M24 5c5.4 7.4 5.4 16.4 0 23-5.4-6.6-5.4-15.6 0-23z" transform="rotate(-34 24 34)" fill="#ffb3c9"/><path d="M24 5c5.4 7.4 5.4 16.4 0 23-5.4-6.6-5.4-15.6 0-23z" transform="rotate(34 24 34)" fill-opacity=".75"/><path d="M24 5c5.4 7.4 5.4 16.4 0 23-5.4-6.6-5.4-15.6 0-23z"/><path d="M24 10v13" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" opacity=".7"/><circle cx="10" cy="38" r="2.2" fill="#ffc94d"/><circle cx="38" cy="38" r="2.2" fill="#ffc94d"/><circle cx="24" cy="41" r="2.4"/>',
+    wgbow:'<path d="M22 26L14 43l6.4-3 3 4.6L25 28z" fill-opacity=".8"/><path d="M26 26l8 17-6.4-3-3 4.6L23 28z" fill-opacity=".8"/><path d="M23 20C15 7 3.6 9.4 5.4 18.4 6.8 25.4 15.6 26.4 23 22.4z"/><path d="M25 20c8-13 19.4-10.6 17.6-1.6C41.2 25.4 32.4 26.4 25 22.4z"/><ellipse cx="14" cy="16.5" rx="5" ry="3" transform="rotate(-24 14 16.5)" fill="#ffffff" fill-opacity=".35"/><ellipse cx="34" cy="16.5" rx="5" ry="3" transform="rotate(24 34 16.5)" fill="#ffffff" fill-opacity=".35"/><rect x="20.4" y="16.6" width="7.2" height="9" rx="3.4"/><path d="M24 18.4v5.2" stroke="#ffffff" stroke-width="2" stroke-linecap="round" opacity=".65"/>',
+    wginvite:'<rect x="6" y="11" width="36" height="27" rx="3.5" fill="#fffaf0" stroke="'+color+'" stroke-width="3"/><path d="M8 13.5L24 26l16-12.5" fill="none" stroke="'+color+'" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round"/><path d="M8 36l11-8.4M40 36L29 27.6" stroke="'+color+'" stroke-width="2.2" opacity=".45" stroke-linecap="round"/><circle cx="24" cy="26.5" r="5.6"/><path d="M24 29.8c-2.9-2.3-4-3.9-3.2-5.7.6-1.4 2.4-1.5 3.2-.3.8-1.2 2.6-1.1 3.2.3.8 1.8-.3 3.4-3.2 5.7z" fill="#ffffff"/><circle cx="11.5" cy="32.5" r="1.7" fill="#ffc94d"/><circle cx="36.5" cy="32.5" r="1.7" fill="#ffc94d"/>',
+    wgheartlock:'<path d="M16.5 15V11a7.5 7.5 0 0 1 15 0v4" fill="none" stroke="'+color+'" stroke-width="4.4" stroke-linecap="round"/><path d="M24 43S6 30.5 6 18.5C6 11.8 11 7.5 16.4 7.5c3.2 0 6 1.7 7.6 4.2 1.6-2.5 4.4-4.2 7.6-4.2C37 7.5 42 11.8 42 18.5 42 30.5 24 43 24 43z"/><ellipse cx="15.5" cy="16" rx="4.6" ry="2.8" transform="rotate(-28 15.5 16)" fill="#ffffff" fill-opacity=".4"/><circle cx="24" cy="23.4" r="3.4" fill="#ffffff"/><rect x="22.6" y="25.4" width="2.8" height="6" rx="1.4" fill="#ffffff"/>',
+    wgxi:'<rect x="6.5" y="6.5" width="35" height="35" rx="7.5"/><rect x="10.5" y="10.5" width="27" height="27" rx="5" fill="none" stroke="#fff3d6" stroke-width="1.8" opacity=".85"/><text x="24" y="32.6" text-anchor="middle" font-size="21" font-weight="700" fill="#fff8ee" font-family="\'Songti SC\',\'STSong\',\'SimSun\',serif">喜</text>',
+    cpcoffee:'<path d="M5 20h17v11a8 8 0 0 1-8 8h-1a8 8 0 0 1-8-8z"/><path d="M5 23H3.4A4.6 4.6 0 0 0 3.4 32.2H5" fill="none" stroke="'+color+'" stroke-width="3.2"/><path d="M26 24h17v9a7 7 0 0 1-7 7h-3a7 7 0 0 1-7-7z" fill-opacity=".72"/><path d="M43 27h1.6a4.2 4.2 0 0 1 0 8.4H43" fill="none" stroke="'+color+'" stroke-width="3.2" opacity=".72"/><path d="M24 17.6c-3.8-3-5-5-4-7.4.8-1.8 3.2-2 4-.4.8-1.6 3.2-1.4 4 .4 1 2.4-.2 4.4-4 7.4z" fill="#e86a92"/><path d="M11 15c0-2.6 2.4-2.6 2.4-5.2M34.6 19c0-2.6 2.4-2.6 2.4-5.2" fill="none" stroke="'+color+'" stroke-width="2.8" stroke-linecap="round" opacity=".65"/>',
+    cpphones:'<circle cx="14" cy="17" r="8.6"/><path d="M17.5 23.5L20 38a3.4 3.4 0 0 1-6.6 1.6L11 27z"/><circle cx="34" cy="17" r="8.6" fill-opacity=".72"/><path d="M30.5 23.5L28 38a3.4 3.4 0 0 0 6.6 1.6L37 27z" fill-opacity=".72"/><circle cx="14" cy="17" r="3.4" fill="#ffffff" fill-opacity=".85"/><circle cx="34" cy="17" r="3.4" fill="#ffffff" fill-opacity=".85"/><path d="M24 44.6c-3.2-2.5-4.2-4.2-3.4-6.2.7-1.5 2.7-1.7 3.4-.4.7-1.3 2.7-1.1 3.4.4.8 2-.2 3.7-3.4 6.2z" fill="#e86a92"/>',
+    cpticket:'<path d="M6 14h36v7a5 5 0 0 0 0 10v7H6v-7a5 5 0 0 0 0-10z"/><path d="M32 16v4M32 23v4M32 30v4" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round" opacity=".85"/><path d="M19 31.6c-5.4-4.3-7.4-7.1-5.9-10.4 1.2-2.5 4.6-2.9 5.9-.7 1.3-2.2 4.7-1.8 5.9.7 1.5 3.3-.5 6.1-5.9 10.4z" fill="#ffffff"/><circle cx="37" cy="26" r="2.6" fill="#ffffff" fill-opacity=".9"/>',
+    cppost:'<rect x="4" y="11" width="40" height="27" rx="3" fill="#fff8ee" stroke="'+color+'" stroke-width="3"/><rect x="33" y="15" width="8" height="9.5" rx="1.6"/><path d="M37 22.6c-2.2-1.8-3-3-2.4-4.4.5-1.1 2-1.2 2.4-.3.4-.9 1.9-.8 2.4.3.6 1.4-.2 2.6-2.4 4.4z" fill="#ffffff"/><path d="M8 18c2.4-2 4.8-2 7.2 0s4.8 2 7.2 0M8 23.4c2.4-2 4.8-2 7.2 0s4.8 2 7.2 0" fill="none" stroke="'+color+'" stroke-width="2.4" stroke-linecap="round" opacity=".6"/><path d="M9 31h13M9 35h9" stroke="'+color+'" stroke-width="2.4" stroke-linecap="round" opacity=".55"/><path d="M31 35.8c-3-2.4-4.1-4-3.3-5.9.7-1.4 2.6-1.6 3.3-.4.7-1.2 2.6-1 3.3.4.8 1.9-.3 3.5-3.3 5.9z" fill="#e86a92"/>',
+    cpmoonstar:'<path d="M35 33A16.5 16.5 0 1 1 17 7a13 13 0 0 0 18 26z"/><path d="M37 6l1.7 4.6L43.5 12l-4.8 1.4L37 18l-1.7-4.6L30.5 12l4.8-1.4z" fill="#ffc94d"/><path d="M40 36.6c-2.8-2.2-3.8-3.7-3-5.5.6-1.3 2.4-1.5 3-.4.6-1.1 2.4-.9 3 .4.8 1.8-.2 3.3-3 5.5z" fill="#e86a92"/><circle cx="12" cy="38" r="2" fill="#ffc94d"/>',
+    cpchairs:'<g><rect x="6" y="12" width="13" height="15" rx="3"/><rect x="6" y="27" width="15" height="4.4" rx="2.2"/><rect x="8" y="31.4" width="3.4" height="11" rx="1.7"/><rect x="16.6" y="31.4" width="3.4" height="11" rx="1.7"/></g><g fill-opacity=".72"><rect x="29" y="12" width="13" height="15" rx="3"/><rect x="27" y="27" width="15" height="4.4" rx="2.2"/><rect x="28" y="31.4" width="3.4" height="11" rx="1.7"/><rect x="36.6" y="31.4" width="3.4" height="11" rx="1.7"/></g><path d="M24 11.4c-3.4-2.7-4.5-4.5-3.6-6.6.7-1.6 2.9-1.8 3.6-.4.7-1.4 2.9-1.2 3.6.4.9 2.1-.2 3.9-3.6 6.6z" fill="#e86a92"/>',
+    cpchat2:'<path d="M10 5h20a6 6 0 0 1 6 6v10a6 6 0 0 1-6 6H17l-8 7v-7H10a6 6 0 0 1-6-6V11a6 6 0 0 1 6-6z"/><path d="M22 23h15a5.5 5.5 0 0 1 5.5 5.5v7a5.5 5.5 0 0 1-5.5 5.5h-1.5v6.5l-7.5-6.5h-6a5.5 5.5 0 0 1-5.5-5.5v-7A5.5 5.5 0 0 1 22 23z" fill-opacity=".66"/><circle cx="13.5" cy="16" r="2.3" fill="#ffffff"/><circle cx="20" cy="16" r="2.3" fill="#ffffff"/><circle cx="26.5" cy="16" r="2.3" fill="#ffffff"/><path d="M29.5 38.2c-2.9-2.3-3.9-3.8-3.2-5.6.6-1.3 2.5-1.5 3.2-.4.7-1.1 2.6-.9 3.2.4.7 1.8-.3 3.3-3.2 5.6z" fill="#ffffff"/>',
+    cppin:'<path d="M24 45S9 32.6 9 19.6A15 15 0 0 1 39 19.6C39 32.6 24 45 24 45z"/><path d="M24 28.6c-5.6-4.5-7.7-7.4-6.1-10.8 1.2-2.6 4.8-3 6.1-.8 1.3-2.2 4.9-1.8 6.1.8 1.6 3.4-.5 6.3-6.1 10.8z" fill="#ffffff"/><ellipse cx="17" cy="13.5" rx="4" ry="2.4" transform="rotate(-30 17 13.5)" fill="#ffffff" fill-opacity=".45"/>',
   };
   var inner=paths[kind]||paths.star;
    
@@ -7895,7 +8526,10 @@ function setBar(text){
   $("barInfo").textContent=text;
   var mb=$("makeBtn");
   mb.disabled=analyzing||importing||photos.length===0||recognitionBlocked;
-  mb.textContent=dupReview?"选好了，下一步 →":(albumStep==="people"?"下一步 →":albumStep==="order"?"下一步：成品展示 →":albumStep==="book"?"下一步：输出设置 →":albumStep==="output"?"下载相册文件":"生成相册");
+  mb.textContent=dupReview?"选好了，下一步 →":(albumStep==="people"
+    ?((photos.length&&persons.length&&typeof unconfirmedPeopleCount==="function")
+      ?(unconfirmedPeopleCount()>0?"还差 "+unconfirmedPeopleCount()+" 组没确认":"都确认好了，下一步 →")
+      :"生成相册"):albumStep==="order"?"下一步：成品展示 →":albumStep==="book"?"下一步：输出设置 →":albumStep==="output"?"选好了，下载相册文件":"生成相册");
   if(typeof updateSizeLines==="function")updateSizeLines();
   var b=$("bar");if(b)b.classList.toggle("show",photos.length>0);
 }
@@ -9436,6 +10070,10 @@ function detectObjectsInBackground(){
   });
   chain.then(function(){
     objDetecting=false;updateObjLine();
+    if(gen===objGen){
+      photos.forEach(function(p,i){if(!p.sceneManual){try{guessScene(p,i)}catch(e){}}});
+      if(albumStep==="order"&&$("secOrder").style.display==="block")renderOrder();
+    }
     if(gen===objGen&&$("book").style.display==="block"&&!downloaded)
       setBar(gamesEnabled()?"认物也完成了：再点一次「生成相册」，宝宝游戏会加上学小猫叫、指一指苹果、数一数这类按照片内容出的题":"认物也完成了：再点一次「生成相册」，文案会用上认出的东西");
   });
@@ -9656,6 +10294,7 @@ function colorStats(p){
     var ctx=c.getContext("2d");ctx.drawImage(p.img,0,0,96,96);
     var d=ctx.getImageData(0,0,96,96).data;
     var green=0,sky=0,pink=0,blue=0,warm=0,white=0,sat=0,bright=0,n=96*96;
+    var dark=0,red=0,botBlue=0,botGreen=0;
     for(var i=0;i<d.length;i+=4){
       var r=d[i],g=d[i+1],b=d[i+2],y=Math.floor(i/4/96);
       var mx=Math.max(r,g,b),mn=Math.min(r,g,b);
@@ -9665,59 +10304,173 @@ function colorStats(p){
       if(b>r+22&&b>g+8&&b>105)blue++;
       if(r>b+42&&r>g+12&&r>120)warm++;
       if(r>205&&g>205&&b>200&&mx-mn<28)white++;
+      if(mx<72)dark++;
+      if(r>140&&r>g+52&&r>b+52)red++;
+      if(y>=64&&b>r+16&&b>g+4&&b>96)botBlue++;
+      if(y>=64&&g>r+12&&g>b+8)botGreen++;
       sat+=mx? (mx-mn)/mx:0;
       bright+=(r+g+b)/3;
     }
-    return{green:green/n,sky:sky/(n/3),pink:pink/n,blue:blue/n,warm:warm/n,white:white/n,sat:sat/n,bright:bright/n};
+    return{green:green/n,sky:sky/(n/3),pink:pink/n,blue:blue/n,warm:warm/n,white:white/n,sat:sat/n,bright:bright/n,
+      dark:dark/n,red:red/n,botBlue:botBlue/(n/3),botGreen:botGreen/(n/3)};
   }catch(e){return null}
 }
+/* 场景识别：先按创作方向备好一组能概括这个方向的场景预设（LINE_PACKS.scenes），
+   再拿这张照片的证据给每个预设打分——认出的东西、几个人、笑没笑、
+   绿地蓝天还是暖黄室内、日期是不是周末——分最高的那个就是这张的场景。
+   「日常」只有实在没证据时才兜底，不再图省事全写日常。 */
 function guessScene(p,idx){
   if(p.sceneManual){p.sceneInferred=false;p.sceneConf="high";if(p.img&&!p.stats)p.stats=colorStats(p);return p.scene}
   var st=p.img?colorStats(p):null;
   p.stats=st;
-  var faces=(p.faces||[]).filter(function(f){return !f.ignored&&!f.tiny}).length;
-  var clsSet={};
-  (p.objects||[]).forEach(function(o){if(o.score>=0.55)clsSet[o.cls]=1});
-  function has(list){return list.some(function(c){return clsSet[c]})}
-   
-  p.scene="日常";p.sceneConf="low";
   var line=currentLine(),scenes=line.scenes;
-  function sceneOr(name){
-    if(scenes.indexOf(name)>=0)return name;
-    if(name==="出门"&&scenes.indexOf("出门玩")>=0)return "出门玩";
-    if(name==="生日"&&scenes.indexOf("切蛋糕")>=0)return "切蛋糕";
-    return "日常";
+  var scores={},why={};
+  var ALIAS={"出门":["出门","出门玩","散步"],"出门玩":["出门玩","出门","散步"],
+    "合影":["合影","全家福"],"全家福":["全家福","合影"],
+    "玩耍":["玩耍","在家玩","出门玩"],"在家玩":["在家玩","玩耍","在家"],
+    "在家":["在家","在家玩","日常"],"聚会":["聚会","串门","合影"],
+    "生日":["生日","切蛋糕","贺寿宴","婚礼","纪念日"],
+    "切蛋糕":["切蛋糕","生日","贺寿宴","婚礼"],
+    "旅行":["旅行","在路上","海边","出门"],"在路上":["在路上","旅行","出门"],
+    "风景":["风景","海边","出门","出门玩"],"海边":["海边","风景","出门玩","出门"],
+    "校园":["校园","出门"],"约会":["约会","散步","出门","在家"],
+    "散步":["散步","出门","出门玩"],"纪念日":["纪念日","生日","约会"],
+    "婚礼":["婚礼","婚纱照","纪念日"],"婚纱照":["婚纱照","婚礼"],
+    "吃饭":["吃饭","聚会"],"睡觉":["睡觉","住宿"],"住宿":["住宿","睡觉","在家"],
+    "购物":["购物","出门"],"工作":["工作","在家"],"串门":["串门","聚会","全家福"],
+    "晒太阳":["晒太阳","出门","玩耍"],"开心大笑":["开心大笑"],
+    "洗漱":["洗漱","洗澡"],"洗澡":["洗澡","洗漱"],"日常":["日常"]};
+  function add(name,pts,reason){
+    var list=ALIAS[name]||[name];
+    for(var i=0;i<list.length;i++){
+      if(scenes.indexOf(list[i])>=0){
+        var v=pts*(i===0?1:0.82);
+        if(v>(scores[list[i]]||0)){scores[list[i]]=v;if(reason)why[list[i]]=reason}
+        return;
+      }
+    }
   }
-  var faceList=(p.faces||[]).filter(function(f){return !f.ignored&&!f.tiny});
-  var smileMax=0;
-  faceList.forEach(function(f){
-    try{smileMax=Math.max(smileMax,smileRatio(p,f))}catch(e){}
+  /* 认出的东西：最硬的证据 */
+  var OBJ_SCENE={
+    "cake":[["切蛋糕",96,"认出了蛋糕"],["生日",88,"认出了蛋糕"]],
+    "dining table":[["吃饭",62,"认出了餐桌"]],
+    "bowl":[["吃饭",66,"认出了碗"]],"cup":[["吃饭",58,"认出了杯子"]],
+    "bottle":[["吃饭",52,"认出了奶瓶/瓶子"]],"fork":[["吃饭",60,"认出了餐具"]],
+    "knife":[["吃饭",48,"认出了餐具"]],"spoon":[["吃饭",60,"认出了勺子"]],
+    "apple":[["吃饭",56,"认出了苹果"]],"banana":[["吃饭",56,"认出了香蕉"]],
+    "orange":[["吃饭",56,"认出了橙子"]],"pizza":[["吃饭",66,"认出了吃的"]],
+    "donut":[["吃饭",60,"认出了吃的"]],"carrot":[["吃饭",52,"认出了吃的"]],
+    "sandwich":[["吃饭",62,"认出了吃的"]],"hot dog":[["吃饭",62,"认出了吃的"]],
+    "wine glass":[["敬酒",72,"认出了酒杯"],["聚会",56,"认出了酒杯"],["吃饭",44,"认出了酒杯"]],
+    "refrigerator":[["吃饭",44,"像在厨房"]],"oven":[["吃饭",48,"像在厨房"]],
+    "microwave":[["吃饭",44,"像在厨房"]],"toaster":[["吃饭",44,"像在厨房"]],
+    "toothbrush":[["洗漱",92,"认出了牙刷"]],"sink":[["洗漱",78,"认出了洗手池"]],
+    "toilet":[["洗漱",72,"像在卫生间"]],
+    "bed":[["睡觉",78,"认出了床"],["住宿",62,"认出了床"]],
+    "couch":[["在家",52,"认出了沙发"],["在家玩",44,"认出了沙发"]],
+    "tv":[["在家",48,"认出了电视"],["在家玩",40,"认出了电视"]],
+    "chair":[["在家",30,"像在屋里"]],"book":[["在家",38,"认出了书"],["校园",38,"认出了书"]],
+    "laptop":[["工作",52,"认出了电脑"],["在家",40,"认出了电脑"]],
+    "cell phone":[["日常",22,"认出了手机"]],"clock":[["在家",26,"像在屋里"]],
+    "potted plant":[["在家",30,"认出了盆栽"],["出门",26,"有绿植"]],
+    "vase":[["在家",30,"像在屋里"]],
+    "suitcase":[["在路上",84,"认出了行李箱"],["旅行",76,"认出了行李箱"]],
+    "backpack":[["在路上",58,"认出了背包"],["校园",52,"认出了背包"],["出门",48,"认出了背包"]],
+    "handbag":[["购物",52,"认出了包"],["出门",44,"认出了包"]],
+    "umbrella":[["出门",64,"认出了伞"]],
+    "car":[["出门",62,"认出了车"],["在路上",58,"认出了车"]],
+    "bus":[["在路上",68,"认出了车"]],"train":[["在路上",72,"认出了火车"]],
+    "airplane":[["在路上",76,"认出了飞机"],["旅行",68,"认出了飞机"]],
+    "boat":[["海边",66,"认出了船"],["在路上",58,"认出了船"]],
+    "bicycle":[["出门",58,"认出了自行车"],["散步",50,"认出了自行车"]],
+    "motorcycle":[["出门",56,"认出了车"]],
+    "traffic light":[["出门",56,"像在街上"]],"stop sign":[["出门",52,"像在街上"]],
+    "fire hydrant":[["出门",48,"像在街上"]],"parking meter":[["出门",48,"像在街上"]],
+    "sports ball":[["玩耍",70,"认出了球"],["出门玩",62,"认出了球"]],
+    "kite":[["出门玩",74,"认出了风筝"]],"frisbee":[["出门玩",68,"认出了飞盘"]],
+    "skateboard":[["出门玩",66,"认出了滑板"]],"surfboard":[["海边",72,"认出了冲浪板"]],
+    "tennis racket":[["出门玩",62,"像在运动"]],"baseball bat":[["出门玩",58,"像在运动"]],
+    "teddy bear":[["玩耍",64,"认出了玩具熊"],["在家玩",56,"认出了玩具熊"]],
+    "cat":[["玩耍",52,"认出了小猫"],["晒太阳",40,"认出了小猫"]],
+    "dog":[["玩耍",52,"认出了小狗"],["出门",44,"认出了小狗"]],
+    "bird":[["出门玩",44,"认出了小鸟"]],"horse":[["出门玩",50,"认出了马"]],
+    "elephant":[["出门玩",54,"像在动物园"]],"giraffe":[["出门玩",54,"像在动物园"]],
+    "zebra":[["出门玩",50,"像在动物园"]],"bear":[["出门玩",46,"像在动物园"]],
+    "tie":[["婚礼",48,"穿得正式"],["毕业典礼",44,"穿得正式"],["工作",40,"穿得正式"]]
+  };
+  (p.objects||[]).forEach(function(o){
+    if(o.score<0.35||!OBJ_SCENE[o.cls])return;
+    OBJ_SCENE[o.cls].forEach(function(t){
+      add(t[0],t[1]*(0.55+0.45*o.score),t[2]);
+    });
   });
-  if(clsSet.cake){p.scene=sceneOr(currentAudience==="longevity"?"贺寿宴":
-    currentAudience==="weddingday"?"婚礼":currentAudience==="wedding"?"纪念日":"生日");p.sceneConf="high"}
-  else if(has(["toothbrush","sink"])&&scenes.indexOf("洗漱")>=0){
-    p.scene="洗漱";p.sceneConf="high";
+  /* 人：几个、和谁、笑没笑 */
+  var faceList=(p.faces||[]).filter(function(f){return !f.ignored&&!f.tiny});
+  var faces=faceList.length;
+  var roles=p.people?Array.from(p.people):[];
+  if(faces>=5)add(line.groupScene,84,"好几个人都在");
+  else if(faces===4)add(line.groupScene,72,"四个人同框");
+  else if(faces===3){add("聚会",50,"三个人同框");add(line.groupScene,44,"三个人同框")}
+  else if(faces===2){
+    if(currentAudience==="couple")add("约会",42,"就你们两个人");
+    if(currentAudience==="weddingday")add("婚纱照",40,"两个人同框");
   }
-  else if(has(["bowl","cup","bottle","apple","banana","orange","donut","pizza"])){
-    p.scene=sceneOr("吃饭");p.sceneConf="high";
+  if(roles.length>=3)add("聚会",54,"家里人聚在一起");
+  if(roles.indexOf("爷爷")>=0&&roles.indexOf("奶奶")>=0){
+    add("串门",52,"爷爷奶奶都在");add("全家福",46,"爷爷奶奶都在");
   }
-  else if(faces>=4){p.scene=line.groupScene;p.sceneConf="high"}
-  else if(has(["suitcase","backpack"])&&scenes.indexOf("在路上")>=0){
-    p.scene="在路上";p.sceneConf="mid";
+  if(roles.indexOf("朋友")>=0||roles.indexOf("同学")>=0)add("聚会",46,"有朋友在");
+  var smileMax=0;
+  faceList.forEach(function(f){try{smileMax=Math.max(smileMax,smileRatio(p,f))}catch(e){}});
+  if(smileMax>=1.45)add("开心大笑",72,"笑得特别开心");
+  else if(smileMax>=1.36)add("开心大笑",54,"笑得很开心");
+  else if(smileMax>=1.28)add("开心大笑",32,"带着笑");
+  /* 环境颜色：外面还是屋里 */
+  if(st){
+    var outdoor=(st.green>0.14&&st.sky>0.10)||st.green>0.26||st.botGreen>0.34;
+    if(outdoor){
+      add(currentAudience==="travel"?"风景":"出门",76,"绿地蓝天，像在外面");
+      add("出门玩",64,"绿地蓝天，像在外面");
+      if(currentAudience==="graduation")add("校园",58,"绿地蓝天，像在校园");
+      if(currentAudience==="couple")add("散步",56,"绿地蓝天，像在外面");
+    }else if(st.green>0.09&&st.sky>0.06){
+      add("出门",52,"有点绿、有点天，像在外面");
+    }
+    if(st.botBlue>0.30){add("海边",72,"下面一大片蓝，像是水边");add("风景",58,"下面一大片蓝，像是水边")}
+    else if(st.blue>0.20&&st.bright>140)add("风景",44,"蓝得很开阔");
+    var indoor=st.green<0.06&&st.sky<0.05;
+    if(indoor&&st.warm>0.16){add("在家",50,"暖黄的屋里光");add("在家玩",44,"暖黄的屋里光");add("吃饭",30,"暖黄的屋里光")}
+    else if(indoor){add("在家",38,"像在屋里");add("在家玩",34,"像在屋里")}
+    if(st.dark>0.34&&st.warm>0.10){add("睡觉",46,"光线暗暗的");add("纪念日",34,"光线暗暗的，像烛光")}
+    if(st.white>0.34&&st.bright>185){add("洗澡",40,"白白亮亮，像浴室");add("洗漱",36,"白白亮亮，像浴室");
+      if(currentAudience==="weddingday")add("婚纱照",44,"白白亮亮，像婚纱")}
+    if(st.red>0.14){add("生日",44,"红红火火的");add("婚礼",44,"红红火火的");add("贺寿宴",44,"红红火火的")}
+    if(st.pink>0.16)add("生日",34,"粉粉的，像在庆祝");
+    if(st.bright>182&&st.sat>0.30){add("出门玩",40,"亮堂堂的");add("晒太阳",42,"亮堂堂的，像在晒太阳")}
+    if(!faces&&outdoor)add("风景",82,"绿地蓝天，像在外面");
+    if(!faces&&!outdoor&&st.sat>0.34)add("吃饭",36,"颜色鲜亮，像吃的特写");
   }
-  else if(st&&((st.green>0.16&&st.sky>0.12)||st.green>0.28)){
-    p.scene=sceneOr(currentAudience==="travel"?"风景":"出门");p.sceneConf="high"}
-  else if(smileMax>=1.40&&scenes.indexOf("开心大笑")>=0){
-    p.scene="开心大笑";p.sceneConf="mid";
+  /* 日期：周末更像出门/聚会 */
+  if(p.date){
+    var dow=new Date(p.date+"T12:00:00").getDay();
+    if(dow===0||dow===6){add("出门",30,"周末拍的");add("聚会",28,"周末拍的");add("串门",26,"周末拍的")}
   }
-  else if(clsSet.bed&&scenes.indexOf("睡觉")>=0){p.scene="睡觉";p.sceneConf="mid"}
-  else if(has(["sports ball","kite","frisbee","teddy bear","cat","dog"])&&scenes.indexOf("玩耍")>=0){
-    p.scene="玩耍";p.sceneConf="mid"}
-  else if(clsSet.umbrella){p.scene=sceneOr("出门");p.sceneConf="mid"}
-  else if(has(["couch","tv","chair"])&&scenes.indexOf("在家")>=0){
-    p.scene="在家";p.sceneConf="low";
-  }
-  else if(st&&st.green>0.12&&st.sky>0.08){p.scene=sceneOr("出门");p.sceneConf="mid"}
+  add("日常",18,"");
+  /* 弱证据时别连着猜同一个，日常更不能连排 */
+  var prior={};
+  if(typeof photos!=="undefined"&&idx!=null)
+    for(var i=0;i<Math.min(idx,photos.length);i++)
+      if(photos[i]&&photos[i].scene)prior[photos[i].scene]=(prior[photos[i].scene]||0)+1;
+  var best="日常",bestScore=-1;
+  scenes.forEach(function(sc){
+    var v=scores[sc]||0;
+    if(v<62)v-=Math.min(14,(prior[sc]||0)*3);
+    if(sc==="日常"&&(prior["日常"]||0)>=3)v-=12;
+    if(v>bestScore){bestScore=v;best=sc}
+  });
+  p.scene=best;
+  p.sceneWhy=why[best]||"";
+  p.sceneConf=bestScore>=68?"high":bestScore>=36?"mid":"low";
   p.sceneInferred=true;
   return p.scene;
 }
@@ -10278,11 +11031,11 @@ async function analyze(autoMake){
     var dupLater=pendingDupGroups().length;
     setBar(inOrder
       ?(photos.length+" 张照片认完了，新照片已按拍摄日期排进来"+
-        (pendingN?"；有 "+pendingN+" 组新人，回上一步确认叫法，不确认也能生成":"；继续排顺序，好了点「生成相册」"))
-      :(photos.length+" 张照片看完了，分出 "+persons.length+" 个人"+
-        (pendingN?"，"+pendingN+" 组等你确认谁是谁":"")+
+        (pendingN?"；有 "+pendingN+" 组新人，回上一步一组一组确认叫法":"；继续排顺序，好了点「生成相册」"))
+      :(photos.length+" 张照片看完了，分出 "+persons.length+" 个人。一组一组点确认谁是谁"+
+        (pendingN?"，"+pendingN+" 组等你确认":"")+
         (pendFaceN?"，还有 "+pendFaceN+" 张脸一起在下面确认":"")+
-        (dupLater?"。确认完点右上角「按推荐进入下一步」，先挑重复照片":"。确认完点右上角「按推荐进入下一步」，去排照片顺序和场景")));
+        "，都确认完才能进入下一步"));
     var silentFaces=silentSuspectFaceCount();
     if(silentFaces)try{console.info("[album] 太小/太糊的脸静默忽略 "+silentFaces+
       " 张，界面不提示；静默排除的照片累计 "+silentExcludedPhotos+" 张")}catch(e){}
@@ -10582,7 +11335,7 @@ function reportHTML(){
     html+="<b>这次没分出组</b>，点「重试分组」再跑一遍，或加几张正脸清楚的照片。";
   else if(failedIdx.length)
     html+="有 <b>"+failedIdx.length+" 张</b>没认出来，其余已分好；点「重试分组」可以补上。";
-  html+="<br><b>确认谁是谁</b>：点一下每张脸旁边是谁就行，都不是就自己输入称呼；确认完点右上角「按推荐进入下一步」。";
+  html+="<br><b>确认谁是谁</b>：一组一组点，点一下每组是谁就行，都不是就自己输入称呼；每一组都确认完，才能进入下一步——这一步认错了，后面文案里的人物关系就全错了。";
   return '<div class="report">'+html+'</div>';
 }
 function pendingReason(e){
@@ -10654,7 +11407,11 @@ function renderPeople(anchor){
       :"";
     html+='<div class="person" data-anchor="per:'+(per.memberUids[0]||per.id)+'"><img class="faceimg" src="'+per.crop+'" alt="分析到的人物"><div>'+
       '<h3>'+head+'</h3>'+
-      '<div class="sub">出现在 '+per.count+' 张照片里'+(per.guessLabel?" · "+esc(per.guessLabel):"")+'</div>'+
+      '<div class="sub">出现在 '+per.count+' 张照片里'+(function(){
+        var hint=per.confirmed?"":roleOrderHint(per);
+        if(hint)return " · "+esc(hint);
+        return per.guessLabel?" · "+esc(per.guessLabel):"";
+      })()+'</div>'+
       '<div class="chips">'+chips+'</div>'+'<div class="custom-role"><input data-custom-input="'+per.id+'" maxlength="8" placeholder="如都不是，请自行输入称呼" aria-label="如都不是，请自行输入称呼">'+'<button type="button" data-custom-btn="'+per.id+'">用这个称呼</button></div>'+mergeHtml+splitHtml+'</div></div>';
   });
   if(!persons.length)html+='<p class="note">还没有分出组。点上面「重试分组」再跑一遍，或加几张正脸清楚的照片；我不会编造人物。</p>';
@@ -10662,7 +11419,17 @@ function renderPeople(anchor){
      头像旁边直接给人物待选框，点一下就归好；都不是就自己输入称呼。 */
   var pend=pendingFaces();
   pend.forEach(function(e){
-    var candChips=persons.map(function(o){
+    /* 候选人按和这张脸的相似度排，最像的在最前 */
+    var candChips=persons.slice().sort(function(a,b){
+      function simTo(o){
+        var s=0,n=0;
+        (o.members||[]).forEach(function(m){
+          s+=faceSimilarity(m.face.embedding,e.face.embedding);n++;
+        });
+        return n?s/n:0;
+      }
+      return simTo(b)-simTo(a);
+    }).map(function(o){
       return '<button type="button" class="chip" data-pend-assign-btn="'+e.face.uid+':'+o.id+'">是'+esc(personLabel(o))+'</button>';
     }).join("");
     html+='<div class="person" data-anchor="face:'+e.face.uid+'"><img class="faceimg" src="'+cropFace(photos[e.photo],e.face.box)+'" alt="要确认是谁的脸"><div>'+
@@ -10675,9 +11442,21 @@ function renderPeople(anchor){
       '<button type="button" data-pend-custom-btn="'+e.face.uid+'">用这个称呼</button></div>'+
       '</div></div>';
   });
-  html+='<div class="step-nav"><p>点完每组是谁，就点下一步挑重复照片。</p>'+
+  var unconfN=persons.filter(function(x){return !x.confirmed}).length+pend.length;
+  html+='<div class="step-nav"><p>'+(unconfN
+      ?"还差 "+unconfN+" 组没确认，一组一组点完才能下一步。"
+      :"每一组都确认好了，可以进入下一步。")+'</p>'+
     '<button type="button" class="btn btn-main" id="peopleNextBtn"'+
-    ((analyzing||importing||recognitionBlocked||!photos.length)?" disabled":"")+'>下一步 →</button></div>';
+    ((analyzing||importing||recognitionBlocked||!photos.length)?" disabled":"")+'>'+
+    (unconfN?"还差 "+unconfN+" 组没确认":"都确认好了，下一步 →")+'</button></div>';
+  var topBtn=$("peopleNextTopBtn");
+  if(topBtn){
+    topBtn.textContent=unconfN?"还差 "+unconfN+" 组没确认":"都确认好了，下一步 →";
+    topBtn.classList.toggle("waiting",unconfN>0);
+  }
+  var barBtn=$("makeBtn");
+  if(barBtn&&albumStep==="people")
+    barBtn.textContent=unconfN?"还差 "+unconfN+" 组没确认":"都确认好了，下一步 →";
   if(prevH>0)box.style.minHeight=prevH+"px";  
   box.innerHTML=html;
   function restoreScroll(){
@@ -10833,12 +11612,30 @@ function showOrderStep(scroll){
   if($("secOutput"))$("secOutput").style.display="none";
   $("secOrder").style.display="block";
   setFlowStep(3,"第 3 步 · 照片顺序和场景");
+  photos.forEach(function(p,i){if(!p.sceneManual){try{guessScene(p,i)}catch(e){}}});
   renderOrder();
-  setBar("第 3 步：顺序和场景都按推荐定好了，点右上角「按推荐进入下一步」直接看成品");
+  setBar("第 3 步：场景是我按每张照片猜的，猜错点下拉改；不用改点右上角「按推荐进入下一步」直接看成品");
   if(scroll)try{$("secOrder").scrollIntoView({behavior:"smooth"})}catch(e){}
+}
+function unconfirmedPeopleCount(){
+  return persons.filter(function(x){return !x.confirmed}).length+pendingFaces().length;
 }
 function goNextFromPeople(){
   if(analyzing||importing||recognitionBlocked||dupReview||!photos.length)return;
+  var unconf=unconfirmedPeopleCount();
+  if(unconf>0&&persons.length){
+    setBar("还差 "+unconf+" 组没确认：一组一组点完谁是谁，才能进入下一步，认错了后面文案全错");
+    var firstBad=persons.filter(function(x){return !x.confirmed})[0];
+    var anchor=firstBad?("per:"+(firstBad.memberUids[0]||firstBad.id))
+      :(pendingFaces()[0]?("face:"+pendingFaces()[0].face.uid):null);
+    var el=anchor?document.querySelector('#peopleBox [data-anchor="'+anchor+'"]'):null;
+    if(el){
+      el.classList.add("flash");
+      try{el.scrollIntoView({behavior:"smooth",block:"center"})}catch(e){}
+      setTimeout(function(){el.classList.remove("flash")},1800);
+    }
+    return;
+  }
   if(Object.keys(dupPendingUids).length){
     var groups=pendingDupGroups();
     if(groups.length){startDupReview(groups,"order");return}
@@ -10851,7 +11648,8 @@ function renderCurrentStep(anchor){
   else renderPeople(anchor);
 }
 function sceneLabelOf(p){
-  return p.sceneManual?"你定的场景":"场景已自动定好，配文按这个写";
+  if(p.sceneManual)return "你定的场景";
+  return "我猜是「"+p.scene+"」"+(p.sceneWhy?" · "+p.sceneWhy:"")+"，配文按这个写";
 }
 function renderOrder(anchor){
   renderDupRemoved();
@@ -11165,13 +11963,13 @@ function photoTreatment(p,idx,onDark){
   p._treat={style:treat.style,font:treat.font};
   return treat;
 }
-function capHTML(p,idx,onDark,extraFoot,treat,oralQ,accent,gradQ){
+function capHTML(p,idx,onDark,extraFoot,treat,oralQ,accent,gradQ,cpQ){
   treat=treat||photoTreatment(p,idx,onDark);
    
   var tagStyle=accent?' style="background:'+accent+';color:#fff"':"";
   return '<div class="cap"><h3 class="art art-title">'+treat.html+'</h3>'+
     '<p class="'+bodyFontFor(idx,treat)+'">'+esc(p.body)+'</p>'+
-    (oralQ?oralCardHTML(oralQ):"")+(gradQ?gradAskHTML(gradQ):"")+
+    (oralQ?oralCardHTML(oralQ):"")+(gradQ?gradAskHTML(gradQ):"")+(cpQ?cpAskHTML(cpQ):"")+
     '<div class="foot"><span class="th-tag"'+tagStyle+'>'+
     esc(currentTheme().name)+'</span>'+esc(footLine(p,idx)+(extraFoot||""))+'</div></div>';
 }
@@ -11243,7 +12041,7 @@ function focalStyle(p,containerAspect,targetX,targetY,role,objCls){
   var py=(1-win.vh)>0.001?win.top/(1-win.vh)*100:50;
   return ' style="object-position:'+px.toFixed(1)+'% '+py.toFixed(1)+'%"';
 }
-function photoPageHTML(p,idx,layout,p2,idx2,pageNo,oralQ,gradQ){
+function photoPageHTML(p,idx,layout,p2,idx2,pageNo,oralQ,gradQ,cpQ){
    
   if(layout==="full"&&!fullCaptionPos(p))layout="split";
   var st=stickersFor(p,layout,idx,p2,pageNo),num='<div class="pnum">— '+pageNo+' —</div>';
@@ -11256,32 +12054,32 @@ function photoPageHTML(p,idx,layout,p2,idx2,pageNo,oralQ,gradQ){
   if(layout==="full"){
     var pos=fullCaptionPos(p);
     return '<div class="page lay-full'+themeClass()+'"><img class="main" src="'+p.src+'" alt=""'+dpi+focalStyle(p,3/4.1,0.5,pos==="top"?0.62:0.38)+'>'+st+
-      capHTML(p,idx,true,"",treat,oralQ,accent,gradQ).replace('class="cap"','class="cap'+(pos==="top"?" cap-top":"")+'"')+num+'</div>';
+      capHTML(p,idx,true,"",treat,oralQ,accent,gradQ,cpQ).replace('class="cap"','class="cap'+(pos==="top"?" cap-top":"")+'"')+num+'</div>';
   }
   if(layout==="polar")
     return '<div class="page lay-polar'+tint+pat+'">'+tapeHTML(p)+
-      '<div class="frame"><div class="phbox"><img src="'+p.src+'" alt=""'+dpi+focalStyle(p,4/3.8,0.5,0.46)+'></div><div class="hand '+bodyFontFor(idx,treat)+'">'+esc(p.date?fmtShort(p.date):"第 "+(idx+1)+" 张")+'</div></div>'+st+capHTML(p,idx,false,"",treat,oralQ,accent,gradQ)+num+'</div>';
+      '<div class="frame"><div class="phbox"><img src="'+p.src+'" alt=""'+dpi+focalStyle(p,4/3.8,0.5,0.46)+'></div><div class="hand '+bodyFontFor(idx,treat)+'">'+esc(p.date?fmtShort(p.date):"第 "+(idx+1)+" 张")+'</div></div>'+st+capHTML(p,idx,false,"",treat,oralQ,accent,gradQ,cpQ)+num+'</div>';
   if(layout==="split")
-    return '<div class="page lay-split'+pat+themeClass()+'"><div class="phwrap"><img class="blur" src="'+p.src+'" alt=""><img class="main" src="'+p.src+'" alt=""'+dpi+'></div>'+st+capHTML(p,idx,false,"",treat,oralQ,accent,gradQ)+num+'</div>';
+    return '<div class="page lay-split'+pat+themeClass()+'"><div class="phwrap"><img class="blur" src="'+p.src+'" alt=""><img class="main" src="'+p.src+'" alt=""'+dpi+'></div>'+st+capHTML(p,idx,false,"",treat,oralQ,accent,gradQ,cpQ)+num+'</div>';
   if(layout==="arch")
-    return '<div class="page lay-arch'+tint+pat+'"><div class="arch"><img src="'+p.src+'" alt=""'+dpi+focalStyle(p,3/3.5,0.5,0.44)+'></div>'+st+capHTML(p,idx,false,"",treat,oralQ,accent,gradQ)+num+'</div>';
+    return '<div class="page lay-arch'+tint+pat+'"><div class="arch"><img src="'+p.src+'" alt=""'+dpi+focalStyle(p,3/3.5,0.5,0.44)+'></div>'+st+capHTML(p,idx,false,"",treat,oralQ,accent,gradQ,cpQ)+num+'</div>';
   if(layout==="duo"&&p2){
     var plan=duoPlan(p,p2);
     return '<div class="page lay-duo'+tint+pat+'"><div class="duo"><div class="d1"'+duoStyle(plan.d1)+'><div class="phbox"><img src="'+p.src+'" alt=""'+dpi+focalStyle(p,4/3.4,0.5,0.46)+'></div></div>'+
       '<div class="d2"'+duoStyle(plan.d2)+'><div class="phbox"><img src="'+p2.src+'" alt="" data-photo-idx="'+idx2+'"'+focalStyle(p2,4/3.4,0.5,0.46)+'></div></div></div>'+st+
-      capHTML(p,idx,false,"　+　"+(p2.date?fmtDate(p2.date):"第 "+(idx2+1)+" 张"),treat,oralQ,accent,gradQ)+num+'</div>';
+      capHTML(p,idx,false,"　+　"+(p2.date?fmtDate(p2.date):"第 "+(idx2+1)+" 张"),treat,oralQ,accent,gradQ,cpQ)+num+'</div>';
   }
   if(layout==="mat")
-    return '<div class="page lay-mat'+pat+themeClass()+'"><div class="mat"><div class="phbox"><img src="'+p.src+'" alt=""'+dpi+focalStyle(p,4/3.6,0.5,0.46)+'></div></div>'+st+capHTML(p,idx,false,"",treat,oralQ,accent,gradQ)+num+'</div>';
+    return '<div class="page lay-mat'+pat+themeClass()+'"><div class="mat"><div class="phbox"><img src="'+p.src+'" alt=""'+dpi+focalStyle(p,4/3.6,0.5,0.46)+'></div></div>'+st+capHTML(p,idx,false,"",treat,oralQ,accent,gradQ,cpQ)+num+'</div>';
   if(layout==="breath")
      
-    return '<div class="page lay-breath'+tint+pat+'"><div class="breath-ph"><img src="'+p.src+'" alt=""'+dpi+'></div>'+st+capHTML(p,idx,false,"",treat,oralQ,accent,gradQ)+num+'</div>';
+    return '<div class="page lay-breath'+tint+pat+'"><div class="breath-ph"><img src="'+p.src+'" alt=""'+dpi+'></div>'+st+capHTML(p,idx,false,"",treat,oralQ,accent,gradQ,cpQ)+num+'</div>';
   if(layout==="film")
-    return '<div class="page lay-film'+themeClass()+'"><div class="strip-top"></div><div class="phbox"><img src="'+p.src+'" alt=""'+dpi+focalStyle(p,4/3.1,0.5,0.46)+'></div>'+st+capHTML(p,idx,true,"",treat,oralQ,accent,gradQ)+'<div class="strip-bot"></div>'+num+'</div>';
+    return '<div class="page lay-film'+themeClass()+'"><div class="strip-top"></div><div class="phbox"><img src="'+p.src+'" alt=""'+dpi+focalStyle(p,4/3.1,0.5,0.46)+'></div>'+st+capHTML(p,idx,true,"",treat,oralQ,accent,gradQ,cpQ)+'<div class="strip-bot"></div>'+num+'</div>';
    
   var sideText=p.date?fmtShort(p.date):Array.from(p.people).join("·");
   return '<div class="page lay-edit'+tint+pat+'"><div class="side '+WEBFONTS[treat.font].cls+'">'+esc(sideText)+'</div>'+
-    '<div class="phbox"><img class="ph" src="'+p.src+'" alt=""'+dpi+focalStyle(p,4/3.7,0.5,0.46)+'></div>'+st+capHTML(p,idx,false,"",treat,oralQ,accent,gradQ)+num+'</div>';
+    '<div class="phbox"><img class="ph" src="'+p.src+'" alt=""'+dpi+focalStyle(p,4/3.7,0.5,0.46)+'></div>'+st+capHTML(p,idx,false,"",treat,oralQ,accent,gradQ,cpQ)+num+'</div>';
 }
 function chooseLayout(p,prev,used,history){
   var aspect=photoAspect(p);
@@ -11472,8 +12270,9 @@ function buildPages(forExport){
   var dated=photos.filter(function(p){return p.date}).map(function(p){return p.date}).sort();
   var range=dated.length?(fmtDate(dated[0])+(dated.length>1?" — "+fmtDate(dated[dated.length-1]):"")):"按选择顺序记录";
   var year=dated.length?dated[0].slice(0,4):"";
-  var bdCompare=bdComparePick();
-  var ci=bdCompare?coverIndex((function(){var e={};e[bdCompare.a]=1;e[bdCompare.b]=1;return e})()):coverIndex(),
+  var bdCompare=bdComparePick(),cpCompare=cpComparePick();
+  var cmpPick=bdCompare||cpCompare;
+  var ci=cmpPick?coverIndex((function(){var e={};e[cmpPick.a]=1;e[cmpPick.b]=1;return e})()):coverIndex(),
     cover=photos[ci];
   var out=[],pageNo=1;
    
@@ -11486,7 +12285,7 @@ function buildPages(forExport){
   out.push({type:"spine",html:spineHTML(bookCtx)});
   lastTitleFont=coverStyle().font;lastTitleStyle=null;  
   var inner=photos.map(function(p,i){return i}).filter(function(i){return photos.length===1?false:i!==ci});
-  if(bdCompare)inner=inner.filter(function(i){return i!==bdCompare.a&&i!==bdCompare.b});
+  if(cmpPick)inner=inner.filter(function(i){return i!==cmpPick.a&&i!==cmpPick.b});
   var used={},prev=null,layoutHist=[],gamePos=0,photoPages=0,lastPhotoIdx=-1,lastDuoAt=-99;
   var gamesInserted=0,lastGameFamily="";  
   var specs=gamesEnabled()?gameSpecs.slice():[];  
@@ -11502,6 +12301,7 @@ function buildPages(forExport){
    
   var oralAll=oralEnabled()?oralQueue():[];
   var gradPool=currentAudience==="graduation"?gradQueue():[],gradIdx=0;
+  var cpPool=currentAudience==="couple"?cpQueue():[],cpIdx=0;
   var slowQs=oralAll.slice(-3),oralPool=oralAll.slice(0,-3),oralAt={},oralIdx=0;
   if(oralPool.length&&inner.length){
     var duoCapEst=inner.length>30?inner.length-30:Math.max(1,Math.round(inner.length/10));
@@ -11583,8 +12383,15 @@ function buildPages(forExport){
         gradQ=cand;gradIdx++;
       }
     }
-    out.push({type:"photo",idx:idx,idx2:idx2,layout:layout,pageNo:++pageNo,oralQ:oralQ,gradQ:gradQ,
-      html:photoPageHTML(p,idx,layout,idx2!==null?photos[idx2]:null,idx2,pageNo,oralQ,gradQ)});
+    var cpQ=null;
+    if(cpIdx<cpPool.length&&layout!=="full"&&layout!=="film"&&(p.body||"").length<=70){
+      var cpCand=cpPool[cpIdx];
+      if(!(p.title&&cpCand.text.indexOf(p.title)>=0)&&!(p.body&&p.body.indexOf(cpCand.text)>=0)){
+        cpQ=cpCand;cpIdx++;
+      }
+    }
+    out.push({type:"photo",idx:idx,idx2:idx2,layout:layout,pageNo:++pageNo,oralQ:oralQ,gradQ:gradQ,cpQ:cpQ,
+      html:photoPageHTML(p,idx,layout,idx2!==null?photos[idx2]:null,idx2,pageNo,oralQ,gradQ,cpQ)});
     i+=layout==="duo"?2:1;
      
     if(photoPages%4===0&&i<inner.length&&specs.length&&gamesInserted<8&&
@@ -11621,6 +12428,22 @@ function buildPages(forExport){
   if(gamesEnabled()&&gamesInBook>0)
     out.push(starPageHTML(gamesInBook,++pageNo,forExport));
    
+  if(currentAudience==="weddingday"){
+    out.push({type:"wgvow",pageNo:++pageNo,
+      text:"我们说过的话。把那天说的话，或现在想说的话，写在两栏的横线上。",
+      html:wgVowPageHTML(pageNo)});
+    out.push({type:"wgwall",pageNo:++pageNo,
+      text:"大家的祝福。顺着每一格的问题往下写，写一件具体的小事，签上名字。",
+      html:wgWallPageHTML(pageNo)});
+  }
+  if(currentAudience==="couple"){
+    out.push({type:"cpletter",pageNo:++pageNo,
+      text:"写给对方的话。一人一半，写给对方的话，写完签上名字。",
+      html:cpLetterPageHTML(pageNo)});
+    out.push({type:"cpinside",pageNo:++pageNo,
+      text:"只有我们懂的小事。顺着每一格的半句话往下写，写一件只有你们懂的小事。",
+      html:cpInsidePageHTML(pageNo)});
+  }
   out.push({type:"speak",pageNo:++pageNo,html:speakPageHTML(pageNo,forExport)});
    
   if(oralEnabled())
@@ -11638,6 +12461,10 @@ function buildPages(forExport){
       text:"祝福留言墙。把想说的话写在每一格里，签上名字。",
       html:bdWallPageHTML(pageNo)});
   }
+  if(currentAudience==="couple"&&cpCompare)
+    out.push({type:"cpcompare",pageNo:++pageNo,
+      text:"那时和现在。"+fmtDate(photos[cpCompare.a].date)+"，和"+fmtDate(photos[cpCompare.b].date)+"，相隔 "+cpCompare.days+" 天。",
+      html:cpComparePageHTML(pageNo,cpCompare)});
   var msg=messageText||defaultMessage();
   out.push({type:"message",pageNo:++pageNo,html:'<div class="page msgpage pat'+patternFor(3)+themeClass()+'">'+
     (currentTheme().img?"":sticker(currentTheme().stickers[0][0],currentTheme().stickers[0][1],40,"bottom:52px;right:24px;transform:rotate(10deg)"))+
@@ -11649,6 +12476,14 @@ function buildPages(forExport){
     soundCardHTML(forExport)+
     '<div class="pnum">— '+pageNo+' —</div></div>'});
    
+  if(currentAudience==="weddingday")
+    out.push({type:"wgyear",pageNo:++pageNo,
+      text:"一年后，一起打开。这一年最好的一天、最难的一天、更了解对方的哪一点，写在横线上，再贴一张那天的照片。",
+      html:wgYearPageHTML(pageNo)});
+  if(currentAudience==="couple")
+    out.push({type:"cpfuture",pageNo:++pageNo,
+      text:"给未来的我们。等以后有空了最想去哪里、想一起学会什么、想一起怎么过，写在横线上，再列一列想一起做的事。",
+      html:cpFuturePageHTML(pageNo)});
   if(currentAudience==="graduation"){
     var tlHTML=gradTimelinePageHTML(pageNo+1);
     if(tlHTML)out.push({type:"gradtimeline",pageNo:++pageNo,html:tlHTML});
@@ -12159,9 +12994,11 @@ var GRADE_PARAMS={
   satTarget:0.3,satK:1.11,satBoostLo:-0.03,satBoostHi:0.18,skinProtect:0.38,
   shadowLiftK:0.44,shadowLiftMax:0.12,
   liftBright:0.012,liftGamma:1.02,liftSat:0.03,
-  beauty:{alpha:0.66,detailMin:0.62,detailMax:0.96,tau:0.030,bright:1.058,
-    redAmt:0.38,redThresh:0.19,eps:0.0022,radiusFrac:0.040,toneAmt:0.30,
-    maxDelta:0.085}
+  /* detailMin=小细节(毛孔/痘印/色斑)保留比例，越小磨得越净；tau=强边缘(五官轮廓)
+     开始保留的门槛。四档拉开差距：无=不动，低=轻修，中=明显，高=强修。 */
+  beauty:{alpha:0.82,detailMin:0.34,tau:0.055,bright:1.052,
+    redAmt:0.45,redThresh:0.19,eps:0.0024,radiusFrac:0.044,toneAmt:0.42,
+    maxDelta:0.115}
 };
 var FILTERS={
   warm:{label:"暖阳",temp:1.057,sat:0.06,contrast:0.04,fade:0.018,whiteFade:0,
@@ -12358,16 +13195,49 @@ function hueRotate(r,g,b,a){
     r*(0.299-0.300*cosA+1.250*sinA)+g*(0.587-0.588*cosA-1.050*sinA)+b*(0.114+0.886*cosA-0.203*sinA)];
 }
  
+/* 分离滑动窗口盒式模糊：横竖各扫一遍、边缘复制。
+   旧版每调用一次就分配一张 Float64 积分图，一张脸要调二十多次，是卡顿来源之一。 */
 function boxMean(src,w,h,r){
-  var iw=w+1,integ=new Float64Array(iw*(h+1)),out=new Float32Array(w*h);
-  for(var y=0;y<h;y++){var row=0;
-    for(var x=0;x<w;x++){row+=src[y*w+x];integ[(y+1)*iw+x+1]=integ[y*iw+x+1]+row}}
-  for(var yy=0;yy<h;yy++){
-    var y1=Math.max(0,yy-r),y2=Math.min(h-1,yy+r);
-    for(var xx=0;xx<w;xx++){
-      var x1=Math.max(0,xx-r),x2=Math.min(w-1,xx+r);
-      var sum=integ[(y2+1)*iw+x2+1]-integ[y1*iw+x2+1]-integ[(y2+1)*iw+x1]+integ[y1*iw+x1];
-      out[yy*w+xx]=sum/((x2-x1+1)*(y2-y1+1));
+  if(r<1)return Float32Array.from(src);
+  var tmp=new Float32Array(w*h),out=new Float32Array(w*h),d=2*r+1,x,y,i,sum;
+  for(y=0;y<h;y++){
+    var row=y*w;sum=0;
+    for(i=-r;i<=r;i++)sum+=src[row+Math.min(w-1,Math.max(0,i))];
+    for(x=0;x<w;x++){
+      tmp[row+x]=sum/d;
+      sum+=src[row+Math.min(w-1,x+r+1)]-src[row+Math.max(0,x-r)];
+    }
+  }
+  for(x=0;x<w;x++){
+    sum=0;
+    for(i=-r;i<=r;i++)sum+=tmp[Math.min(h-1,Math.max(0,i))*w+x];
+    for(y=0;y<h;y++){
+      out[y*w+x]=sum/d;
+      sum+=tmp[Math.min(h-1,y+r+1)*w+x]-tmp[Math.max(0,y-r)*w+x];
+    }
+  }
+  return out;
+}
+/* 半分辨率算保边底图再双线性放大：磨皮底图本来就是低频，效果几乎不变、快约四倍 */
+function down2(src,w,h){
+  var sw=Math.ceil(w/2),sh=Math.ceil(h/2),out=new Float32Array(sw*sh);
+  for(var y=0;y<sh;y++)for(var x=0;x<sw;x++){
+    var x0=x*2,y0=y*2,x1=Math.min(w-1,x0+1),y1=Math.min(h-1,y0+1);
+    out[y*sw+x]=(src[y0*w+x0]+src[y0*w+x1]+src[y1*w+x0]+src[y1*w+x1])/4;
+  }
+  return{data:out,w:sw,h:sh};
+}
+function upBilinear(src,sw,sh,w,h){
+  var out=new Float32Array(w*h);
+  for(var y=0;y<h;y++){
+    var fy=Math.min(sh-1,Math.max(0,(y+0.5)*sh/h-0.5));
+    var y0=Math.floor(fy),y1=Math.min(sh-1,y0+1),ty=fy-y0;
+    for(var x=0;x<w;x++){
+      var fx=Math.min(sw-1,Math.max(0,(x+0.5)*sw/w-0.5));
+      var x0=Math.floor(fx),x1=Math.min(sw-1,x0+1),tx=fx-x0;
+      var top=src[y0*sw+x0]*(1-tx)+src[y0*sw+x1]*tx;
+      var bot=src[y1*sw+x0]*(1-tx)+src[y1*sw+x1]*tx;
+      out[y*w+x]=top*(1-ty)+bot*ty;
     }
   }
   return out;
@@ -12411,15 +13281,18 @@ function beautifyRegion(data,w,h,face,prm){
   var rad=clampNum(Math.round(Math.min(cw,ch)*prm.radiusFrac),3,16);
   var out=[new Float32Array(n),new Float32Array(n),new Float32Array(n)];
   for(var c=0;c<3;c++){
-    var base=guidedSmooth(chan[c],cw,ch,rad,prm.eps);
-     
-    var base2=guidedSmooth(base,cw,ch,rad*2,prm.eps*4);
+    var half=down2(chan[c],cw,ch);
+    var baseHalf=guidedSmooth(half.data,half.w,half.h,Math.max(2,Math.round(rad/2)),prm.eps);
+    var base=upBilinear(baseHalf,half.w,half.h,cw,ch);
+    var base2Half=guidedSmooth(baseHalf,half.w,half.h,Math.max(3,rad),prm.eps*4);
+    var base2=upBilinear(base2Half,half.w,half.h,cw,ch);
     for(var j=0;j<n;j++)base[j]+=(base2[j]-base[j])*prm.toneAmt*skinW[j];
     for(var j=0;j<n;j++){
       var detail=chan[c][j]-base[j];
-       
-      var keep=prm.detailMin+(prm.detailMax-prm.detailMin)*
-        Math.exp(-Math.abs(detail)/prm.tau);
+      /* 频率分离：小细节(毛孔/痘印/色斑)只留 detailMin 比例，档位越高留得越少；
+         强边缘(五官轮廓)整段保留，不糊脸。旧公式小细节反而保留近九成，所以看不出差别。 */
+      var keep=prm.detailMin+(1-prm.detailMin)*
+        smoothstep(prm.tau*0.5,prm.tau*2.2,Math.abs(detail));
       keep=1-(1-keep)*skinW[j];
       out[c][j]=base[j]+detail*keep;
     }
@@ -12441,7 +13314,7 @@ function beautifyRegion(data,w,h,face,prm){
       var dd=Math.sqrt((px-lx)*(px-lx)+(py-ly)*(py-ly))/lr;
       prot=Math.max(prot,Math.exp(-dd*dd*2.2));
     }
-    var alpha=prm.alpha*ellipseW*smoothstep(0.08,0.55,skinW[idx])*(1-0.92*prot);
+    var alpha=prm.alpha*ellipseW*smoothstep(0.05,0.38,skinW[idx])*(1-0.92*prot);
     if(alpha<=0.003)continue;
     var r2=out[0][idx],g2=out[1][idx],b2=out[2][idx];
      
@@ -12465,15 +13338,15 @@ var colorOn=true;
 var filterMode="auto";  
 var ADULT_ROLES=["爸爸","妈妈","爷爷","奶奶","姥姥","姥爷","外公","外婆"];
 var BEAUTY_LEVELS={
-  1:Object.assign({},GRADE_PARAMS.beauty,{alpha:0.45,detailMin:0.76,detailMax:0.98,
-     toneAmt:0.16,bright:1.030,redAmt:0.25,eps:0.0016,radiusFrac:0.034,
-     maxDelta:0.055,label:"低档 · 30%"}),
+  1:Object.assign({},GRADE_PARAMS.beauty,{alpha:0.55,detailMin:0.58,tau:0.045,
+     toneAmt:0.18,bright:1.018,redAmt:0.28,eps:0.0016,radiusFrac:0.034,
+     maxDelta:0.060,label:"低档 · 30%"}),
   2:Object.assign({},GRADE_PARAMS.beauty,{label:"中档 · 60%"}),
-  3:Object.assign({},GRADE_PARAMS.beauty,{alpha:0.80,detailMin:0.52,detailMax:0.94,
-     toneAmt:0.38,bright:1.075,redAmt:0.45,eps:0.0026,radiusFrac:0.046,
-     maxDelta:0.105,label:"高档 · 100%"})
+  3:Object.assign({},GRADE_PARAMS.beauty,{alpha:0.96,detailMin:0.16,tau:0.065,
+     toneAmt:0.62,bright:1.095,redAmt:0.58,eps:0.0032,radiusFrac:0.054,
+     maxDelta:0.165,label:"高档 · 100%"})
 };
-var BEAUTY_LABEL={0:"无",1:"低",2:"中",3:"高"};
+var BEAUTY_LABEL={1:"低",2:"中",3:"高"};
  
 var THEME_FILTER={
   warm:"warm",tender:"fresh",growth:"fresh",manyue:"warm",baitian:"peach",zhousui:"warm",
@@ -12502,11 +13375,11 @@ function syncGradeBtns(){
   var fid=effectiveFilterId();
   if(note){
     note.innerHTML="美颜等级<b>"+BEAUTY_LABEL[beautyLevel]+
-      "</b>（只修大人，宝宝不动）· 调色<b>已自动调好</b>"+
+      "</b> · 调色<b>已自动调好</b>"+
       "（生成时每张单独按经典摄影参数校曝光、白平衡、饱和度、对比度）· 氛围滤镜<b>"+
       (fid?FILTERS[fid].label:"已关")+"</b>"+
       (filterMode==="auto"&&fid?"（按主题「"+esc(currentTheme().name)+"」自动匹配，整册统一）":"")+
-      "。按住「看原图」对比。";
+      "。按住「查看原图」对比。";
   }
   syncOutputPanel();
 }
@@ -12531,13 +13404,49 @@ function adultFacesOf(p){
     return !f.ignored&&!f.tiny&&f.box.w>0.045&&adultUids[f.uid];
   });
 }
+/* 美颜切换提速：调色+滤镜的结果按照片缓存(srcGraded，只缓存有确认大人的照片)，
+   切等级只在缓存图上重跑磨皮，不再把整册逐像素重算一遍；
+   连点时以最后一次为准，旧一轮在下一张照片前自动停。 */
+var gradeSeq=0,gradePending=null;
+function gradeSigOf(){return (colorOn?1:0)+"|"+(effectiveFilterId()||"off")}
+function applyBeautyToImg(p,img,adults,lv){
+  var W=img.naturalWidth||img.width,H=img.naturalHeight||img.height;
+  var scale=Math.min(1,1280/Math.max(W,H));
+  var w=Math.max(1,Math.round(W*scale)),h=Math.max(1,Math.round(H*scale));
+  var c=document.createElement("canvas");c.width=w;c.height=h;
+  var ctx=c.getContext("2d");
+  ctx.drawImage(img,0,0,w,h);
+  var imageData;
+  try{imageData=ctx.getImageData(0,0,w,h)}catch(e){p.src=p.srcGraded||p.srcOrig;return Promise.resolve()}
+  var prm=BEAUTY_LEVELS[lv];
+  if(prm)adults.forEach(function(f){beautifyRegion(imageData.data,w,h,f,prm)});
+  ctx.putImageData(imageData,0,0);
+  p.src=c.toDataURL("image/jpeg",0.92);
+  return loadImg(p.src).then(function(im){p.img=im});
+}
 function enhancePhoto(p){
   if(!p.srcOrig)p.srcOrig=p.src;
-  var adults=beautyLevel===0?[]:adultFacesOf(p);
-  var fid=effectiveFilterId();
-  if(!adults.length&&!colorOn&&!fid){
-    p.src=p.srcOrig;
-    return loadImg(p.src).then(function(img){p.img=img}).catch(function(){});
+  var lv=beautyLevel,adults=BEAUTY_LEVELS[lv]?adultFacesOf(p):[];
+  var fid=effectiveFilterId(),sig=gradeSigOf();
+  if(p.srcGraded&&p._gradeSig===sig&&p._gradedFor===p.srcOrig){
+    if(!adults.length){
+      p.src=p.srcGraded;
+      return loadImg(p.src).then(function(img){p.img=img}).catch(function(){});
+    }
+    return loadImg(p.srcGraded).then(function(img){
+      return applyBeautyToImg(p,img,adults,lv);
+    }).catch(function(){p.src=p.srcGraded});
+  }
+  if(!colorOn&&!fid){
+    if(adults.length){p.srcGraded=p.srcOrig;p._gradeSig=sig;p._gradedFor=p.srcOrig}
+    else p.srcGraded=null;
+    if(!adults.length){
+      p.src=p.srcOrig;
+      return loadImg(p.src).then(function(img){p.img=img}).catch(function(){});
+    }
+    return loadImg(p.srcOrig).then(function(img){
+      return applyBeautyToImg(p,img,adults,lv);
+    }).catch(function(){p.src=p.srcOrig});
   }
   return loadImg(p.srcOrig).then(function(img){
     var W=img.naturalWidth||img.width,H=img.naturalHeight||img.height;
@@ -12549,46 +13458,66 @@ function enhancePhoto(p){
     var imageData;
     try{imageData=ctx.getImageData(0,0,w,h)}catch(e){p.src=p.srcOrig;return}
     var data=imageData.data;
-     
     var faceBoxes=(p.faces||[]).filter(function(f){return !f.ignored})
       .map(function(f){return f.box});
     var plan=planGrade(analyzePhoto(data,w,h,faceBoxes),
       {colorOn:colorOn,filterId:fid});
-    if(plan.identity&&!adults.length){
-      p.src=p.srcOrig;
+    if(plan.identity){
+      if(adults.length){p.srcGraded=p.srcOrig;p._gradeSig=sig;p._gradedFor=p.srcOrig;
+        return applyBeautyToImg(p,img,adults,lv)}
+      p.srcGraded=null;p.src=p.srcOrig;
       return loadImg(p.src).then(function(im){p.img=im});
     }
     applyGrade(data,w,h,plan);
-    if(adults.length){
-      var prm=BEAUTY_LEVELS[beautyLevel];
-      adults.forEach(function(f){beautifyRegion(data,w,h,f,prm)});
-    }
     ctx.putImageData(imageData,0,0);
-    p.src=c.toDataURL("image/jpeg",0.92);
+    if(adults.length){
+      p.srcGraded=c.toDataURL("image/jpeg",0.92);
+      p._gradeSig=sig;p._gradedFor=p.srcOrig;
+      var prm=BEAUTY_LEVELS[lv];
+      if(prm)adults.forEach(function(f){beautifyRegion(data,w,h,f,prm)});
+      ctx.putImageData(imageData,0,0);
+      p.src=c.toDataURL("image/jpeg",0.92);
+    }else{
+      p.srcGraded=null;
+      p.src=c.toDataURL("image/jpeg",0.92);
+    }
     return loadImg(p.src).then(function(im){p.img=im});
   }).catch(function(){p.src=p.srcOrig});
 }
-function enhanceAll(){
-  var chain=Promise.resolve();
-  photos.forEach(function(p){
-    chain=chain.then(function(){return enhancePhoto(p)}).then(tick);
+function enhanceAll(onProgress,targets,seq){
+  var list=targets||photos,chain=Promise.resolve(),done=0;
+  list.forEach(function(p){
+    chain=chain.then(function(){
+      if(seq!==undefined&&seq!==gradeSeq)return;
+      return enhancePhoto(p);
+    }).then(function(){
+      done++;if(onProgress)onProgress(done,list.length);
+      return new Promise(function(r){setTimeout(r,0)});
+    });
   });
   return chain;
 }
- 
-function refreshGrade(msg){
+function refreshGrade(msg,beautyOnly){
+  var seq=++gradeSeq;
   if(!photos.length){syncGradeBtns();return Promise.resolve()}
-  var btns=Array.prototype.slice.call(document.querySelectorAll("[data-beauty]"));
-  btns.forEach(function(b){if(b)b.disabled=true});
-  return enhanceAll().then(function(){
-    btns.forEach(function(b){if(b)b.disabled=false});
-    syncGradeBtns();
-    if(pages.length&&($("book").style.display==="block"||($("secOutput")&&$("secOutput").style.display==="block"))){
-      capturePageEdit();
-      var keep=cur;pages=applyEditedSnapshots(buildPages(false));cur=Math.min(keep,pages.length-1);showPage();
-    }
-    if(msg)setBar(msg);
-  });
+  /* 只切美颜等级时，没确认大人的照片画面不会变，不用重算 */
+  var targets=beautyOnly
+    ?photos.filter(function(p){return adultFacesOf(p).length>0})
+    :photos;
+  var prev=gradePending;
+  gradePending=(prev?prev.catch(function(){}):Promise.resolve())
+    .then(function(){return enhanceAll(null,targets,seq)})
+    .then(function(){
+      if(seq!==gradeSeq)return;
+      gradePending=null;
+      syncGradeBtns();
+      if(pages.length&&($("book").style.display==="block"||($("secOutput")&&$("secOutput").style.display==="block"))){
+        capturePageEdit();
+        var keep=cur;pages=applyEditedSnapshots(buildPages(false));cur=Math.min(keep,pages.length-1);showPage();
+      }
+      if(msg)setBar(msg);
+    });
+  return gradePending;
 }
 
 /* 印出来清不清楚：用导入时记下的原图宽高（origW/origH，压缩前尺寸），
@@ -12596,6 +13525,93 @@ function refreshGrade(msg){
    只读尺寸元数据，不阻止下载。 */
 var printCheckCm=20,printCheckSig="";
 var albumSpec={cm:20,paper:"标准四色"};
+/* 输出设置右边的大人脸预览：从上传的照片里挑一张确认过的大人脸，
+   切换美颜等级就看这张，按住「查看原图」换成原图裁切对比。 */
+var beautyPreviewSig="",beautyPreviewOrig="",beautyPreviewEnhanced="";
+/* 预览裁切取景：脸占画面约四成，磨皮差别才看得清；原图与美颜图同一取景对齐 */
+function faceCropGeom(W,H,box){
+  var cx=(box.x+box.w/2)*W,cy=(box.y+box.h/2)*H;
+  var cw=Math.min(W,Math.max(box.w*W*2.3,W*0.24));
+  var ch=Math.min(H,cw*1.25);
+  if(ch>=H)cw=Math.min(W,ch/1.25);
+  return{sx:Math.max(0,Math.min(W-cw,cx-cw/2)),
+    sy:Math.max(0,Math.min(H-ch,cy-ch*0.42)),cw:cw,ch:ch};
+}
+function cropFaceTall(src,box){
+  return loadImg(src).then(function(img){
+    var W=img.naturalWidth||img.width,H=img.naturalHeight||img.height;
+    var g=faceCropGeom(W,H,box);
+    var c=document.createElement("canvas");c.width=480;c.height=600;
+    c.getContext("2d").drawImage(img,g.sx,g.sy,g.cw,g.ch,0,0,480,600);
+    return c.toDataURL("image/jpeg",0.9);
+  });
+}
+/* 预览不等整册重算：在调色缓存图上裁出这张脸、直接对裁切图磨皮，点完立刻能看。
+   还没确认大人身份时也先在这张脸上演示等级差别，整册仍只修确认过的大人。 */
+function beautyPreviewCrop(p,f,lv){
+  var base=p.srcGraded||p.src;
+  return loadImg(base).then(function(img){
+    var W=img.naturalWidth||img.width,H=img.naturalHeight||img.height;
+    var g=faceCropGeom(W,H,f.box);
+    var c=document.createElement("canvas");c.width=480;c.height=600;
+    var ctx=c.getContext("2d");
+    ctx.drawImage(img,g.sx,g.sy,g.cw,g.ch,0,0,480,600);
+    var prm=BEAUTY_LEVELS[lv];
+    if(prm){
+      var imageData=ctx.getImageData(0,0,480,600);
+      var faceInCrop={box:{
+        x:(f.box.x*W-g.sx)/g.cw,y:(f.box.y*H-g.sy)/g.ch,
+        w:f.box.w*W/g.cw,h:f.box.h*H/g.ch},
+        lm:(f.lm||[]).map(function(pt){
+          return [(pt[0]*W-g.sx)/g.cw,(pt[1]*H-g.sy)/g.ch]})};
+      beautifyRegion(imageData.data,480,600,faceInCrop,prm);
+      ctx.putImageData(imageData,0,0);
+    }
+    return c.toDataURL("image/jpeg",0.9);
+  });
+}
+function renderBeautyPreview(){
+  var fig=$("beautyPreview"),im=$("beautyImg");
+  if(!fig||!im||!photos.length){if(fig)fig.hidden=true;return}
+  var best=null;
+  photos.forEach(function(p,pi){
+    adultFacesOf(p).forEach(function(f){
+      var score=-Math.abs(f.box.w-0.18)+(f.quality==="high"?0.05:0);
+      if(!best||score>best.score)best={p:p,pi:pi,f:f,score:score,adult:true};
+    });
+  });
+  if(!best)photos.forEach(function(p,pi){
+    (p.faces||[]).filter(function(f){return !f.ignored&&!f.tiny}).forEach(function(f){
+      var score=f.box.w;
+      if(!best||score>best.score)best={p:p,pi:pi,f:f,score:score,adult:false};
+    });
+  });
+  if(!best){fig.hidden=true;return}
+  var role="";
+  persons.forEach(function(per){
+    if((per.memberUids||[]).indexOf(best.f.uid)>=0&&per.confirmed)role=per.role;
+  });
+  var lv=beautyLevel;
+  var sig=best.p.uid+"|"+best.f.uid+"|"+lv+"|"+((best.p.srcGraded||best.p.src)||"").length;
+  fig.hidden=false;
+  var tag=$("beautyTag");
+  if(tag)tag.textContent="美颜 · "+BEAUTY_LABEL[lv];
+  var cap=$("beautyCap");
+  if(cap)cap.textContent=best.adult
+    ?"从你上传的照片里挑的"+(role?"「"+role+"」":"大人")+"的脸（第 "+(best.pi+1)+" 张），切换美颜等级看这张，按住「查看原图」对比。"
+    :"这批照片里还没确认过大人身份，先拿第 "+(best.pi+1)+" 张的脸预览等级差别；确认身份后整册只修大人的脸。";
+  if(sig===beautyPreviewSig&&beautyPreviewEnhanced){im.src=beautyPreviewEnhanced;return}
+  beautyPreviewSig=sig;
+  var p=best.p,f=best.f;
+  Promise.all([
+    beautyPreviewCrop(p,f,lv).catch(function(){return p.src}),
+    cropFaceTall(p.srcOrig||p.src,f.box).catch(function(){return p.srcOrig||p.src})
+  ]).then(function(crops){
+    if(beautyPreviewSig!==sig)return;
+    beautyPreviewEnhanced=crops[0];beautyPreviewOrig=crops[1];
+    im.src=crops[0];
+  });
+}
 function syncOutputPanel(){
   document.querySelectorAll("[data-spec-cm]").forEach(function(b){
     b.setAttribute("aria-pressed",String(+b.getAttribute("data-spec-cm")===albumSpec.cm));
@@ -12603,6 +13619,7 @@ function syncOutputPanel(){
   document.querySelectorAll("[data-spec-paper]").forEach(function(b){
     b.setAttribute("aria-pressed",String(b.getAttribute("data-spec-paper")===albumSpec.paper));
   });
+  renderBeautyPreview();
   var el=$("specSummary");if(!el)return;
   el.innerHTML=pages.length
     ?"这一本共 <b>"+pages.length+" 页</b> · <b>"+photos.length+" 张</b>照片，输出规格：<b>"+
@@ -12639,7 +13656,10 @@ function renderPrintCheck(force){
   var typeNames=[["cover","封面"],["spine","书脊页"],["photo","照片页"],["divider","章节页"],
     ["game","游戏页"],["stars","星星页"],["speak","说话页"],["slowtalk","口述页"],
     ["message","寄语页"],["gradtimeline","时间线页"],["gradsign","签名页"],["gradfuture","未来页"],
-    ["bdcompare","往年对比页"],["bdwish","许愿页"],["bdwall","留言墙页"],["back","封底"]];
+    ["bdcompare","往年对比页"],["bdwish","许愿页"],["bdwall","留言墙页"],
+    ["wgvow","誓言页"],["wgwall","祝福墙页"],["wgyear","一年后页"],
+    ["cpletter","写给对方的话"],["cpinside","只有我们懂的小事"],["cpcompare","那时和现在"],
+    ["cpfuture","给未来的我们"],["back","封底"]];
   var typeCount={};
   pages.forEach(function(pg){typeCount[pg.type]=(typeCount[pg.type]||0)+1});
   var parts=[];
@@ -12802,6 +13822,8 @@ function capturePageEdit(){
   var pg=pages[cur];if(!pg)return;
   var pageEl=$("stage")&&$("stage").querySelector(".page");if(!pageEl)return;
   var clone=pageEl.cloneNode(true);
+  var liveMsg=pageEl.querySelector("#msgInput"),cloneMsg=clone.querySelector("#msgInput");
+  if(liveMsg&&cloneMsg)cloneMsg.textContent=liveMsg.value;
   clone.querySelectorAll(".edit-handle,.edit-rotate,.heart").forEach(function(el){el.remove()});
   clone.querySelectorAll("[contenteditable]").forEach(function(el){el.removeAttribute("contenteditable")});
   clone.querySelectorAll(".edit-unit").forEach(function(el){el.classList.remove("edit-unit","selected","dragging")});
@@ -12849,7 +13871,7 @@ function showOutputStep(){
   setFlowStep(5,"第 5 步 · 输出设置");
   syncOutputPanel();updateSizeLines();
   jumpScrollTo(Math.max(0,$("secOutput").getBoundingClientRect().top+(window.scrollY||0)-76));
-  setBar("第 5 步输出设置：参数都按推荐定好了，直接下载就行");
+  setBar("第 5 步输出设置：慢慢选美颜、尺寸和印刷规格，选好了再点下载");
 }
 function openReplacePanel(idx){
   replacePhotoIdx=idx;
@@ -13012,7 +14034,8 @@ function wirePageEditing(){
   /* 文字：点进去直接改 */
   var textSels=[
     [".cap h3","title"],[".cap p","body"],[".cv-text h2","albumTitle"],
-    [".cv-kicker","snap"],[".div-title","snap"],[".bk h2","snap"],[".bk p","snap"]
+    [".cv-kicker","snap"],[".div-title","snap"],[".bk h2","snap"],[".bk p","snap"],
+    [".wg-col-title","snap"],[".cp-col-title","snap"]
   ];
   textSels.forEach(function(pair){
     stage.querySelectorAll(pair[0]).forEach(function(el){
@@ -13033,7 +14056,11 @@ function wirePageEditing(){
         }
         captureSoon();
       });
-      el.addEventListener("blur",capturePageEdit);
+      el.addEventListener("blur",function(){
+        if((pair[0]===".wg-col-title"||pair[0]===".cp-col-title")&&!(el.textContent||"").trim())
+          el.textContent=el.getAttribute("data-default")||"我对你说的话";
+        capturePageEdit();
+      });
       el.addEventListener("click",function(e){e.stopPropagation()});
     });
   });
@@ -13080,8 +14107,9 @@ function showPage(){
   $("cnt").textContent=(cur+1)+" / "+pages.length;
   $("prevBtn").disabled=cur===0;$("nextBtn").disabled=cur===pages.length-1;
   var t=pages[cur].type;
-  $("shuffleBtn").style.display=t==="photo"?"":"none";
-  $("layoutBtn").style.display=(t==="photo"||t==="cover"||t==="spine"||t==="back")?"":"none";
+  /* 每一页都有这两个按钮：左边换排版，右边换文案 */
+  $("shuffleBtn").style.display="";
+  $("layoutBtn").style.display="";
   if(t==="game")wireGame(pages[cur]);
   if(t==="stars")wireStars(pages[cur]);
   if(t==="speak")wireSpeakPage();
@@ -13125,12 +14153,41 @@ function makeBook(instant){
     if(dupGroups.length){startDupReview(dupGroups,"book");return}
     dupPendingUids={};
   }
-  var ob=$("orderMakeBtn");
-  if(ob){ob.disabled=true;ob.textContent="正在生成成品…"}
-  setBar("正在生成成品展示，马上就好…");
+  /* 先立刻跳到第 4 步成品展示，转圈告诉大家正在合成，
+     合成在后台慢慢跑，跑完再把成品换上来——不让人对着第 3 步干等。 */
+  photos.forEach(function(p,i){if(!p.sceneManual){try{guessScene(p,i)}catch(e){}}});
+  albumStep="book";
+  $("secPeople").style.display="none";$("secDup").style.display="none";
+  $("secOrder").style.display="none";
+  if($("secOutput"))$("secOutput").style.display="none";
+  $("book").style.display="block";
+  setFlowStep(4,"第 4 步 · 成品展示");
+  var bookHead=document.querySelector("#book .sec-head span");
+  if(bookHead)bookHead.textContent="正在合成，稍等一下就好";
+  $("sizeLineRed").innerHTML="";
+  $("stage").innerHTML='<div class="book-loading" role="status" aria-live="polite">'+
+    '<div class="spin-ring" aria-hidden="true"></div>'+
+    '<h3>正在合成相册，请稍等</h3>'+
+    '<p id="bookLoadingSub">照片正在排版、写文案，马上就好…</p></div>';
+  $("cnt").textContent="";
+  $("prevBtn").disabled=true;$("nextBtn").disabled=true;
+  document.querySelector(".tools").style.display="none";
+  $("toOutputBtn").style.display="none";
+  var bookNext=$("bookNextTopBtn");if(bookNext)bookNext.disabled=true;
+  jumpScrollTo(Math.max(0,$("book").getBoundingClientRect().top+(window.scrollY||0)-76));
+  setBar("正在合成相册，请稍等…");
   requestAnimationFrame(function(){setTimeout(function(){
-    enhanceAll().then(function(){finishMakeBook(instant)});
-  },30)});
+    enhanceAll(function(done,total){
+      var sub=$("bookLoadingSub");
+      if(sub)sub.textContent="正在合成相册，请稍等（已处理 "+done+" / "+total+" 张）…";
+    }).then(function(){finishMakeBook(instant)})
+      .catch(function(err){
+        console.error("makeBook failed",err);
+        var sub=$("bookLoadingSub");
+        if(sub)sub.textContent="合成时出了点问题，点左上角返回上一步，再点一次下一步试试。";
+        setBar("合成时出了点问题，返回上一步再试一次");
+      });
+  },60)});
 }
 function finishMakeBook(instant){
   regenerateCaptions();
@@ -13143,6 +14200,11 @@ function finishMakeBook(instant){
   $("secOrder").style.display="none";
   if($("secOutput"))$("secOutput").style.display="none";
   $("book").style.display="block";
+  var bookHead2=document.querySelector("#book .sec-head span");
+  if(bookHead2)bookHead2.textContent="左右翻看先看看，没问题就到下一步输出下载";
+  document.querySelector(".tools").style.display="";
+  $("toOutputBtn").style.display="";
+  var bookNext2=$("bookNextTopBtn");if(bookNext2)bookNext2.disabled=false;
   syncGradeBtns();syncOutputPanel();updateSizeLines();
   showPage();
   jumpScrollTo(Math.max(0,$("book").getBoundingClientRect().top+(window.scrollY||0)-76));
@@ -13183,10 +14245,11 @@ document.querySelectorAll("[data-beauty]").forEach(function(b){
   b.addEventListener("click",function(){
     var lv=+b.getAttribute("data-beauty");
     if(lv===beautyLevel)return;
-    beautyLevel=lv;beautyOn=beautyLevel>0;
+    beautyLevel=lv;beautyOn=true;
+    /* 先立刻更新按钮和右边预览，整册在后台慢慢应用，不卡点击 */
     syncGradeBtns();
-    refreshGrade(beautyLevel===0?"美颜已关（调色还是自动调好的），按住「看原图」可对比":
-      "美颜等级"+BEAUTY_LABEL[beautyLevel]+"："+currentLine().beautyNote+"；按住「看原图」可对比");
+    setBar("美颜等级"+BEAUTY_LABEL[beautyLevel]+"："+currentLine().beautyNote+"；按住「查看原图」可对比");
+    refreshGrade(null,true);
   });
 });
 document.querySelectorAll("[data-spec-cm]").forEach(function(b){
@@ -13211,13 +14274,22 @@ document.querySelectorAll("[data-spec-paper]").forEach(function(b){
       var ph=photos[+im.getAttribute("data-photo-idx")];
       if(ph)im.src=on?(ph.srcOrig||ph.src):ph.src;
     });
-    btn.textContent=on?"这是原图（松手恢复）":"按住看原图";
+    btn.textContent=on?"这是原图（松手恢复）":"查看原图";
+    btn.setAttribute("aria-pressed",String(on));
+    var bim=$("beautyImg"),btag=$("beautyTag");
+    if(bim&&beautyPreviewOrig)
+      bim.src=on?beautyPreviewOrig:(beautyPreviewEnhanced||bim.src);
+    if(btag)btag.textContent=on?"原图":"美颜 · "+BEAUTY_LABEL[beautyLevel];
   }
   btn.addEventListener("pointerdown",function(e){
     e.preventDefault();
-    if(beautyLevel===0&&!colorOn&&filterMode==="off"){
-      setBar("美颜、调色、滤镜现在都关着，看到的已经是原图");return}
     showOrig(true);
+  });
+  btn.addEventListener("keydown",function(e){
+    if(e.key===" "||e.key==="Enter"){e.preventDefault();showOrig(true)}
+  });
+  btn.addEventListener("keyup",function(e){
+    if(e.key===" "||e.key==="Enter")showOrig(false);
   });
   ["pointerup","pointerleave","pointercancel"].forEach(function(ev){
     btn.addEventListener(ev,function(){showOrig(false)});
@@ -13225,13 +14297,70 @@ document.querySelectorAll("[data-spec-paper]").forEach(function(b){
 })();
 syncGradeBtns();
 $("shuffleBtn").addEventListener("click",function(){
-  var pg=pages[cur];if(pg.type!=="photo")return;
+  var pg=pages[cur];if(!pg)return;
+  if(pg.type==="wgvow"||pg.type==="wgwall"||pg.type==="wgyear"||
+     pg.type==="cpletter"||pg.type==="cpinside"||pg.type==="cpfuture"){
+    var isCp=pg.type.indexOf("cp")===0;
+    var hintPools=isCp?CP_HINT_POOLS:WG_HINT_POOLS;
+    var poolAttr=isCp?"data-cp-pool":"data-wg-pool";
+    var idxAttr=isCp?"data-cp-idx":"data-wg-idx";
+    var changed=false;
+    $("stage").querySelectorAll(isCp?".cp-hint-line":".wg-hint-line").forEach(function(el){
+      var pool=hintPools[el.getAttribute(poolAttr)];
+      if(!pool||pool.length<2)return;
+      var idx=((+el.getAttribute(idxAttr)||0)+1)%pool.length;
+      el.setAttribute(idxAttr,idx);el.textContent=pool[idx];changed=true;
+    });
+    if(changed){capturePageEdit();setBar("提示句换好了，不喜欢再点一次「换一句文案」")}
+    else setBar("这一页的文案点进去就能直接改");
+    return;
+  }
+  if(pg.type!=="photo"){
+    var stage=$("stage"),name=babyName();
+    var pools={
+      divider:(currentTheme().dividers||[]).slice(),
+      cover:(currentTheme().dividers||[]).concat([currentLine().coverKicker]),
+      back:["未完待续","慢慢长大","把日子过成诗","有你真好","下一站再见","岁岁年年","故事还在继续"],
+      message:["愿往后的日子，慢慢过，慢慢看。这一本先到这里，故事还在继续。",
+        "把这一刻存好，往后翻回来，还是会笑。愿我们一直这样，热热闹闹。",
+        "谢谢你出现在这些照片里。愿时光慢一点，陪伴久一点。"],
+      game:(currentLine().findTitles||[]).concat(["仔细找找看","眼睛亮晶晶","小侦探出动"]),
+      stars:["星星收集册","你得了几颗星","闪闪发光的你","星星都给你"],
+      speak:[currentLine().speakTitle,"开口说一说","大声说出来","说给家人听"],
+      slowtalk:["慢慢说","听你慢慢讲","聊聊以前","说说心里话"]
+    };
+    var pool=pools[pg.type]||(currentTheme().dividers||[]).slice();
+    function nextOf(curText){
+      var opts=pool.filter(function(x){return x&&x!==curText});
+      return opts.length?opts[Math.floor(Math.random()*opts.length)]:curText;
+    }
+    var done=false;
+    if(pg.type==="message"){
+      var ta=$("msgInput");
+      if(ta){ta.value=nextOf(ta.value);messageText=ta.value;done=true}
+    }else{
+      var sel=pg.type==="divider"?".div-title":
+        pg.type==="back"?".bk h2":
+        pg.type==="cover"?".cv-kicker":
+        "h2.art-title, .div-title, h2";
+      var el=stage.querySelector(sel);
+      if(el){
+        var curText=(el.textContent||"").trim();
+        el.textContent=nextOf(curText);
+        if(pg.type==="divider")pg.text=el.textContent;
+        done=true;
+      }
+    }
+    if(done){capturePageEdit();setBar("文案换好了，不喜欢再点一次「换一句文案」")}
+    else setBar("这一页的文案点进去就能直接改");
+    return;
+  }
   var p=photos[pg.idx];
   usedTitles={};usedSentences={};
   photos.forEach(function(x){if(x!==p&&x.title){usedTitles[x.title]=1;usedSentences[x.body]=1}});
   makeCaption(p,pg.idx,{force:true,avoidTitle:p.title,avoidBody:p.body});
   p.manual=false;delete editedSnapshots[pageKey(pg)];
-  pg.html=photoPageHTML(p,pg.idx,pg.layout,pg.idx2!==null&&pg.idx2!==undefined?photos[pg.idx2]:null,pg.idx2,pg.pageNo,pg.oralQ||null,pg.gradQ||null);
+  pg.html=photoPageHTML(p,pg.idx,pg.layout,pg.idx2!==null&&pg.idx2!==undefined?photos[pg.idx2]:null,pg.idx2,pg.pageNo,pg.oralQ||null,pg.gradQ||null,pg.cpQ||null);
   showPage();
 });
 /* 更换排版样式：这一页换一种版式，照片和文案不动，排版重新摆正不压字 */
@@ -13240,7 +14369,19 @@ $("layoutBtn").addEventListener("click",function(){
   if(pg.type==="cover"||pg.type==="spine"||pg.type==="back"){
     setCoverStyle((coverStyleIdx+1)%COVER_STYLES.length);return;
   }
-  if(pg.type!=="photo")return;
+  if(pg.type!=="photo"){
+    var pageEl=$("stage").querySelector(".page");
+    if(!pageEl)return;
+    pg.variant=((pg.variant||0)+1)%3;
+    pageEl.classList.remove("lay-var1","lay-var2");
+    if(pg.variant)pageEl.classList.add("lay-var"+pg.variant);
+    var patM=pageEl.className.match(/\bpat(\d+)\b/);
+    if(patM)pageEl.className=pageEl.className.replace(/\bpat\d+\b/,
+      "pat"+((+patM[1]+7)%28));
+    capturePageEdit();
+    setBar("排版换好了，不喜欢再点一次「更换排版样式」");
+    return;
+  }
   var p=photos[pg.idx];if(!p)return;
   var order=["polar","arch","mat","edit","split","breath","film","full"];
   var aspects={polar:4/3.8,arch:3/3.5,edit:4/3.7,mat:4/3.6,film:4/3.1};
@@ -13269,10 +14410,10 @@ $("layoutBtn").addEventListener("click",function(){
         remap.push({x:x,html:editedSnapshots[pageKey(x)]});
     });
     pg.idx2=null;pg.layout=lay1;
-    pg.html=photoPageHTML(p,pg.idx,lay1,null,null,pg.pageNo,pg.oralQ||null,pg.gradQ||null);
+    pg.html=photoPageHTML(p,pg.idx,lay1,null,null,pg.pageNo,pg.oralQ||null,pg.gradQ||null,pg.cpQ||null);
     pages.splice(cur+1,0,{type:"photo",idx:idx2,idx2:null,layout:lay2,
-      pageNo:pg.pageNo+1,oralQ:null,gradQ:null,
-      html:photoPageHTML(p2,idx2,lay2,null,null,pg.pageNo+1,null,null)});
+      pageNo:pg.pageNo+1,oralQ:null,gradQ:null,cpQ:null,
+      html:photoPageHTML(p2,idx2,lay2,null,null,pg.pageNo+1,null,null,null)});
     pages.forEach(function(x,xi){
       if(x.pageNo){
         x.pageNo=xi;
@@ -13283,7 +14424,7 @@ $("layoutBtn").addEventListener("click",function(){
   }else{
     var lay=nextLayout(pg.layout,p);
     pg.layout=lay;
-    pg.html=photoPageHTML(p,pg.idx,lay,null,null,pg.pageNo,pg.oralQ||null,pg.gradQ||null);
+    pg.html=photoPageHTML(p,pg.idx,lay,null,null,pg.pageNo,pg.oralQ||null,pg.gradQ||null,pg.cpQ||null);
   }
   showPage();
   setBar("排版换好了，不喜欢再点一次「更换排版样式」");
@@ -13291,8 +14432,8 @@ $("layoutBtn").addEventListener("click",function(){
 $("bookBackTopBtn").addEventListener("click",function(){capturePageEdit();showOrderStep(true)});
 $("toOutputBtn").addEventListener("click",function(){showOutputStep()});
 $("outputBackBtn").addEventListener("click",function(){showPreviewStep()});
-/* 方向、主题、选照片必须自己选（点选即进入下一步），不设「按推荐」按钮；
-   确认人物之后的步骤右上角才有「按推荐进入下一步」，一路点下去就看到成品 */
+/* 方向、主题、选照片、确认谁是谁、输出设置都必须自己选，不设「按推荐」；
+   只有挑重复照片、顺序场景、成品展示右上角有「按推荐进入下一步」 */
 $("peopleNextTopBtn").addEventListener("click",goNextFromPeople);
 $("dupNextTopBtn").addEventListener("click",function(){
   if(!dupReview)return;
@@ -13301,7 +14442,6 @@ $("dupNextTopBtn").addEventListener("click",function(){
 });
 $("orderNextTopBtn").addEventListener("click",function(){makeBook(false)});
 $("bookNextTopBtn").addEventListener("click",function(){capturePageEdit();showOutputStep()});
-$("outputNextTopBtn").addEventListener("click",function(){$("dlBtn").click()});
 $("replaceFileIn").addEventListener("change",function(){
   var f=this.files&&this.files[0];this.value="";
   if(!f||replacePhotoIdx==null)return;
@@ -13379,7 +14519,10 @@ window.addEventListener("beforeprint",function(){
   }
 });
 $("dlBtn").addEventListener("click",function(){
-  var btn=this;btn.disabled=true;btn.textContent="正在打包…";
+  var btn=this;btn.disabled=true;
+  btn.textContent=gradePending?"正在应用美颜，马上打包…":"正在打包…";
+  (gradePending||Promise.resolve()).catch(function(){}).then(function(){
+  btn.textContent="正在打包…";
   var crops=persons.map(function(p){return p.crop});
   Promise.all(photos.map(function(p){return toDataURL(p.src)})
     .concat(crops.map(function(c){return toDataURL(c)}))).then(function(urls){
@@ -13407,6 +14550,7 @@ $("dlBtn").addEventListener("click",function(){
   }).catch(function(){
     btn.disabled=false;btn.textContent="下载相册文件";
     setBar("打包失败了，再点一次试试");
+  });
   });
 });
 window.addEventListener("beforeunload",function(e){
@@ -13573,9 +14717,9 @@ zhousui:["周岁里程","一周岁啦","第一年的故事"],
  
 var TC_BUNTING={zhousui:1,"bd-party":1,"bd-wonder":1,"bd-shine":1,"gr-toast":1,"wg-toast":1,"wd-stage":1,"pt-boss":1};
 var TC_HANG={tender:1,"cp-stars":1,"pt-old":1};
-function tcClusterHTML(t,spec,hang){
+function tcClusterHTML(t,spec,hang,id){
   var idx=spec[2].split(",").map(function(x){return (+x)%t.stickers.length});
-  var st=idx.map(function(i){return t.stickers[i]});
+  var st=WG_CARD_CLUSTERS[id]||CP_CARD_CLUSTERS[id]||idx.map(function(i){return t.stickers[i]});
   if(hang){
     return '<span class="tc2-cluster hang">'+
       sticker(st[0][0],st[0][1],44,"width:18.5cqw;height:18.5cqw;left:50%;top:0;transform:translateX(-50%) rotate(-7deg)")+
@@ -13651,7 +14795,7 @@ function themeCoverHTML(id){
     '<span class="tc2-block"></span>'+photo+
     '<span class="tc2-frame"></span>'+sprocket+tape+side+
     (TC_BUNTING[id]?tcBuntingHTML(t,spec):"")+
-    tcClusterHTML(t,spec,!!TC_HANG[id])+seal+
+    tcClusterHTML(t,spec,!!TC_HANG[id],id)+seal+
     '<span class="tc2-top"><span class="tc2-kicker f-wenkai" data-font="wenkai">'+esc(kicker)+
     '</span>'+ageTag+'</span>'+
     '<span class="tc2-title" style="font-size:'+titleSize.toFixed(1)+'cqw">'+titleHTML+'</span>'+
